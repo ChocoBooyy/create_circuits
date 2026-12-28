@@ -145,6 +145,21 @@ neoForge {
             loadedMods = [mods."${mod_id}", mods.gameTests]
             gameDirectory = layout.buildDirectory.dir('gameTest/client_without_create')
         }
+        // The guest joins the host over loopback
+        ['Host', 'Guest'].each { role ->
+            ["multiplayer${role}", "multiplayer${role}WithoutCreate"].each { runName ->
+                def withCreate = !runName.endsWith('WithoutCreate')
+                create(runName) {
+                    client()
+                    sourceSet = withCreate ? sourceSets.gameTestWithCreate : sourceSets.gameTest
+                    loadedMods = [mods."${mod_id}", withCreate ? mods.gameTestsWithCreate : mods.gameTests]
+                    gameDirectory = layout.buildDirectory.dir("gameTest/${runName}")
+                    programArguments.addAll '--username', role
+                    systemProperty 'create_circuits.multiplayer', role.toLowerCase()
+                    systemProperty 'create_circuits.multiplayerPort', withCreate ? '25871' : '25872'
+                }
+            }
+        }
         named { it.startsWith('gameTest') || it.startsWith('clientCheck') }.configureEach {
             systemProperty 'neoforge.enabledGameTestNamespaces', 'create_circuits_tests'
         }
