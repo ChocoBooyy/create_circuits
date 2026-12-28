@@ -25,7 +25,8 @@ import java.util.function.Predicate;
 public class CircuitsBlockStateProvider extends BlockStateProvider {
 
     private static final Map<DeferredBlock<?>, String> DEVICE_TEXTURES = Map.of(
-        CircuitsBlocks.CLOCK, "gold_block");
+        CircuitsBlocks.CLOCK, "gold_block",
+        CircuitsBlocks.COUNTER, "lapis_block");
 
     public CircuitsBlockStateProvider(PackOutput output, ExistingFileHelper helper) {
         super(output, CreateCircuits.MOD_ID, helper);

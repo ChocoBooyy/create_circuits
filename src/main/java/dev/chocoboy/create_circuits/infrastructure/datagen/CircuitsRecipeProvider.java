@@ -217,5 +217,16 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('E', core)
                 .unlockedBy("has_clock", has(Items.CLOCK))
                 .save(output, id.apply(CircuitsBlocks.CLOCK));
+
+        // Counter
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.COUNTER.get())
+                .pattern("RPR")
+                .pattern("IEI")
+                .define('R', Items.REDSTONE)
+                .define('P', Items.REPEATER)
+                .define('I', Items.IRON_INGOT)
+                .define('E', core)
+                .unlockedBy("has_repeater", has(Items.REPEATER))
+                .save(output, id.apply(CircuitsBlocks.COUNTER));
     }
 }

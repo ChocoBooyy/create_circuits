@@ -68,4 +68,32 @@ public class CreateDeviceGameTests {
             })
             .thenSucceed();
     }
+
+    @GameTest(template = "platform", timeoutTicks = 200)
+    public static void counterWithCreate(GameTestHelper helper) {
+        CircuitBench bench = new CircuitBench(helper, CircuitsBlocks.COUNTER.get(), Direction.NORTH);
+        CircuitBench turned = new CircuitBench(helper, CircuitsBlocks.COUNTER.get(), Direction.EAST);
+        helper.startSequence()
+            .thenExecute(() -> placeMachine(helper, CircuitsBlocks.COUNTER.get(), bench.left()))
+            .thenIdle(3)
+            .thenExecute(() -> speed(helper, bench.left(), 256))
+            .thenIdle(MAX_DELAY)
+            .thenExecute(() -> {
+                bench.assertOutput(1, "a machine that started");
+                assertGoggles(helper, "Counter", "Count (left): 15", "Reset (right): 0", "Output: 1", "1, the next pulse makes 2");
+                speed(helper, bench.left(), 0);
+            })
+            .thenIdle(MAX_DELAY)
+            .thenExecute(() -> speed(helper, bench.left(), 256))
+            .thenIdle(MAX_DELAY)
+            .thenExecute(() -> bench.assertOutput(2, "a machine that started twice"))
+            .thenExecute(() -> {
+                bench.power(turned.left(), 15);
+                turn(helper);
+                turned.assertOutput(2, "a signal that was there before turning");
+                bench.power(turned.right(), 3);
+                assertGoggles(helper, "Counter", "Count (left): 15", "Reset (right): 3", "Output: 0", "Held at 0 by the reset input");
+            })
+            .thenSucceed();
+    }
 }

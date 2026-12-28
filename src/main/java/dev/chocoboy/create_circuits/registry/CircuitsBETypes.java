@@ -13,6 +13,7 @@ import dev.chocoboy.create_circuits.content.blocks.logic.not.NotGateBE;
 import dev.chocoboy.create_circuits.content.blocks.logic.or.OrGateBE;
 import dev.chocoboy.create_circuits.content.blocks.logic.xnor.XnorGateBE;
 import dev.chocoboy.create_circuits.content.blocks.logic.xor.XorGateBE;
+import dev.chocoboy.create_circuits.content.blocks.memory.counter.CounterBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBE;
 import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
 import net.minecraft.core.BlockPos;
@@ -71,6 +72,9 @@ public final class CircuitsBETypes {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClockBE>> CLOCK =
         register(ClockBE::new, CircuitsBlocks.CLOCK);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CounterBE>> COUNTER =
+        register(CounterBE::new, CircuitsBlocks.COUNTER);
 
     private CircuitsBETypes() {}
 
