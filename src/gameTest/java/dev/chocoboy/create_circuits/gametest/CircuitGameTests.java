@@ -1,5 +1,6 @@
 package dev.chocoboy.create_circuits.gametest;
 
+import dev.chocoboy.create_circuits.content.blocks.base.AbstractSignalBlock;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBlock;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.BlockPos;
@@ -17,7 +18,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -107,14 +111,67 @@ public class CircuitGameTests {
     public static void notGate(GameTestHelper helper) {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.NOT_GATE.get(), facing);
+            Direction input = bench.outputSide().getOpposite();
             bench.assertOutput(15, "no input");
-            bench.power(bench.outputSide(), 1);
-            bench.assertOutput(0, "a signal on the output side");
-            bench.power(bench.outputSide(), 0);
-            bench.power(facing, 15);
-            bench.assertOutput(15, "a signal on the side opposite the output");
+            for (int strength : new int[] {1, 15}) {
+                bench.power(input, strength);
+                bench.assertOutput(0, "input " + strength);
+                helper.assertBlockProperty(CircuitBench.CENTER, AbstractSignalBlock.INPUT_A, true);
+                bench.power(input, 0);
+                bench.assertOutput(15, "input released");
+                helper.assertBlockProperty(CircuitBench.CENTER, AbstractSignalBlock.INPUT_A, false);
+            }
+            for (Direction ignored : List.of(bench.outputSide(), bench.left(), bench.right())) {
+                bench.power(ignored, 15);
+                bench.assertOutput(15, "a signal only on " + ignored);
+                bench.power(input, 15);
+                bench.assertOutput(0, "input and a signal on " + ignored);
+                bench.power(input, 0);
+                bench.power(ignored, 0);
+            }
         }
         helper.succeed();
+    }
+
+    @GameTest(template = PLATFORM)
+    public static void twoNotGatesInARow(GameTestHelper helper) {
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            CircuitBench first = CircuitBench.place(helper, CircuitsBlocks.NOT_GATE.get(), facing);
+            BlockPos second = CircuitBench.CENTER.relative(first.outputSide());
+            helper.setBlock(second, CircuitsBlocks.NOT_GATE.get().defaultBlockState()
+                .setValue(BlockStateProperties.HORIZONTAL_FACING, facing));
+            for (int strength : new int[] {0, 15, 0, 1, 0}) {
+                first.power(facing, strength);
+                first.assertOutput(strength > 0 ? 0 : 15, "input " + strength + " and a gate behind it");
+                helper.assertValueEqual(helper.getLevel().getSignal(helper.absolutePos(second), facing),
+                    strength > 0 ? 15 : 0, "second gate facing " + facing + " with input " + strength);
+            }
+        }
+        helper.succeed();
+    }
+
+    /** 1.0.0 read the wrong side. It corrects itself on the next update. */
+    @GameTest(template = PLATFORM)
+    public static void savedNotGateCorrectsItself(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(CircuitBench.CENTER);
+        BlockState state = CircuitsBlocks.NOT_GATE.get().defaultBlockState()
+            .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH);
+        CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.NOT_GATE.get(), Direction.NORTH);
+        // Power the input without updating the gate
+        level.setBlock(pos.relative(Direction.NORTH), Blocks.REDSTONE_BLOCK.defaultBlockState(),
+            Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        CompoundTag saved = new CompoundTag();
+        saved.putString("id", "create_circuits:not_gate");
+        saved.putInt("Output", 15);
+        level.setBlockEntity(BlockEntity.loadStatic(pos, state, saved, level.registryAccess()));
+        helper.startSequence()
+            .thenIdle(10)
+            .thenExecute(() -> bench.assertOutput(15, "a saved output, before any update"))
+            .thenExecute(() -> helper.setBlock(CircuitBench.CENTER.above(), Blocks.STONE))
+            .thenExecute(() -> bench.assertOutput(0, "a saved output, after a neighbor update"))
+            .thenExecute(() -> helper.assertBlockProperty(CircuitBench.CENTER, AbstractSignalBlock.INPUT_A, true))
+            .thenSucceed();
     }
 
     @GameTest(template = PLATFORM)

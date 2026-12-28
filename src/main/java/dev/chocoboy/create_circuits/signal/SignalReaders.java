@@ -31,8 +31,8 @@ public final class SignalReaders {
             return new SignalInputs(a, b);
         }
 
-        Direction back = DirectionHelper.getBack(facing);
-        int a = readEffectiveSignal(level, pos.relative(back), back);
+        // The output is opposite 'facing', so the input is on the 'facing' side
+        int a = readEffectiveSignal(level, pos.relative(facing), facing);
         return new SignalInputs(a, 0);
     }
 

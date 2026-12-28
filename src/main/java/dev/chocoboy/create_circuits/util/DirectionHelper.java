@@ -13,8 +13,4 @@ public final class DirectionHelper {
     public static Direction getRight(Direction facing) {
         return facing.getClockWise();
     }
-
-    public static Direction getBack(Direction facing) {
-        return facing.getOpposite();
-    }
 }
