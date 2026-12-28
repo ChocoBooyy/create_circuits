@@ -24,6 +24,7 @@ import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
 import dev.chocoboy.create_circuits.content.blocks.wire.WireBlockEntity;
 import dev.chocoboy.create_circuits.content.blocks.timing.delay.DelayBE;
 import dev.chocoboy.create_circuits.content.blocks.timing.pulse.PulseBE;
+import dev.chocoboy.create_circuits.content.blocks.values.constant.ConstantBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -109,6 +110,8 @@ public final class CircuitsBETypes {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PulseBE>> PULSE =
         register(PulseBE::new, CircuitsBlocks.PULSE);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ConstantBE>> CONSTANT =
+        register(ConstantBE::new, CircuitsBlocks.CONSTANT);
 
     private CircuitsBETypes() {}
 

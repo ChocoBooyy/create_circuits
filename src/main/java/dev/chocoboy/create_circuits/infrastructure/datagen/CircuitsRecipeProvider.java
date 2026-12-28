@@ -324,5 +324,15 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('E', core)
                 .unlockedBy("has_observer", has(Items.OBSERVER))
                 .save(output, id.apply(CircuitsBlocks.PULSE));
+        // Constant
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.CONSTANT.get())
+                .pattern("RBR")
+                .pattern("IEI")
+                .define('R', Items.REDSTONE)
+                .define('B', Items.REDSTONE_BLOCK)
+                .define('I', Items.IRON_INGOT)
+                .define('E', core)
+                .unlockedBy("has_redstone_block", has(Items.REDSTONE_BLOCK))
+                .save(output, id.apply(CircuitsBlocks.CONSTANT));
     }
 }

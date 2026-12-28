@@ -24,6 +24,7 @@
     "create_circuits:selector",
     "create_circuits:delay",
     "create_circuits:pulse",
+    "create_circuits:constant",
     {
       "id": "create_circuits:kinetic_threshold",
       "required": false

@@ -10,6 +10,7 @@ import dev.chocoboy.create_circuits.content.blocks.memory.toggle.TFlipFlopBE;
 import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
 import dev.chocoboy.create_circuits.content.blocks.timing.delay.DelayBE;
 import dev.chocoboy.create_circuits.content.blocks.timing.pulse.PulseBE;
+import dev.chocoboy.create_circuits.content.blocks.values.constant.ConstantBE;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.MutableComponent;
@@ -76,6 +77,7 @@ final class DeviceGoggles {
                 lines.add(value("input", inputs.a()));
                 yield text("formula.pulse", PulseBE.LENGTH);
             }
+            case ConstantBE constant -> text("formula.constant", constant.getValue());
             default -> throw new IllegalArgumentException("No goggle text for " + device);
         };
         if (!(device instanceof NumberDisplayBE)) lines.add(value("output", output));
