@@ -12,8 +12,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -59,7 +59,7 @@ public class CreateGameTests {
     @GameTest(template = "platform", timeoutTicks = 600)
     public static void everyCircuitFollowsMachineChanges(GameTestHelper helper) {
         var sequence = helper.startSequence();
-        for (var block : CircuitsBlocks.getAllBlocks()) {
+        for (var block : CircuitBench.gates()) {
             boolean oneInput = block == CircuitsBlocks.NOT_GATE;
             boolean latch = block == CircuitsBlocks.SR_LATCH;
             BlockPos machine = oneInput ? CircuitBench.CENTER.relative(FACING) : LEFT;

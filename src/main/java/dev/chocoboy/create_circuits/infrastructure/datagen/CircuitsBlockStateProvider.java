@@ -4,6 +4,7 @@ import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.compat.create.clutch.LogicClutchBlock;
 import dev.chocoboy.create_circuits.compat.create.registry.CreateCircuitsBlocks;
 import dev.chocoboy.create_circuits.compat.create.threshold.KineticThresholdBlock;
+import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBlock;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractSignalBlock;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBlock;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
@@ -17,10 +18,14 @@ import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
+import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
 public class CircuitsBlockStateProvider extends BlockStateProvider {
+
+    private static final Map<DeferredBlock<?>, String> DEVICE_TEXTURES = Map.of(
+        CircuitsBlocks.CLOCK, "gold_block");
 
     public CircuitsBlockStateProvider(PackOutput output, ExistingFileHelper helper) {
         super(output, CreateCircuits.MOD_ID, helper);
@@ -33,6 +38,8 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
                 latch(block);
             } else if (block == CircuitsBlocks.NOT_GATE) {
                 gateOneInput(block);
+            } else if (block.get() instanceof AbstractDeviceBlock) {
+                device(block);
             } else {
                 gate(block);
             }
@@ -98,6 +105,22 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
                 return bit(a) + bit(b);
             },
             state -> state.getValue(SRLatchBlock.ACTIVE));
+    }
+
+    private void device(DeferredBlock<?> block) {
+        ResourceLocation texture = mcLoc("block/" + DEVICE_TEXTURES.get(block));
+        String name = block.getId().getPath();
+        getVariantBuilder(block.get()).forAllStates(state -> {
+            boolean on = state.getValue(AbstractDeviceBlock.ACTIVE);
+            return ConfiguredModel.builder()
+                .modelFile(models()
+                    .withExistingParent(name + (on ? "_on" : "_off"), modLoc(on ? "block/circuit_on" : "block/circuit_off"))
+                    .texture("indicator", texture)
+                    .texture("particle", texture))
+                .rotationY(yRot(state.getValue(AbstractDeviceBlock.FACING)))
+                .build();
+        });
+        itemModels().withExistingParent(name, modLoc("block/" + name + "_off"));
     }
 
     private void circuit(DeferredBlock<?> holder, String itemSuffix,

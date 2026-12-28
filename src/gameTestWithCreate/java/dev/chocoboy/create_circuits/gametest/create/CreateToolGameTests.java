@@ -54,7 +54,7 @@ public class CreateToolGameTests {
     @GameTest(template = "platform", timeoutTicks = 400)
     public static void wrenchRotatesAndReadsTheNewInputs(GameTestHelper helper) {
         var sequence = helper.startSequence();
-        for (var circuit : CircuitsBlocks.getAllBlocks()) {
+        for (var circuit : CircuitBench.gates()) {
             Block block = circuit.get();
             boolean latch = circuit == CircuitsBlocks.SR_LATCH;
             CircuitBench before = new CircuitBench(helper, block, Direction.NORTH);
@@ -129,7 +129,7 @@ public class CreateToolGameTests {
     }
 
     /** Built from the data the server sends, like on a client. */
-    private static List<String> goggles(GameTestHelper helper) {
+    static List<String> goggles(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         SyncedBlockEntity server = helper.getBlockEntity(CENTER);
         SyncedBlockEntity client = (SyncedBlockEntity) server.getType().create(server.getBlockPos(), server.getBlockState());

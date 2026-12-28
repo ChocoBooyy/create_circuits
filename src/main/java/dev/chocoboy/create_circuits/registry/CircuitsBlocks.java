@@ -14,6 +14,7 @@ import dev.chocoboy.create_circuits.content.blocks.logic.or.OrGateBlock;
 import dev.chocoboy.create_circuits.content.blocks.logic.xnor.XnorGateBlock;
 import dev.chocoboy.create_circuits.content.blocks.logic.xor.XorGateBlock;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBlock;
+import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBlock;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -47,6 +48,7 @@ public final class CircuitsBlocks {
     public static final DeferredBlock<MaxBlock> MAX = register("max", MaxBlock::new);
     public static final DeferredBlock<MinBlock> MIN = register("min", MinBlock::new);
     public static final DeferredBlock<SRLatchBlock> SR_LATCH = register("sr_latch", SRLatchBlock::new);
+    public static final DeferredBlock<ClockBlock> CLOCK = register("clock", ClockBlock::new);
 
     private CircuitsBlocks() {}
 

@@ -1,0 +1,7 @@
+{
+  "parent": "create_circuits:block/circuit_off",
+  "textures": {
+    "indicator": "minecraft:block/gold_block",
+    "particle": "minecraft:block/gold_block"
+  }
+}

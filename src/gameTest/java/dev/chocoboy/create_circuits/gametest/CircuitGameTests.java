@@ -66,7 +66,7 @@ public class CircuitGameTests {
                 ? Set.of("facing", "input_a", "input_b", "active")
                 : Set.of("facing", "input_a", "input_b"), "properties of " + id);
         }
-        helper.assertValueEqual(CircuitsBlocks.getAllBlocks().size(), IDS.size(), "number of circuits");
+        helper.assertValueEqual(CircuitBench.gates().size(), IDS.size(), "number of circuits");
         helper.succeed();
     }
 

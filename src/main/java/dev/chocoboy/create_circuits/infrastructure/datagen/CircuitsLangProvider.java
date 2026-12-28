@@ -27,6 +27,7 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("block.create_circuits.max", "Max");
         add("block.create_circuits.min", "Min");
         add("block.create_circuits.sr_latch", "SR Latch");
+        add("block.create_circuits.clock", "Clock");
 
         add("block.create_circuits.and_gate.tooltip", "Outputs 15 when both inputs are powered");
         add("block.create_circuits.or_gate.tooltip", "Outputs 15 when at least one input is powered");
@@ -41,6 +42,7 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("block.create_circuits.max.tooltip", "Outputs the stronger of its two inputs");
         add("block.create_circuits.min.tooltip", "Outputs the weaker of its two inputs");
         add("block.create_circuits.sr_latch.tooltip", "Remembers its state: left input turns it on, right input turns it off");
+        add("block.create_circuits.clock.tooltip", "Outputs a steady pulse; click to change its period, power it to pause it");
 
         add("block.create_circuits.kinetic_threshold", "Kinetic Threshold");
         add("block.create_circuits.kinetic_threshold.tooltip", "Outputs 15 when a machine reaches the speed or stress you set");
@@ -59,6 +61,8 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("create_circuits.logic_clutch.nand", "NAND: not both inputs on");
         add("create_circuits.logic_clutch.nor", "NOR: no input on");
         add("create_circuits.logic_clutch.xnor", "XNOR: both inputs the same");
+
+        add("create_circuits.setting.period", "Period: %s ticks");
 
         addGoggleTexts();
         add("create_circuits.display_source.circuit_output", "Circuit Output");
@@ -98,6 +102,10 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("create_circuits.goggles.shaft", "Shaft: %s");
         add("create_circuits.goggles.connected", "Connected");
         add("create_circuits.goggles.disconnected", "Disconnected");
+        add("create_circuits.goggles.period", "Period: %s");
+        add("create_circuits.goggles.ticks", "%s ticks");
+        add("create_circuits.goggles.formula.clock_running", "On for %s ticks, off for %s");
+        add("create_circuits.goggles.formula.clock_paused", "Paused by its input");
         add("create_circuits.goggles.speed", "Speed: %s");
         add("create_circuits.goggles.stress", "Stress: %s");
         add("create_circuits.goggles.threshold", "Threshold: %s");

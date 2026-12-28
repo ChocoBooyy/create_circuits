@@ -1,0 +1,38 @@
+package dev.chocoboy.create_circuits.compat.create.tools;
+
+import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBE;
+import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
+import dev.chocoboy.create_circuits.signal.SignalInputs;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.MutableComponent;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static dev.chocoboy.create_circuits.compat.create.tools.GoggleText.onOff;
+import static dev.chocoboy.create_circuits.compat.create.tools.GoggleText.text;
+import static dev.chocoboy.create_circuits.compat.create.tools.GoggleText.value;
+
+final class DeviceGoggles {
+
+    private DeviceGoggles() {}
+
+    static List<MutableComponent> lines(AbstractDeviceBE device) {
+        SignalInputs inputs = device.getInputs();
+        int output = device.getOutput();
+        List<MutableComponent> lines = new ArrayList<>();
+        lines.add(device.getBlockState().getBlock().getName());
+        MutableComponent state = switch (device) {
+            case ClockBE clock -> {
+                lines.add(value("input", inputs.a()));
+                lines.add(value("period", text("ticks", clock.getPeriod())));
+                yield inputs.a() > 0 ? text("formula.clock_paused")
+                    : text("formula.clock_running", clock.getPeriod() / 2, clock.getPeriod() / 2);
+            }
+            default -> throw new IllegalArgumentException("No goggle text for " + device);
+        };
+        lines.add(value("output", output));
+        lines.add(state.withStyle(ChatFormatting.GOLD));
+        return lines;
+    }
+}

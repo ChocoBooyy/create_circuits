@@ -1,15 +1,30 @@
 package dev.chocoboy.create_circuits.gametest;
 
+import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBlock;
+import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.registries.DeferredBlock;
+
+import java.util.List;
 
 public record CircuitBench(GameTestHelper helper, Block circuit, Direction facing) {
 
     public static final BlockPos CENTER = new BlockPos(2, 1, 2);
+
+    public static List<DeferredBlock<?>> gates() {
+        return CircuitsBlocks.getAllBlocks().stream()
+            .filter(block -> !(block.get() instanceof AbstractDeviceBlock)).toList();
+    }
+
+    public static List<DeferredBlock<?>> devices() {
+        return CircuitsBlocks.getAllBlocks().stream()
+            .filter(block -> block.get() instanceof AbstractDeviceBlock).toList();
+    }
 
     public static CircuitBench place(GameTestHelper helper, Block circuit, Direction facing) {
         for (Direction side : Direction.Plane.HORIZONTAL) {

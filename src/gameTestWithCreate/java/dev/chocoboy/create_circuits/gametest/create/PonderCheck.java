@@ -1,9 +1,9 @@
 package dev.chocoboy.create_circuits.gametest.create;
 
 import com.mojang.logging.LogUtils;
+import dev.chocoboy.create_circuits.gametest.CircuitBench;
 import dev.chocoboy.create_circuits.gametest.CircuitsTestMod;
 import dev.chocoboy.create_circuits.gametest.ClientCheck;
-import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -21,7 +21,7 @@ public final class PonderCheck {
     }
 
     private static void playAll() {
-        for (var circuit : CircuitsBlocks.getAllBlocks()) {
+        for (var circuit : CircuitBench.gates()) {
             var scenes = PonderIndex.getSceneAccess().compile(circuit.getId());
             ClientCheck.check(scenes.size() == 1, circuit.getId() + " has " + scenes.size() + " tutorials");
             var scene = scenes.getFirst();
@@ -30,6 +30,6 @@ public final class PonderCheck {
             }
             ClientCheck.check(scene.isFinished(), "tutorial for " + circuit.getId() + " did not finish");
         }
-        LogUtils.getLogger().info("CLIENT CHECK: played {} tutorials", CircuitsBlocks.getAllBlocks().size());
+        LogUtils.getLogger().info("CLIENT CHECK: played {} tutorials", CircuitBench.gates().size());
     }
 }

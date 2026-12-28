@@ -1,0 +1,71 @@
+package dev.chocoboy.create_circuits.gametest.create;
+
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import dev.chocoboy.create_circuits.gametest.CircuitBench;
+import dev.chocoboy.create_circuits.gametest.CircuitsTestMod;
+import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import java.util.List;
+
+@GameTestHolder(CircuitsTestMod.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class CreateDeviceGameTests {
+
+    private static final BlockPos CENTER = CircuitBench.CENTER;
+    private static final int MAX_DELAY = 10;
+
+    private static void placeMachine(GameTestHelper helper, Block device, Direction side) {
+        CircuitBench.place(helper, device, Direction.NORTH);
+        helper.setBlock(CENTER.relative(side), AllBlocks.SHAFT.getDefaultState());
+    }
+
+    private static void speed(GameTestHelper helper, Direction side, int rpm) {
+        helper.<KineticBlockEntity>getBlockEntity(CENTER.relative(side)).setSpeed(rpm);
+    }
+
+    private static void turn(GameTestHelper helper) {
+        CreateToolGameTests.wrench(helper, CENTER, Direction.UP, false);
+    }
+
+    private static void assertGoggles(GameTestHelper helper, String... lines) {
+        helper.assertValueEqual(CreateToolGameTests.goggles(helper), List.of(lines), "goggle text");
+    }
+
+    @GameTest(template = "platform", timeoutTicks = 200)
+    public static void clockWithCreate(GameTestHelper helper) {
+        CircuitBench bench = new CircuitBench(helper, CircuitsBlocks.CLOCK.get(), Direction.NORTH);
+        CircuitBench turned = new CircuitBench(helper, CircuitsBlocks.CLOCK.get(), Direction.EAST);
+        helper.startSequence()
+            .thenExecute(() -> placeMachine(helper, CircuitsBlocks.CLOCK.get(), Direction.NORTH))
+            .thenIdle(3)
+            .thenExecute(() -> {
+                bench.assertOutput(15, "an idle machine");
+                assertGoggles(helper, "Clock", "Input: 0", "Period: 20 ticks", "Output: 15", "On for 10 ticks, off for 10");
+                speed(helper, Direction.NORTH, 256);
+            })
+            .thenIdle(3)
+            .thenExecute(() -> {
+                bench.assertOutput(0, "a running machine");
+                assertGoggles(helper, "Clock", "Input: 15", "Period: 20 ticks", "Output: 0", "Paused by its input");
+            })
+            .thenExecute(() -> speed(helper, Direction.NORTH, 0))
+            .thenIdle(MAX_DELAY)
+            .thenExecute(() -> assertGoggles(helper, "Clock", "Input: 0", "Period: 20 ticks", "Output: 15", "On for 10 ticks, off for 10"))
+            .thenExecute(() -> bench.power(Direction.EAST, 15))
+            .thenExecute(() -> turn(helper))
+            .thenExecute(() -> {
+                helper.assertBlockProperty(CENTER, BlockStateProperties.HORIZONTAL_FACING, Direction.EAST);
+                turned.assertOutput(0, "a signal on its input after turning");
+            })
+            .thenSucceed();
+    }
+}
