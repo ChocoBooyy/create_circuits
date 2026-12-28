@@ -1,7 +1,6 @@
 {
-  "parent": "create_circuits:block/circuit_off",
+  "parent": "create_circuits:block/circuit",
   "textures": {
-    "indicator": "minecraft:block/diamond_block",
-    "particle": "minecraft:block/diamond_block"
+    "circuit": "create_circuits:block/divider/divider_off"
   }
 }

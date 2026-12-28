@@ -1,26 +1,26 @@
 {
-  "parent": "create_circuits:block/circuit_off",
+  "parent": "create_circuits:block/circuit_plate",
   "elements": [
     {
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#bottom"
+          "texture": "#base"
         },
         "east": {
-          "texture": "#indicator"
+          "texture": "#base"
         },
         "north": {
-          "texture": "#indicator"
+          "texture": "#base"
         },
         "south": {
-          "texture": "#indicator"
+          "texture": "#base"
         },
         "up": {
-          "texture": "#indicator"
+          "texture": "#base"
         },
         "west": {
-          "texture": "#indicator"
+          "texture": "#base"
         }
       },
       "from": [
@@ -34,10 +34,5 @@
         16
       ]
     }
-  ],
-  "textures": {
-    "indicator": "minecraft:block/smooth_stone",
-    "particle": "minecraft:block/smooth_stone",
-    "track": "minecraft:block/black_concrete"
-  }
+  ]
 }

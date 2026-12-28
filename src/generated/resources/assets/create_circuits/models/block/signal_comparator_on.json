@@ -1,7 +1,6 @@
 {
-  "parent": "create_circuits:block/circuit_on",
+  "parent": "create_circuits:block/circuit",
   "textures": {
-    "indicator": "minecraft:block/quartz_block_top",
-    "particle": "minecraft:block/quartz_block_top"
+    "circuit": "create_circuits:block/signal_comparator/signal_comparator_on"
   }
 }

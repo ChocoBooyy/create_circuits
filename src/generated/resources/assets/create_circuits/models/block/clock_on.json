@@ -1,7 +1,6 @@
 {
-  "parent": "create_circuits:block/circuit_on",
+  "parent": "create_circuits:block/circuit",
   "textures": {
-    "indicator": "minecraft:block/gold_block",
-    "particle": "minecraft:block/gold_block"
+    "circuit": "create_circuits:block/clock/clock_on"
   }
 }

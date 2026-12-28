@@ -1,6 +1,39 @@
 {
-  "parent": "create_circuits:block/circuit_off",
+  "parent": "create_circuits:block/circuit_plate",
   "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#base"
+        },
+        "east": {
+          "texture": "#base"
+        },
+        "north": {
+          "texture": "#base"
+        },
+        "south": {
+          "texture": "#base"
+        },
+        "up": {
+          "texture": "#base"
+        },
+        "west": {
+          "texture": "#base"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ]
+    },
     {
       "faces": {
         "east": {
@@ -62,19 +95,19 @@
     {
       "faces": {
         "east": {
-          "texture": "#track"
+          "texture": "#over"
         },
         "north": {
-          "texture": "#track"
+          "texture": "#over"
         },
         "south": {
-          "texture": "#track"
+          "texture": "#over"
         },
         "up": {
-          "texture": "#track"
+          "texture": "#over"
         },
         "west": {
-          "texture": "#track"
+          "texture": "#over"
         }
       },
       "from": [
@@ -87,44 +120,10 @@
         2,
         10
       ]
-    },
-    {
-      "faces": {
-        "down": {
-          "cullface": "down",
-          "texture": "#bottom"
-        },
-        "east": {
-          "texture": "#indicator"
-        },
-        "north": {
-          "texture": "#indicator"
-        },
-        "south": {
-          "texture": "#indicator"
-        },
-        "up": {
-          "texture": "#indicator"
-        },
-        "west": {
-          "texture": "#indicator"
-        }
-      },
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        16,
-        1,
-        16
-      ]
     }
   ],
   "textures": {
-    "indicator": "minecraft:block/smooth_stone",
-    "particle": "minecraft:block/smooth_stone",
-    "track": "minecraft:block/black_concrete"
+    "over": "create_circuits:block/wire_crossing/wire_crossing_over_off",
+    "track": "create_circuits:block/circuit_wire/circuit_wire_off"
   }
 }

@@ -1,7 +1,6 @@
 {
-  "parent": "create_circuits:block/circuit_off",
+  "parent": "create_circuits:block/circuit",
   "textures": {
-    "indicator": "minecraft:block/emerald_block",
-    "particle": "minecraft:block/emerald_block"
+    "circuit": "create_circuits:block/memory_cell/memory_cell_off"
   }
 }

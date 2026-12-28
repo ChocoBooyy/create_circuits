@@ -1,7 +1,6 @@
 {
-  "parent": "create_circuits:block/circuit_off",
+  "parent": "create_circuits:block/circuit",
   "textures": {
-    "indicator": "minecraft:block/copper_block",
-    "particle": "minecraft:block/copper_block"
+    "circuit": "create_circuits:block/t_flip_flop/t_flip_flop_off"
   }
 }

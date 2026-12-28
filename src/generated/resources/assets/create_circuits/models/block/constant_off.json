@@ -1,7 +1,6 @@
 {
-  "parent": "create_circuits:block/circuit_off",
+  "parent": "create_circuits:block/circuit",
   "textures": {
-    "indicator": "minecraft:block/iron_block",
-    "particle": "minecraft:block/iron_block"
+    "circuit": "create_circuits:block/constant/constant_off"
   }
 }

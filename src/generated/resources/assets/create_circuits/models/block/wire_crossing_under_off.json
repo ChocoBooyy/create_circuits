@@ -1,5 +1,5 @@
 {
-  "parent": "create_circuits:block/circuit_off",
+  "parent": "create_circuits:block/circuit_plate",
   "elements": [
     {
       "faces": {
@@ -61,8 +61,6 @@
     }
   ],
   "textures": {
-    "indicator": "minecraft:block/smooth_stone",
-    "particle": "minecraft:block/smooth_stone",
-    "track": "minecraft:block/black_concrete"
+    "track": "create_circuits:block/circuit_wire/circuit_wire_off"
   }
 }

@@ -1,7 +1,6 @@
 {
-  "parent": "create_circuits:block/circuit_off",
+  "parent": "create_circuits:block/circuit",
   "textures": {
-    "indicator": "create_circuits:block/xnor_gate/xnor_gate_10",
-    "particle": "create_circuits:block/xnor_gate/xnor_gate_10"
+    "circuit": "create_circuits:block/xnor_gate/xnor_gate_10"
   }
 }

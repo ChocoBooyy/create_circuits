@@ -1,7 +1,6 @@
 {
-  "parent": "create_circuits:block/circuit_on",
+  "parent": "create_circuits:block/circuit",
   "textures": {
-    "indicator": "minecraft:block/purpur_block",
-    "particle": "minecraft:block/purpur_block"
+    "circuit": "create_circuits:block/randomizer/randomizer_on"
   }
 }

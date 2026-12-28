@@ -1,7 +1,6 @@
 {
-  "parent": "create_circuits:block/circuit_on",
+  "parent": "create_circuits:block/circuit",
   "textures": {
-    "indicator": "minecraft:block/redstone_block",
-    "particle": "minecraft:block/redstone_block"
+    "circuit": "create_circuits:block/pulse/pulse_on"
   }
 }
