@@ -15,6 +15,7 @@ import dev.chocoboy.create_circuits.content.blocks.logic.xnor.XnorGateBE;
 import dev.chocoboy.create_circuits.content.blocks.logic.xor.XorGateBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.counter.CounterBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBE;
+import dev.chocoboy.create_circuits.content.blocks.memory.toggle.TFlipFlopBE;
 import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -75,6 +76,9 @@ public final class CircuitsBETypes {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CounterBE>> COUNTER =
         register(CounterBE::new, CircuitsBlocks.COUNTER);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TFlipFlopBE>> T_FLIP_FLOP =
+        register(TFlipFlopBE::new, CircuitsBlocks.T_FLIP_FLOP);
 
     private CircuitsBETypes() {}
 

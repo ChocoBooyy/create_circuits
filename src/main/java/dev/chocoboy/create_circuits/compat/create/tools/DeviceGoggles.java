@@ -2,6 +2,7 @@ package dev.chocoboy.create_circuits.compat.create.tools;
 
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.counter.CounterBE;
+import dev.chocoboy.create_circuits.content.blocks.memory.toggle.TFlipFlopBE;
 import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import net.minecraft.ChatFormatting;
@@ -34,6 +35,11 @@ final class DeviceGoggles {
                 lines.add(value("count_input", inputs.a()));
                 lines.add(value("reset", inputs.b()));
                 yield inputs.b() > 0 ? text("formula.counter_reset") : text("formula.counter", output, (output + 1) % 16);
+            }
+            case TFlipFlopBE toggle -> {
+                lines.add(value("input", inputs.a()));
+                lines.add(value("stored", onOff(output > 0)));
+                yield text("formula.toggle", onOff(output == 0));
             }
             default -> throw new IllegalArgumentException("No goggle text for " + device);
         };

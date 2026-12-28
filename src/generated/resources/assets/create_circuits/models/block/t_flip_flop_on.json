@@ -1,0 +1,7 @@
+{
+  "parent": "create_circuits:block/circuit_on",
+  "textures": {
+    "indicator": "minecraft:block/copper_block",
+    "particle": "minecraft:block/copper_block"
+  }
+}

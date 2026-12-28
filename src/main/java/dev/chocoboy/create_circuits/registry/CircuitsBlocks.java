@@ -15,6 +15,7 @@ import dev.chocoboy.create_circuits.content.blocks.logic.xnor.XnorGateBlock;
 import dev.chocoboy.create_circuits.content.blocks.logic.xor.XorGateBlock;
 import dev.chocoboy.create_circuits.content.blocks.memory.counter.CounterBlock;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBlock;
+import dev.chocoboy.create_circuits.content.blocks.memory.toggle.TFlipFlopBlock;
 import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBlock;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -51,6 +52,7 @@ public final class CircuitsBlocks {
     public static final DeferredBlock<SRLatchBlock> SR_LATCH = register("sr_latch", SRLatchBlock::new);
     public static final DeferredBlock<ClockBlock> CLOCK = register("clock", ClockBlock::new);
     public static final DeferredBlock<CounterBlock> COUNTER = register("counter", CounterBlock::new);
+    public static final DeferredBlock<TFlipFlopBlock> T_FLIP_FLOP = register("t_flip_flop", TFlipFlopBlock::new);
 
     private CircuitsBlocks() {}
 

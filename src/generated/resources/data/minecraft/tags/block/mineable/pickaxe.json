@@ -15,6 +15,7 @@
     "create_circuits:sr_latch",
     "create_circuits:clock",
     "create_circuits:counter",
+    "create_circuits:t_flip_flop",
     {
       "id": "create_circuits:kinetic_threshold",
       "required": false

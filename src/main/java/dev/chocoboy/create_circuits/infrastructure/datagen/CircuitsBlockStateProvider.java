@@ -26,7 +26,8 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
 
     private static final Map<DeferredBlock<?>, String> DEVICE_TEXTURES = Map.of(
         CircuitsBlocks.CLOCK, "gold_block",
-        CircuitsBlocks.COUNTER, "lapis_block");
+        CircuitsBlocks.COUNTER, "lapis_block",
+        CircuitsBlocks.T_FLIP_FLOP, "copper_block");
 
     public CircuitsBlockStateProvider(PackOutput output, ExistingFileHelper helper) {
         super(output, CreateCircuits.MOD_ID, helper);

@@ -96,4 +96,29 @@ public class CreateDeviceGameTests {
             })
             .thenSucceed();
     }
+
+    @GameTest(template = "platform", timeoutTicks = 200)
+    public static void flipFlopWithCreate(GameTestHelper helper) {
+        CircuitBench bench = new CircuitBench(helper, CircuitsBlocks.T_FLIP_FLOP.get(), Direction.NORTH);
+        CircuitBench turned = new CircuitBench(helper, CircuitsBlocks.T_FLIP_FLOP.get(), Direction.EAST);
+        helper.startSequence()
+            .thenExecute(() -> placeMachine(helper, CircuitsBlocks.T_FLIP_FLOP.get(), Direction.NORTH))
+            .thenIdle(3)
+            .thenExecute(() -> {
+                assertGoggles(helper, "T Flip-Flop", "Input: 0", "Stored: Off", "Output: 0", "The next pulse turns it On");
+                speed(helper, Direction.NORTH, 256);
+            })
+            .thenIdle(MAX_DELAY)
+            .thenExecute(() -> {
+                bench.assertOutput(15, "a machine that started");
+                assertGoggles(helper, "T Flip-Flop", "Input: 15", "Stored: On", "Output: 15", "The next pulse turns it Off");
+                bench.power(Direction.EAST, 15);
+                turn(helper);
+                turned.assertOutput(15, "a signal that was there before turning");
+                bench.power(Direction.EAST, 0);
+                bench.power(Direction.EAST, 15);
+                turned.assertOutput(0, "a pulse after turning");
+            })
+            .thenSucceed();
+    }
 }

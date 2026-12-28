@@ -228,5 +228,16 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('E', core)
                 .unlockedBy("has_repeater", has(Items.REPEATER))
                 .save(output, id.apply(CircuitsBlocks.COUNTER));
+
+        // T Flip-Flop
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.T_FLIP_FLOP.get())
+                .pattern("RLR")
+                .pattern("IEI")
+                .define('R', Items.REDSTONE)
+                .define('L', Items.LEVER)
+                .define('I', Items.IRON_INGOT)
+                .define('E', core)
+                .unlockedBy("has_lever", has(Items.LEVER))
+                .save(output, id.apply(CircuitsBlocks.T_FLIP_FLOP));
     }
 }
