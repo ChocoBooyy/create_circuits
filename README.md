@@ -165,5 +165,5 @@
 </p>
 
 <p align="center">
-  Made by ChocoBoy, MIT license
+  Made by ChocoBoy, <a href="LICENSE">MIT license</a>
 </p>
