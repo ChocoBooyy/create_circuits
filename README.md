@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  Compact logic, maths, memory, timing and wiring blocks for redstone, for NeoForge 26.4.1.
+  Compact logic, maths, memory, timing and wiring blocks for redstone, for NeoForge 26.4 and 26.4.1.
 </p>
 
 <p align="center">
@@ -119,7 +119,7 @@
 <h2 align="center">Requirements</h2>
 
 <p align="center">
-  Minecraft 26.4.1 (NeoForge 26.4.1.7-beta+)
+  Minecraft 26.4 or 26.4.1 (NeoForge 26.4.0.34-beta+)
 </p>
 
 <h2 align="center">About</h2>
