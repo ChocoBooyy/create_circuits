@@ -3,6 +3,7 @@ package dev.chocoboy.create_circuits.compat.create.ponder.scenes;
 import com.simibubi.create.content.redstone.analogLever.AnalogLeverBlockEntity;
 import com.simibubi.create.content.redstone.nixieTube.NixieTubeBlockEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+import dev.chocoboy.create_circuits.content.blocks.base.AbstractSignalBE;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractSignalBlock;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
@@ -42,7 +43,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(gatePos));
         scene.idle(110);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 15, 0, 15);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 15, 0, 15);
         scene.overlay().showText(90)
                 .attachKeyFrame()
                 .text("Set the first input to 15 and nothing on the second: the full signal passes")
@@ -50,7 +51,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(nixiePos));
         scene.idle(100);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 15, 7, 8);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 15, 7, 8);
         scene.overlay().showText(100)
                 .attachKeyFrame()
                 .text("Raise the second input to 7 and the output drops to 15 minus 7, or 8")
@@ -58,7 +59,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(nixiePos));
         scene.idle(110);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 9, 9, 0);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 9, 9, 0);
         scene.overlay().showText(90)
                 .attachKeyFrame()
                 .text("Match the two inputs and the output is exactly zero")
@@ -66,7 +67,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(nixiePos));
         scene.idle(100);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 4, 12, 0);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 4, 12, 0);
         scene.overlay().showText(100)
                 .text("If the second input is larger, the result is clamped at zero rather than going negative")
                 .placeNearTarget()
@@ -101,7 +102,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(gatePos));
         scene.idle(110);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 3, 4, 7);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 3, 4, 7);
         scene.overlay().showText(90)
                 .attachKeyFrame()
                 .text("Set the inputs to 3 and 4 and the output reads exactly 7")
@@ -109,7 +110,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(nixiePos));
         scene.idle(100);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 8, 6, 14);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 8, 6, 14);
         scene.overlay().showText(90)
                 .attachKeyFrame()
                 .text("Crank both inputs up and the result climbs with them")
@@ -117,7 +118,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(nixiePos));
         scene.idle(100);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 12, 9, 15);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 12, 9, 15);
         scene.overlay().showText(100)
                 .text("If the sum would exceed 15, the output stays capped at 15")
                 .placeNearTarget()
@@ -152,7 +153,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(gatePos));
         scene.idle(110);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 1, 5, 5);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 1, 5, 5);
         scene.overlay().showText(90)
                 .attachKeyFrame()
                 .text("With one input at 1 the output mirrors the other input")
@@ -160,7 +161,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(nixiePos));
         scene.idle(100);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 3, 4, 12);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 3, 4, 12);
         scene.overlay().showText(90)
                 .attachKeyFrame()
                 .text("3 times 4 reads 12 on the output")
@@ -168,7 +169,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(nixiePos));
         scene.idle(100);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 5, 5, 15);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 5, 5, 15);
         scene.overlay().showText(100)
                 .attachKeyFrame()
                 .text("5 times 5 would be 25, but the output clamps to 15")
@@ -176,7 +177,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(nixiePos));
         scene.idle(110);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 0, 12, 0);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 0, 12, 0);
         scene.overlay().showText(90)
                 .text("Anything multiplied by zero falls back to zero")
                 .placeNearTarget()
@@ -211,7 +212,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(gatePos));
         scene.idle(110);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 7, 3, 7);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 7, 3, 7);
         scene.overlay().showText(90)
                 .attachKeyFrame()
                 .text("Inputs of 7 and 3 produce 7 on the output")
@@ -219,7 +220,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(nixiePos));
         scene.idle(100);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 5, 11, 11);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 5, 11, 11);
         scene.overlay().showText(90)
                 .attachKeyFrame()
                 .text("Raise the second input above the first and the output follows it")
@@ -227,7 +228,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(nixiePos));
         scene.idle(100);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 8, 8, 8);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 8, 8, 8);
         scene.overlay().showText(90)
                 .text("With both inputs equal, the gate reports that same value")
                 .placeNearTarget()
@@ -262,7 +263,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(gatePos));
         scene.idle(110);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 7, 3, 3);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 7, 3, 3);
         scene.overlay().showText(90)
                 .attachKeyFrame()
                 .text("Inputs of 7 and 3 produce 3 on the output")
@@ -270,7 +271,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(nixiePos));
         scene.idle(100);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 11, 5, 5);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 11, 5, 5);
         scene.overlay().showText(90)
                 .attachKeyFrame()
                 .text("Whichever lever is lower wins, regardless of which side it's on")
@@ -278,7 +279,7 @@ public final class ArithmeticScenes {
                 .pointAt(util.vector().topOf(nixiePos));
         scene.idle(100);
 
-        applyStep(scene, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 0, 15, 0);
+        applyStep(scene, util, leverASel, leverA, leverBSel, leverB, gatePos, wirePos, nixieSel, 0, 15, 0);
         scene.overlay().showText(90)
                 .text("A zero input drags the output down to zero")
                 .placeNearTarget()
@@ -286,7 +287,7 @@ public final class ArithmeticScenes {
         scene.idle(100);
     }
 
-    private static void applyStep(CreateSceneBuilder scene, Selection leverASel, BlockPos leverA,
+    private static void applyStep(CreateSceneBuilder scene, SceneBuildingUtil util, Selection leverASel, BlockPos leverA,
                                   Selection leverBSel, BlockPos leverB, BlockPos gatePos,
                                   BlockPos wirePos, Selection nixieSel, int a, int b, int output) {
         scene.effects().indicateRedstone(leverA);
@@ -298,6 +299,8 @@ public final class ArithmeticScenes {
         scene.world().modifyBlock(gatePos, s -> s
                 .setValue(AbstractSignalBlock.INPUT_A, a > 0)
                 .setValue(AbstractSignalBlock.INPUT_B, b > 0), false);
+        scene.world().modifyBlockEntityNBT(util.select().position(gatePos), AbstractSignalBE.class,
+                nbt -> nbt.putInt("Output", output));
         scene.world().modifyBlock(wirePos, s -> s.setValue(RedStoneWireBlock.POWER, output), false);
         scene.world().modifyBlockEntityNBT(nixieSel, NixieTubeBlockEntity.class,
                 nbt -> nbt.putInt("RedstoneStrength", output));

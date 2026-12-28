@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.compat.create.CreateCompat;
 import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
+import dev.chocoboy.create_circuits.content.blocks.base.AbstractSignalBlock;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -76,6 +77,9 @@ public final class ClientCheck {
         addSettingStep(CircuitsBlocks.DELAY, "Delay: 40 ticks");
         addSettingStep(CircuitsBlocks.CONSTANT, "Value: 0");
         addSettingStep(CircuitsBlocks.DIVIDER, "Mode: Remainder");
+        addStep("subtractor_off", minecraft -> placeSubtractor(minecraft, 12), minecraft -> checkSubtractor(minecraft, false));
+        // Only the strength changes, the block state stays the same
+        addStep("subtractor_on", minecraft -> placeSubtractor(minecraft, 5), minecraft -> checkSubtractor(minecraft, true));
         addStep("wires", ClientCheck::placeWires, ClientCheck::checkWires);
     }
 
@@ -291,6 +295,42 @@ public final class ClientCheck {
     private static void checkActionBar(Minecraft minecraft, String expected) {
         Component shown = ObfuscationReflectionHelper.getPrivateValue(Gui.class, minecraft.gui, "overlayMessageString");
         check(shown != null && shown.getString().equals(expected), "the action bar shows " + shown);
+    }
+
+    private static BlockPos subtractor() {
+        return displays.offset(-8, 0, 4);
+    }
+
+    private static void placeSubtractor(Minecraft minecraft, int right) {
+        onServer(minecraft, level -> {
+            BlockPos pos = subtractor();
+            DeferredBlock<?>[] row = {CircuitsBlocks.SUBTRACTOR, CircuitsBlocks.DIVIDER, CircuitsBlocks.SELECTOR};
+            for (int i = 0; i < row.length; i++) {
+                BlockPos circuit = pos.east(4 * i);
+                if (!level.getBlockState(circuit).is(row[i].get())) {
+                    level.setBlockAndUpdate(circuit, row[i].get().defaultBlockState()
+                        .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
+                    level.setBlockAndUpdate(circuit.west(), Blocks.TARGET.defaultBlockState());
+                    level.setBlockAndUpdate(circuit.east(), Blocks.TARGET.defaultBlockState());
+                }
+                level.setBlockAndUpdate(circuit.west(), Blocks.TARGET.defaultBlockState().setValue(BlockStateProperties.POWER, 7));
+                level.setBlockAndUpdate(circuit.east(), Blocks.TARGET.defaultBlockState().setValue(BlockStateProperties.POWER, right));
+            }
+            level.setBlockAndUpdate(pos.offset(8, 0, 1), (right > 7 ? Blocks.REDSTONE_BLOCK : Blocks.AIR).defaultBlockState());
+        });
+        Vec3 middle = Vec3.atBottomCenterOf(subtractor()).add(4, 0, 0);
+        view(minecraft, middle.add(0, 3, 4), middle);
+    }
+
+    private static void checkSubtractor(Minecraft minecraft, boolean lit) {
+        BlockPos pos = subtractor();
+        var state = minecraft.level.getBlockState(pos);
+        check(state.getValue(AbstractSignalBlock.INPUT_A) && state.getValue(AbstractSignalBlock.INPUT_B), "an input of the subtractor is off");
+        var model = minecraft.getBlockRenderer().getBlockModel(state);
+        var data = model.getModelData(minecraft.level, pos, state, ModelData.EMPTY);
+        boolean shown = model.getQuads(state, null, RandomSource.create(), data, null).stream()
+            .anyMatch(quad -> quad.getSprite().contents().name().getPath().endsWith("subtractor_10"));
+        check(shown == lit, "the light of the subtractor is " + (shown ? "on" : "off"));
     }
 
     private static void placeWires(Minecraft minecraft) {

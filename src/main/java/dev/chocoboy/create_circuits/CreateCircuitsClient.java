@@ -1,5 +1,6 @@
 package dev.chocoboy.create_circuits;
 
+import dev.chocoboy.create_circuits.client.OutputLightModel;
 import dev.chocoboy.create_circuits.compat.create.CreateCompat;
 import dev.chocoboy.create_circuits.compat.create.client.CreateCompatClient;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
@@ -7,6 +8,7 @@ import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 
 public final class CreateCircuitsClient {
 
@@ -14,6 +16,8 @@ public final class CreateCircuitsClient {
 
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(CreateCircuitsClient::onClientSetup);
+        modEventBus.addListener((ModelEvent.RegisterGeometryLoaders event) ->
+            event.register(OutputLightModel.LOADER, new OutputLightModel.Loader()));
         if (CreateCircuits.isCreateLoaded()) {
             CreateCompatClient.init(modEventBus);
         }

@@ -45,6 +45,8 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
                 latch(block);
             } else if (block == CircuitsBlocks.NOT_GATE) {
                 gateOneInput(block);
+            } else if (block == CircuitsBlocks.SUBTRACTOR) {
+                subtractor(block);
             } else if (block == CircuitsBlocks.CIRCUIT_WIRE) {
                 circuitWire();
             } else if (block == CircuitsBlocks.WIRE_CROSSING) {
@@ -90,6 +92,22 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
     private void gate(DeferredBlock<?> block) {
         circuit(block, "00", AbstractSignalBlock.FACING,
             state -> bit(state.getValue(AbstractSignalBlock.INPUT_A)) + bit(state.getValue(AbstractSignalBlock.INPUT_B)));
+    }
+
+    private void subtractor(DeferredBlock<?> block) {
+        String name = block.getId().getPath();
+        models().withExistingParent(name + "_11_off", modLoc("block/circuit")).texture("circuit", modLoc("block/" + name + "/" + name + "_11"));
+        models().withExistingParent(name + "_11_on", modLoc("block/circuit_inputs"))
+            .texture("circuit", modLoc("block/" + name + "/" + name + "_10"))
+            .texture("right", modLoc("block/circuit_input_on"));
+        getVariantBuilder(block.get()).forAllStates(state -> {
+            String model = name + "_" + bit(state.getValue(AbstractSignalBlock.INPUT_A)) + bit(state.getValue(AbstractSignalBlock.INPUT_B));
+            return ConfiguredModel.builder()
+                .modelFile(model.endsWith("11") ? models().getExistingFile(modLoc("block/" + model)) : texturedModel(name, model, "block/circuit"))
+                .rotationY(yRot(state.getValue(AbstractSignalBlock.FACING)))
+                .build();
+        });
+        itemModels().withExistingParent(name, modLoc("block/" + name + "_00"));
     }
 
     private void gateOneInput(DeferredBlock<?> block) {

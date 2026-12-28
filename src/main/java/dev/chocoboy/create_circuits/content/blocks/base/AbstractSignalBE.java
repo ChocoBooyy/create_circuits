@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -66,7 +67,12 @@ public abstract class AbstractSignalBE extends SyncedBlockEntity {
 
     @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
+        boolean wasOn = output > 0;
         output = compound.getInt("Output");
+        if (level != null && level.isClientSide && wasOn != output > 0) {
+            // The look can change without a new block state
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
         super.loadAdditional(compound, registries);
     }
 }
