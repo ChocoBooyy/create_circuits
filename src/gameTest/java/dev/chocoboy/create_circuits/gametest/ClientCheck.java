@@ -66,12 +66,24 @@ public final class ClientCheck {
 
     private static BlockPos displays;
     private static BlockPos clock;
+    private static BlockPos wires;
 
     static {
         addStep("number_displays", ClientCheck::placeDisplays, ClientCheck::checkDisplays);
         addStep("new_circuits", ClientCheck::placeNewCircuits, minecraft ->
             check(minecraft.hitResult instanceof BlockHitResult hit && hit.getBlockPos().equals(clock), "not looking at the clock"));
         addStep("action_bar", minecraft -> KeyMapping.click(minecraft.options.keyUse.getKey()), ClientCheck::checkActionBar);
+        addSettingStep(CircuitsBlocks.DELAY, "Delay: 40 ticks");
+        addSettingStep(CircuitsBlocks.CONSTANT, "Value: 0");
+        addSettingStep(CircuitsBlocks.DIVIDER, "Mode: Remainder");
+        addStep("wires", ClientCheck::placeWires, ClientCheck::checkWires);
+    }
+
+    private static void addSettingStep(DeferredBlock<?> device, String expected) {
+        String name = device.getId().getPath();
+        addStep("look_at_" + name, minecraft -> lookAtDevice(minecraft, device), minecraft ->
+            check(minecraft.hitResult instanceof BlockHitResult hit && hit.getBlockPos().equals(devicePos(device)), "not looking at " + name));
+        addStep("set_" + name, minecraft -> KeyMapping.click(minecraft.options.keyUse.getKey()), minecraft -> checkActionBar(minecraft, expected));
     }
 
     private ClientCheck() {}
@@ -116,7 +128,7 @@ public final class ClientCheck {
         if (minecraft.player == null || minecraft.level == null) return;
         ticksInWorld++;
         if (ticksInWorld == 40) {
-            origin = minecraft.player.blockPosition().offset(-27, 0, -14);
+            origin = minecraft.player.blockPosition().offset(-3 * CircuitsBlocks.getAllBlocks().size() / 2, 0, -24);
             ServerLevel server = minecraft.getSingleplayerServer().overworld();
             minecraft.getSingleplayerServer().execute(() -> placeCircuits(server));
             minecraft.player.setXRot(25);
@@ -264,12 +276,49 @@ public final class ClientCheck {
                     .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
             }
         });
-        view(minecraft, Vec3.atBottomCenterOf(clock).add(0, 0.5, 2), Vec3.atBottomCenterOf(clock));
+        lookAtDevice(minecraft, CircuitsBlocks.CLOCK);
+    }
+
+    private static BlockPos devicePos(DeferredBlock<?> device) {
+        return clock.east(2 * CircuitBench.devices().indexOf(device));
+    }
+
+    private static void lookAtDevice(Minecraft minecraft, DeferredBlock<?> device) {
+        Vec3 pos = Vec3.atBottomCenterOf(devicePos(device));
+        view(minecraft, pos.add(0, 0.5, 2), pos);
+    }
+
+    private static void checkActionBar(Minecraft minecraft, String expected) {
+        Component shown = ObfuscationReflectionHelper.getPrivateValue(Gui.class, minecraft.gui, "overlayMessageString");
+        check(shown != null && shown.getString().equals(expected), "the action bar shows " + shown);
+    }
+
+    private static void placeWires(Minecraft minecraft) {
+        BlockPos crossing = clock.offset(5, 0, 12);
+        wires = crossing;
+        onServer(minecraft, level -> {
+            level.setBlockAndUpdate(crossing, CircuitsBlocks.WIRE_CROSSING.get().defaultBlockState());
+            for (int i = 1; i < 4; i++) {
+                for (Direction side : Direction.Plane.HORIZONTAL) {
+                    level.setBlockAndUpdate(crossing.relative(side, i), CircuitsBlocks.CIRCUIT_WIRE.get().defaultBlockState());
+                }
+            }
+            level.setBlockAndUpdate(crossing.offset(2, 0, -1), CircuitsBlocks.CIRCUIT_WIRE.get().defaultBlockState());
+            level.setBlockAndUpdate(crossing.west(4), Blocks.REDSTONE_BLOCK.defaultBlockState());
+            level.setBlockAndUpdate(crossing.east(4), Blocks.REDSTONE_LAMP.defaultBlockState());
+            level.setBlockAndUpdate(crossing.south(4), Blocks.REDSTONE_LAMP.defaultBlockState());
+        });
+        Vec3 middle = Vec3.atBottomCenterOf(crossing);
+        view(minecraft, middle.add(0, 4, 4), middle);
+    }
+
+    private static void checkWires(Minecraft minecraft) {
+        check(minecraft.level.getBlockState(wires.east(3)).getValue(BlockStateProperties.POWER) == 15, "the wire is off");
+        check(minecraft.level.getBlockState(wires.south(3)).getValue(BlockStateProperties.POWER) == 0, "the other wire is on");
     }
 
     private static void checkActionBar(Minecraft minecraft) {
-        Component shown = ObfuscationReflectionHelper.getPrivateValue(Gui.class, minecraft.gui, "overlayMessageString");
-        check(shown != null && shown.getString().equals("Period: 40 ticks"), "the action bar shows " + shown);
+        checkActionBar(minecraft, "Period: 40 ticks");
         onServer(minecraft, level -> check(((ClockBE) level.getBlockEntity(clock)).getPeriod() == 40, "the period did not change"));
     }
 

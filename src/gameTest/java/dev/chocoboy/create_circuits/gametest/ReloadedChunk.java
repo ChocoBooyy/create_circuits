@@ -19,6 +19,7 @@ public final class ReloadedChunk {
     private LevelChunk unloaded;
     private long unloadedSince;
 
+    /** Loaded chunks keep others within about 15 chunks in memory, so keep offsets 60 apart. */
     public ReloadedChunk(GameTestHelper helper, int offset) {
         this.helper = helper;
         this.level = helper.getLevel();

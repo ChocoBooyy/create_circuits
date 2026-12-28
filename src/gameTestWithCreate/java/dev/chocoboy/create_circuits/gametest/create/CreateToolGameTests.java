@@ -166,6 +166,38 @@ public class CreateToolGameTests {
             .thenSucceed();
     }
 
+    @GameTest(template = "platform", timeoutTicks = 400)
+    public static void displayLinksReadTheValueCircuits(GameTestHelper helper) {
+        var sequence = helper.startSequence();
+        for (var circuit : List.of(CircuitsBlocks.CONSTANT, CircuitsBlocks.DIVIDER, CircuitsBlocks.RANDOMIZER)) {
+            sequence.thenExecute(() -> {
+                    CircuitBench bench = CircuitBench.place(helper, circuit.get(), Direction.NORTH);
+                    bench.power(bench.left(), 13);
+                    bench.power(bench.right(), 4);
+                    bench.power(Direction.NORTH, 15);
+                    BlockPos sign = new BlockPos(0, 1, 0);
+                    helper.setBlock(sign, Blocks.AIR);
+                    helper.setBlock(sign, Blocks.OAK_SIGN);
+                    helper.setBlock(CENTER.above(), Blocks.AIR);
+                    helper.setBlock(CENTER.above(), AllBlocks.DISPLAY_LINK.getDefaultState().setValue(BlockStateProperties.FACING, Direction.UP));
+                })
+                .thenIdle(2)
+                .thenExecute(() -> {
+                    DisplayLinkBlockEntity link = helper.getBlockEntity(CENTER.above());
+                    link.target(helper.absolutePos(new BlockPos(0, 1, 0)));
+                    link.activeSource = DisplaySource.get(CreateCircuits.asResource("circuit_output"));
+                    link.updateGatheredData();
+                })
+                .thenWaitUntil(() -> {
+                    int output = new CircuitBench(helper, circuit.get(), Direction.NORTH).signalTo(Direction.SOUTH);
+                    if (circuit == CircuitsBlocks.CONSTANT) helper.assertValueEqual(output, 15, "constant");
+                    if (circuit == CircuitsBlocks.DIVIDER) helper.assertValueEqual(output, 3, "13 / 4");
+                    assertSign(helper, new BlockPos(0, 1, 0), Integer.toString(output));
+                });
+        }
+        sequence.thenSucceed();
+    }
+
     private static void assertSign(GameTestHelper helper, BlockPos pos, String expected) {
         SignBlockEntity sign = helper.getBlockEntity(pos);
         helper.assertValueEqual(sign.getFrontText().getMessage(0, false).getString(), expected, "text on the sign");

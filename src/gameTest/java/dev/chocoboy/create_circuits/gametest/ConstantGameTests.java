@@ -58,12 +58,12 @@ public class ConstantGameTests {
     /** 0 is also what a missing number loads as. */
     @GameTest(template = "platform", timeoutTicks = 50000)
     public static void constantZeroSurvivesReloading(GameTestHelper helper) {
-        checkReload(helper, 1000, 0);
+        checkReload(helper, 760, 0);
     }
 
     @GameTest(template = "platform", timeoutTicks = 50000)
     public static void constantSurvivesReloading(GameTestHelper helper) {
-        checkReload(helper, 1060, 6);
+        checkReload(helper, 820, 6);
     }
 
     private static void checkReload(GameTestHelper helper, int offset, int value) {

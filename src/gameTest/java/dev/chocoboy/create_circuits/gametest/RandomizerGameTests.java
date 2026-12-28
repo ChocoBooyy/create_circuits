@@ -78,7 +78,7 @@ public class RandomizerGameTests {
     @GameTest(template = "platform", timeoutTicks = 50000)
     public static void randomizerSurvivesReloading(GameTestHelper helper) {
         int[] picked = new int[1];
-        DeviceTests.checkReload(helper, 1180, CircuitsBlocks.RANDOMIZER.get().defaultBlockState(),
+        DeviceTests.checkReload(helper, 940, CircuitsBlocks.RANDOMIZER.get().defaultBlockState(),
             (chunk, pos) -> {
                 // 0 is also the start value
                 for (int i = 0; i < MAX_PULSES && picked[0] == 0; i++) {

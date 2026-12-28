@@ -71,7 +71,7 @@ public class DividerGameTests {
     @GameTest(template = "platform", timeoutTicks = 50000)
     public static void dividerSurvivesReloading(GameTestHelper helper) {
         // Facing north, left is east and right is west
-        DeviceTests.checkReload(helper, 1120, CircuitsBlocks.DIVIDER.get().defaultBlockState(),
+        DeviceTests.checkReload(helper, 880, CircuitsBlocks.DIVIDER.get().defaultBlockState(),
             (chunk, pos) -> {
                 ((DividerBE) chunk.blockEntity(pos)).step(1);
                 chunk.set(pos.east(), Blocks.REDSTONE_BLOCK.defaultBlockState());
