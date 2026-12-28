@@ -239,5 +239,16 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('E', core)
                 .unlockedBy("has_lever", has(Items.LEVER))
                 .save(output, id.apply(CircuitsBlocks.T_FLIP_FLOP));
+
+        // Signal Comparator
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.SIGNAL_COMPARATOR.get())
+                .pattern("TCT")
+                .pattern("IEI")
+                .define('T', Items.REDSTONE_TORCH)
+                .define('C', Items.COMPARATOR)
+                .define('I', Items.IRON_INGOT)
+                .define('E', core)
+                .unlockedBy("has_comparator", has(Items.COMPARATOR))
+                .save(output, id.apply(CircuitsBlocks.SIGNAL_COMPARATOR));
     }
 }

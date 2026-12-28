@@ -121,4 +121,27 @@ public class CreateDeviceGameTests {
             })
             .thenSucceed();
     }
+
+    @GameTest(template = "platform", timeoutTicks = 200)
+    public static void comparatorWithCreate(GameTestHelper helper) {
+        CircuitBench bench = new CircuitBench(helper, CircuitsBlocks.SIGNAL_COMPARATOR.get(), Direction.NORTH);
+        CircuitBench turned = new CircuitBench(helper, CircuitsBlocks.SIGNAL_COMPARATOR.get(), Direction.EAST);
+        helper.startSequence()
+            .thenExecute(() -> placeMachine(helper, CircuitsBlocks.SIGNAL_COMPARATOR.get(), Direction.NORTH))
+            .thenIdle(3)
+            .thenExecute(() -> {
+                assertGoggles(helper, "Signal Comparator", "Input: 0", "Threshold: 8", "Output: 0", "0 is below 8: Off");
+                speed(helper, Direction.NORTH, 256);
+            })
+            .thenIdle(MAX_DELAY)
+            .thenExecute(() -> {
+                bench.assertOutput(15, "a machine at full speed");
+                assertGoggles(helper, "Signal Comparator", "Input: 15", "Threshold: 8", "Output: 15", "15 is at least 8: On");
+                turn(helper);
+                turned.assertOutput(0, "no signal on its input after turning");
+                bench.power(Direction.EAST, 8);
+                turned.assertOutput(15, "a signal on its input after turning");
+            })
+            .thenSucceed();
+    }
 }

@@ -16,6 +16,7 @@
     "create_circuits:clock",
     "create_circuits:counter",
     "create_circuits:t_flip_flop",
+    "create_circuits:signal_comparator",
     {
       "id": "create_circuits:kinetic_threshold",
       "required": false

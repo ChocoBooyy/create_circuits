@@ -25,6 +25,8 @@
   "block.create_circuits.not_gate.tooltip": "Outputs 15 when its input is not powered",
   "block.create_circuits.or_gate": "OR Gate",
   "block.create_circuits.or_gate.tooltip": "Outputs 15 when at least one input is powered",
+  "block.create_circuits.signal_comparator": "Signal Comparator",
+  "block.create_circuits.signal_comparator.tooltip": "Outputs 15 when the input is at least as strong as the value you set by clicking",
   "block.create_circuits.sr_latch": "SR Latch",
   "block.create_circuits.sr_latch.tooltip": "Remembers its state: left input turns it on, right input turns it off",
   "block.create_circuits.subtractor": "Subtractor",
@@ -162,5 +164,6 @@
   "create_circuits.ponder.xor.text_3": "Matching inputs cancel out and the gate falls silent again",
   "create_circuits.ponder.xor.text_4": "Break the symmetry by dropping one input and the lamp lights again",
   "create_circuits.setting.period": "Period: %s ticks",
+  "create_circuits.setting.threshold": "Threshold: %s",
   "itemGroup.create_circuits": "Redstone Circuits"
 }

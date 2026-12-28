@@ -1,0 +1,7 @@
+{
+  "parent": "create_circuits:block/circuit_off",
+  "textures": {
+    "indicator": "minecraft:block/quartz_block_top",
+    "particle": "minecraft:block/quartz_block_top"
+  }
+}
