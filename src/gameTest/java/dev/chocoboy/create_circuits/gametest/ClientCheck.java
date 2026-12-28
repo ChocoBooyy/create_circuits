@@ -3,8 +3,12 @@ package dev.chocoboy.create_circuits.gametest;
 import com.mojang.logging.LogUtils;
 import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.compat.create.CreateCompat;
-import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractSignalBlock;
+import dev.chocoboy.create_circuits.content.blocks.chip.ChipBlock;
+import dev.chocoboy.create_circuits.content.blocks.chip.ChipPackerItem;
+import dev.chocoboy.create_circuits.content.blocks.chip.ChipPacking;
+import dev.chocoboy.create_circuits.content.blocks.chip.ChipSide;
+import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -68,6 +72,7 @@ public final class ClientCheck {
     private static BlockPos displays;
     private static BlockPos clock;
     private static BlockPos wires;
+    private static BlockPos chips;
 
     static {
         addStep("number_displays", ClientCheck::placeDisplays, ClientCheck::checkDisplays);
@@ -81,6 +86,19 @@ public final class ClientCheck {
         // Only the strength changes, the block state stays the same
         addStep("subtractor_on", minecraft -> placeSubtractor(minecraft, 5), minecraft -> checkSubtractor(minecraft, true));
         addStep("wires", ClientCheck::placeWires, ClientCheck::checkWires);
+        addStep("chips", ClientCheck::placeChips, ClientCheck::checkChips);
+        addStep("chip_packer", minecraft -> {
+            lookAtChipCircuit(minecraft, 0);
+            minecraft.player.getInventory().selected = 0;
+        }, minecraft -> KeyMapping.click(minecraft.options.keyUse.getKey()));
+        addStep("chip_selection", minecraft -> lookAtChipCircuit(minecraft, 1), minecraft -> {
+            checkCorner(minecraft, true);
+            KeyMapping.click(minecraft.options.keyUse.getKey());
+        });
+        addStep("chip_packed", minecraft -> {}, minecraft -> {
+            checkCorner(minecraft, false);
+            checkActionBar(minecraft, "Packed 2 blocks. Inputs: left, right. Outputs: front");
+        });
     }
 
     private static void addSettingStep(DeferredBlock<?> device, String expected) {
@@ -355,6 +373,49 @@ public final class ClientCheck {
     private static void checkWires(Minecraft minecraft) {
         check(minecraft.level.getBlockState(wires.east(3)).getValue(BlockStateProperties.POWER) == 15, "the wire is off");
         check(minecraft.level.getBlockState(wires.south(3)).getValue(BlockStateProperties.POWER) == 0, "the other wire is on");
+    }
+
+    private static void placeChips(Minecraft minecraft) {
+        chips = wires.offset(0, 0, 14);
+        onServer(minecraft, level -> {
+            level.setBlockAndUpdate(chips, ChipTests.facing(CircuitsBlocks.AND_GATE.get(), Direction.SOUTH));
+            level.setBlockAndUpdate(chips.north(), ChipTests.facing(CircuitsBlocks.NOT_GATE.get(), Direction.SOUTH));
+            level.setBlockAndUpdate(chips.west(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+            level.setBlockAndUpdate(chips.east(), Blocks.TARGET.defaultBlockState());
+            ItemStack chip = ChipTests.withDesign(ChipPacking.pack(level, chips, chips.north(), Direction.SOUTH).design());
+            for (int i = 0; i < 4; i++) {
+                Direction facing = Direction.from2DDataValue(i);
+                BlockPos pos = chips.offset(3 * i - 5, 0, -3);
+                ChipTests.place(level, pos, chip, facing);
+                level.setBlockAndUpdate(pos.relative(facing.getClockWise()), Blocks.REDSTONE_BLOCK.defaultBlockState());
+            }
+            level.setBlockAndUpdate(chips.offset(-3, 0, 0), ChipTests.facing(CircuitsBlocks.CUSTOM_CHIP.get(), Direction.SOUTH));
+            var inventory = level.players().getFirst().getInventory();
+            inventory.setItem(0, CircuitsBlocks.CHIP_PACKER.toStack());
+            inventory.setItem(1, CircuitsBlocks.CUSTOM_CHIP.toStack());
+            inventory.setItem(2, chip);
+        });
+        Vec3 middle = Vec3.atBottomCenterOf(chips).add(0, 0, -1.5);
+        view(minecraft, middle.add(0, 3.5, 3.5), middle);
+    }
+
+    private static void checkChips(Minecraft minecraft) {
+        for (int i = 0; i < 4; i++) {
+            var state = minecraft.level.getBlockState(chips.offset(3 * i - 5, 0, -3));
+            check(state.is(CircuitsBlocks.CUSTOM_CHIP.get()) && state.getValue(ChipBlock.LEFT) == ChipSide.INPUT_ON
+                && state.getValue(ChipBlock.RIGHT) == ChipSide.INPUT_OFF && state.getValue(ChipBlock.FRONT) == ChipSide.OUTPUT_ON
+                && state.getValue(ChipBlock.BACK) == ChipSide.NONE, "chip " + i + " looks like " + state);
+        }
+    }
+
+    private static void lookAtChipCircuit(Minecraft minecraft, int distance) {
+        Vec3 pos = Vec3.atBottomCenterOf(chips.north(distance));
+        view(minecraft, pos.add(0, 0.5, 2), pos);
+    }
+
+    private static void checkCorner(Minecraft minecraft, boolean selected) {
+        BlockPos corner = ChipPackerItem.getCorner(minecraft.player.getInventory().getItem(0), minecraft.level);
+        check(selected ? chips.equals(corner) : corner == null, "the first corner is " + corner);
     }
 
     private static void checkActionBar(Minecraft minecraft) {
