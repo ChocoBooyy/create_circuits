@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public abstract class AbstractSignalBlock extends Block implements EntityBlock {
+public abstract class AbstractSignalBlock extends Block implements EntityBlock, CircuitBlock {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty INPUT_A = BooleanProperty.create("input_a");
@@ -94,35 +94,31 @@ public abstract class AbstractSignalBlock extends Block implements EntityBlock {
     }
 
     @Override
+    public void refresh(BlockState state, Level level, BlockPos pos) {
+        Direction facing = state.getValue(FACING);
+        SignalInputs inputs = SignalReaders.readInputs(level, pos, facing, isTwoInput());
+        BlockState newState = state
+            .setValue(INPUT_A, inputs.a() > 0)
+            .setValue(INPUT_B, inputs.b() > 0);
+        if (!newState.equals(state)) {
+            level.setBlock(pos, newState, 2);
+        }
+        BlockEntity be = level.getBlockEntity(pos);
+        if (be instanceof AbstractSignalBE gate) gate.updateOutput();
+    }
+
+    @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
                                 BlockPos fromPos, boolean moving) {
         if (!level.isClientSide) {
-            Direction facing = state.getValue(FACING);
-            SignalInputs inputs = SignalReaders.readInputs(level, pos, facing, isTwoInput());
-            BlockState newState = state
-                .setValue(INPUT_A, inputs.a() > 0)
-                .setValue(INPUT_B, inputs.b() > 0);
-            if (!newState.equals(state)) {
-                level.setBlock(pos, newState, 2);
-            }
-            BlockEntity be = level.getBlockEntity(pos);
-            if (be instanceof AbstractSignalBE gate) gate.updateOutput();
+            refresh(state, level, pos);
         }
     }
 
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
         if (!level.isClientSide && !state.equals(oldState)) {
-            Direction facing = state.getValue(FACING);
-            SignalInputs inputs = SignalReaders.readInputs(level, pos, facing, isTwoInput());
-            BlockState newState = state
-                .setValue(INPUT_A, inputs.a() > 0)
-                .setValue(INPUT_B, inputs.b() > 0);
-            if (!newState.equals(state)) {
-                level.setBlock(pos, newState, 2);
-            }
-            BlockEntity be = level.getBlockEntity(pos);
-            if (be instanceof AbstractSignalBE gate) gate.updateOutput();
+            refresh(state, level, pos);
             level.updateNeighborsAt(pos, state.getBlock());
             level.updateNeighbourForOutputSignal(pos, state.getBlock());
         }

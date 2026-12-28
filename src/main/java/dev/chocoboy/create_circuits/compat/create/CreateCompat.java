@@ -4,6 +4,8 @@ import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.compat.create.ponder.CircuitsPonderPlugin;
 import dev.chocoboy.create_circuits.signal.SignalReaders;
 import net.createmod.ponder.foundation.PonderIndex;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 
 import java.util.function.BiConsumer;
 
@@ -17,6 +19,11 @@ public final class CreateCompat {
     public static void init() {
         SignalReaders.addSource((level, pos) -> CreateSignalHelper.getSpeedSignalFrom(level, pos, MAX_RPM));
         SignalReaders.addSource(CreateSignalHelper::getStressSignalFrom);
+        MachineWatcher.init();
+    }
+
+    public static void onCircuitLoaded(Level level, BlockPos pos) {
+        MachineWatcher.onCircuitLoaded(level, pos);
     }
 
     public static void registerPonder() {

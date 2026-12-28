@@ -1,5 +1,7 @@
 package dev.chocoboy.create_circuits.content.blocks.base;
 
+import dev.chocoboy.create_circuits.CreateCircuits;
+import dev.chocoboy.create_circuits.compat.create.CreateCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -14,6 +16,14 @@ public abstract class SyncedBlockEntity extends BlockEntity {
 
     protected SyncedBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (CreateCircuits.isCreateLoaded()) {
+            CreateCompat.onCircuitLoaded(level, worldPosition);
+        }
     }
 
     @Override

@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public abstract class AbstractFlipFlopBlock extends Block implements EntityBlock {
+public abstract class AbstractFlipFlopBlock extends Block implements EntityBlock, CircuitBlock {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -63,11 +63,16 @@ public abstract class AbstractFlipFlopBlock extends Block implements EntityBlock
     }
 
     @Override
+    public void refresh(BlockState state, Level level, BlockPos pos) {
+        BlockEntity be = level.getBlockEntity(pos);
+        if (be instanceof AbstractFlipFlopBE ff) ff.onNeighborChanged();
+    }
+
+    @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
                                 BlockPos fromPos, boolean moving) {
         if (!level.isClientSide) {
-            BlockEntity be = level.getBlockEntity(pos);
-            if (be instanceof AbstractFlipFlopBE ff) ff.onNeighborChanged();
+            refresh(state, level, pos);
         }
     }
 

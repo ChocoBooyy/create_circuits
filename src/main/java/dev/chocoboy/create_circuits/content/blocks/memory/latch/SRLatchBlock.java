@@ -46,10 +46,8 @@ public class SRLatchBlock extends AbstractFlipFlopBlock {
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean moving) {
-        if (!level.isClientSide) {
-            level.scheduleTick(pos, this, 1);
-        }
+    public void refresh(BlockState state, Level level, BlockPos pos) {
+        level.scheduleTick(pos, this, 1);
     }
 
     @Override

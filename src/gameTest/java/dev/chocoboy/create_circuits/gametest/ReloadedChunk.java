@@ -1,0 +1,63 @@
+package dev.chocoboy.create_circuits.gametest;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+public final class ReloadedChunk {
+
+    private static final int Y = 100;
+
+    private final GameTestHelper helper;
+    private final ServerLevel level;
+    private final ChunkPos chunk;
+
+    public ReloadedChunk(GameTestHelper helper, int offset) {
+        this.helper = helper;
+        this.level = helper.getLevel();
+        ChunkPos test = new ChunkPos(helper.absolutePos(BlockPos.ZERO));
+        this.chunk = new ChunkPos(test.x + offset, test.z + offset);
+    }
+
+    public BlockPos pos(int x, int z) {
+        return chunk.getBlockAt(x, Y, z);
+    }
+
+    public void set(BlockPos pos, BlockState state) {
+        level.setBlockAndUpdate(pos, state);
+    }
+
+    public BlockEntity blockEntity(BlockPos pos) {
+        return level.getBlockEntity(pos);
+    }
+
+    public int output(BlockPos pos) {
+        return level.getBlockState(pos).getAnalogOutputSignal(level, pos);
+    }
+
+    public void load() {
+        level.setChunkForced(chunk.x, chunk.z, true);
+    }
+
+    public void unload() {
+        level.setChunkForced(chunk.x, chunk.z, false);
+    }
+
+    public void assertTicking() {
+        helper.assertTrue(level.isPositionEntityTicking(pos(0, 0)), "chunk is not ticking yet");
+    }
+
+    public void assertUnloaded() {
+        helper.assertFalse(level.isLoaded(pos(0, 0)), "chunk is still loaded");
+    }
+
+    public void clear(BlockPos... positions) {
+        for (BlockPos pos : positions) {
+            level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        }
+    }
+}
