@@ -12,6 +12,10 @@
     "create_circuits:multiplier",
     "create_circuits:max",
     "create_circuits:min",
-    "create_circuits:sr_latch"
+    "create_circuits:sr_latch",
+    {
+      "id": "create_circuits:kinetic_threshold",
+      "required": false
+    }
   ]
 }

@@ -7,6 +7,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 
 public final class ReloadedChunk {
 
@@ -15,6 +16,8 @@ public final class ReloadedChunk {
     private final GameTestHelper helper;
     private final ServerLevel level;
     private final ChunkPos chunk;
+    private LevelChunk unloaded;
+    private int ticksUnloaded;
 
     public ReloadedChunk(GameTestHelper helper, int offset) {
         this.helper = helper;
@@ -31,6 +34,10 @@ public final class ReloadedChunk {
         level.setBlockAndUpdate(pos, state);
     }
 
+    public BlockState state(BlockPos pos) {
+        return level.getBlockState(pos);
+    }
+
     public BlockEntity blockEntity(BlockPos pos) {
         return level.getBlockEntity(pos);
     }
@@ -44,15 +51,19 @@ public final class ReloadedChunk {
     }
 
     public void unload() {
+        unloaded = level.getChunk(chunk.x, chunk.z);
+        ticksUnloaded = 0;
         level.setChunkForced(chunk.x, chunk.z, false);
     }
 
     public void assertTicking() {
         helper.assertTrue(level.isPositionEntityTicking(pos(0, 0)), "chunk is not ticking yet");
+        helper.assertTrue(level.getChunk(chunk.x, chunk.z) != unloaded, "chunk was kept in memory");
     }
 
     public void assertUnloaded() {
         helper.assertFalse(level.isLoaded(pos(0, 0)), "chunk is still loaded");
+        helper.assertTrue(++ticksUnloaded > 40, "chunk may still be in memory");
     }
 
     public void clear(BlockPos... positions) {

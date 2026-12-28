@@ -1,11 +1,14 @@
 package dev.chocoboy.create_circuits.infrastructure.datagen;
 
 import dev.chocoboy.create_circuits.CreateCircuits;
+import dev.chocoboy.create_circuits.compat.create.registry.CreateCircuitsBlocks;
+import dev.chocoboy.create_circuits.compat.create.threshold.KineticThresholdBlock;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractSignalBlock;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBlock;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
@@ -33,6 +36,25 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
                 gate(block);
             }
         }
+        kineticThreshold();
+    }
+
+    private void kineticThreshold() {
+        DeferredBlock<?> block = CreateCircuitsBlocks.KINETIC_THRESHOLD;
+        String name = block.getId().getPath();
+        ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(CreateCircuits.CREATE_ID, "block/brass_block");
+        getVariantBuilder(block.get()).forAllStates(state -> {
+            boolean on = state.getValue(KineticThresholdBlock.POWERED);
+            return ConfiguredModel.builder()
+                .modelFile(models()
+                    .withExistingParent(name + (on ? "_on" : "_off"), modLoc(on ? "block/circuit_on" : "block/circuit_off"))
+                    .texture("indicator", texture)
+                    .texture("particle", texture)
+                    .renderType("cutout_mipped"))
+                .rotationY(yRot(state.getValue(KineticThresholdBlock.FACING)))
+                .build();
+        });
+        itemModels().withExistingParent(name, modLoc("block/" + name + "_off"));
     }
 
     private void gate(DeferredBlock<?> block) {

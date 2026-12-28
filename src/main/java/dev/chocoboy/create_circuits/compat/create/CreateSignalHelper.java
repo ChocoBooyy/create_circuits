@@ -23,14 +23,13 @@ public final class CreateSignalHelper {
 
     public static int getStressSignalFrom(Level level, BlockPos pos) {
         BlockEntity be = level.getBlockEntity(pos);
-        if (be instanceof KineticBlockEntity kinetic && be instanceof KineticBlockEntityAccessor acc) {
-            float capacity = acc.getCapacity();
-            float stress = acc.getStress();
-            if (capacity <= 0) return 0;
-            float ratio = Mth.clamp(stress / capacity, 0f, 1f);
-            return Math.round(ratio * 15f);
-        }
-        return 0;
+        return be instanceof KineticBlockEntity kinetic ? Math.round(getStressRatio(kinetic) * 15f) : 0;
+    }
+
+    public static float getStressRatio(KineticBlockEntity machine) {
+        KineticBlockEntityAccessor network = (KineticBlockEntityAccessor) machine;
+        float capacity = network.getCapacity();
+        return capacity <= 0 ? 0 : Mth.clamp(network.getStress() / capacity, 0f, 1f);
     }
 
     public static int getSpeedSignal(Level level, BlockPos pos, int maxRpm) {

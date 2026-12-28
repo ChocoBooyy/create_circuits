@@ -50,14 +50,18 @@ public final class CircuitsBlocks {
 
     private CircuitsBlocks() {}
 
-    private static <T extends Block> DeferredBlock<T> register(
-            String name, Function<BlockBehaviour.Properties, T> factory) {
-        DeferredBlock<T> block = BLOCKS.register(name, () -> factory.apply(BlockBehaviour.Properties.of()
+    public static BlockBehaviour.Properties properties() {
+        return BlockBehaviour.Properties.of()
             .mapColor(MapColor.METAL)
             .strength(1.5f, 6.0f)
             .sound(SoundType.METAL)
             .noOcclusion()
-            .requiresCorrectToolForDrops()));
+            .requiresCorrectToolForDrops();
+    }
+
+    private static <T extends Block> DeferredBlock<T> register(
+            String name, Function<BlockBehaviour.Properties, T> factory) {
+        DeferredBlock<T> block = BLOCKS.register(name, () -> factory.apply(properties()));
         ITEMS.register(name, () -> new CircuitBlockItem(block.get(), new Item.Properties()));
         ALL_BLOCKS.add(block);
         return block;

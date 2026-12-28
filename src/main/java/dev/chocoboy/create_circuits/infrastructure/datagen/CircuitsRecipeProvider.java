@@ -1,6 +1,7 @@
 package dev.chocoboy.create_circuits.infrastructure.datagen;
 
 import dev.chocoboy.create_circuits.CreateCircuits;
+import dev.chocoboy.create_circuits.compat.create.registry.CreateCircuitsBlocks;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,9 +22,6 @@ import java.util.function.Function;
 
 public class CircuitsRecipeProvider extends RecipeProvider {
 
-    private static final ResourceLocation ELECTRON_TUBE =
-        ResourceLocation.fromNamespaceAndPath(CreateCircuits.CREATE_ID, "electron_tube");
-
     public CircuitsRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries);
     }
@@ -31,12 +29,32 @@ public class CircuitsRecipeProvider extends RecipeProvider {
     @Override
     protected void buildRecipes(RecipeOutput output) {
         ModLoadedCondition withCreate = new ModLoadedCondition(CreateCircuits.CREATE_ID);
-        Item electronTube = BuiltInRegistries.ITEM.getOptional(ELECTRON_TUBE).orElseThrow();
+        Item electronTube = createItem("electron_tube");
 
         buildCommonRecipes(output);
+        buildCreateRecipes(output.withConditions(withCreate), electronTube);
         buildCoreRecipes(output.withConditions(withCreate), electronTube, "has_electron_tube", DeferredBlock::getId);
         buildCoreRecipes(output.withConditions(new NotCondition(withCreate)), Items.QUARTZ, "has_quartz",
             block -> block.getId().withSuffix("_from_quartz"));
+    }
+
+    private void buildCreateRecipes(RecipeOutput output, Item electronTube) {
+        // Kinetic Threshold
+        Item cogwheel = createItem("cogwheel");
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CreateCircuitsBlocks.KINETIC_THRESHOLD.get())
+                .pattern("RWR")
+                .pattern("IEI")
+                .define('R', Items.REDSTONE)
+                .define('W', cogwheel)
+                .define('I', Items.IRON_INGOT)
+                .define('E', electronTube)
+                .unlockedBy("has_electron_tube", has(electronTube))
+                .save(output);
+    }
+
+    private static Item createItem(String name) {
+        return BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath(CreateCircuits.CREATE_ID, name))
+            .orElseThrow();
     }
 
     private void buildCommonRecipes(RecipeOutput output) {

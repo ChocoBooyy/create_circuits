@@ -42,6 +42,14 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("block.create_circuits.min.tooltip", "Outputs the weaker of its two inputs");
         add("block.create_circuits.sr_latch.tooltip", "Remembers its state: left input turns it on, right input turns it off");
 
+        add("block.create_circuits.kinetic_threshold", "Kinetic Threshold");
+        add("block.create_circuits.kinetic_threshold.tooltip", "Outputs 15 when a machine reaches the speed or stress you set");
+        add("create_circuits.kinetic_threshold.title", "Output From");
+        add("create_circuits.kinetic_threshold.speed", "Speed");
+        add("create_circuits.kinetic_threshold.stress", "Stress");
+        add("create_circuits.kinetic_threshold.rpm", "%s RPM");
+        add("create_circuits.kinetic_threshold.percent", "%s%% of capacity");
+
         addGoggleTexts();
         add("create_circuits.display_source.circuit_output", "Circuit Output");
 
@@ -73,5 +81,12 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("create_circuits.goggles.formula.latch_reset", "Reset: turned off");
         add("create_circuits.goggles.formula.latch_both", "Both inputs on: Reset wins");
         add("create_circuits.goggles.formula.latch_stored", "No input: stays %s");
+        add("create_circuits.goggles.speed", "Speed: %s");
+        add("create_circuits.goggles.stress", "Stress: %s");
+        add("create_circuits.goggles.threshold", "Threshold: %s");
+        add("create_circuits.goggles.rpm", "%s RPM");
+        add("create_circuits.goggles.percent", "%s%%");
+        add("create_circuits.goggles.formula.reached", "%s is at least %s: On");
+        add("create_circuits.goggles.formula.not_reached", "%s is below %s: Off");
     }
 }

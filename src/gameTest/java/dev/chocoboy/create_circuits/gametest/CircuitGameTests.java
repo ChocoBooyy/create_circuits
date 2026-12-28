@@ -1,5 +1,7 @@
 package dev.chocoboy.create_circuits.gametest;
 
+import dev.chocoboy.create_circuits.CreateCircuits;
+import dev.chocoboy.create_circuits.compat.create.CreateCompat;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractSignalBlock;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBlock;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
@@ -39,6 +41,16 @@ public class CircuitGameTests {
     private static final String PLATFORM = "platform";
     private static final List<String> IDS = List.of("and_gate", "or_gate", "not_gate", "nand_gate", "nor_gate",
         "xor_gate", "xnor_gate", "adder", "subtractor", "multiplier", "max", "min", "sr_latch");
+
+    @GameTest(template = "platform")
+    public static void onlyRegistersWhatWorks(GameTestHelper helper) {
+        long blocks = BuiltInRegistries.BLOCK.keySet().stream()
+            .filter(id -> id.getNamespace().equals(CreateCircuits.MOD_ID)).count();
+        int expected = CircuitsBlocks.getAllBlocks().size()
+            + (CreateCircuits.isCreateLoaded() ? CreateCompat.getBlocks().size() : 0);
+        helper.assertValueEqual(blocks, (long) expected, "number of registered blocks");
+        helper.succeed();
+    }
 
     /** These are saved in worlds and must never change. */
     @GameTest(template = PLATFORM)

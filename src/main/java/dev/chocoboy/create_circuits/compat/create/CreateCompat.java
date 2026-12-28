@@ -3,12 +3,15 @@ package dev.chocoboy.create_circuits.compat.create;
 import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.compat.create.display.CircuitsDisplaySources;
 import dev.chocoboy.create_circuits.compat.create.ponder.CircuitsPonderPlugin;
+import dev.chocoboy.create_circuits.compat.create.registry.CreateCircuitsBlocks;
 import dev.chocoboy.create_circuits.signal.SignalReaders;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
+import java.util.List;
 import java.util.function.BiConsumer;
 
 /** Only use after checking isCreateLoaded(), these classes need Create. */
@@ -23,6 +26,11 @@ public final class CreateCompat {
         SignalReaders.addSource(CreateSignalHelper::getStressSignalFrom);
         MachineWatcher.init();
         CircuitsDisplaySources.register(modEventBus);
+        CreateCircuitsBlocks.register(modEventBus);
+    }
+
+    public static List<DeferredBlock<?>> getBlocks() {
+        return CreateCircuitsBlocks.getAllBlocks();
     }
 
     public static void onCircuitLoaded(Level level, BlockPos pos) {

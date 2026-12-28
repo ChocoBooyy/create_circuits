@@ -1,0 +1,8 @@
+{
+  "parent": "create_circuits:block/circuit_on",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "indicator": "create:block/brass_block",
+    "particle": "create:block/brass_block"
+  }
+}
