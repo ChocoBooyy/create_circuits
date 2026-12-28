@@ -302,5 +302,16 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('E', core)
                 .unlockedBy("has_comparator", has(Items.COMPARATOR))
                 .save(output, id.apply(CircuitsBlocks.SELECTOR));
+
+        // Delay
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.DELAY.get())
+                .pattern("PRP")
+                .pattern("IEI")
+                .define('R', Items.REDSTONE)
+                .define('P', Items.REPEATER)
+                .define('I', Items.IRON_INGOT)
+                .define('E', core)
+                .unlockedBy("has_repeater", has(Items.REPEATER))
+                .save(output, id.apply(CircuitsBlocks.DELAY));
     }
 }

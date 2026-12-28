@@ -23,6 +23,7 @@ import dev.chocoboy.create_circuits.content.blocks.memory.toggle.TFlipFlopBlock;
 import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBlock;
 import dev.chocoboy.create_circuits.content.blocks.wire.CircuitWireBlock;
 import dev.chocoboy.create_circuits.content.blocks.wire.WireCrossingBlock;
+import dev.chocoboy.create_circuits.content.blocks.timing.delay.DelayBlock;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -65,6 +66,7 @@ public final class CircuitsBlocks {
     public static final DeferredBlock<WireCrossingBlock> WIRE_CROSSING = register("wire_crossing", WireCrossingBlock::new);
     public static final DeferredBlock<MemoryCellBlock> MEMORY_CELL = register("memory_cell", MemoryCellBlock::new);
     public static final DeferredBlock<SelectorBlock> SELECTOR = register("selector", SelectorBlock::new);
+    public static final DeferredBlock<DelayBlock> DELAY = register("delay", DelayBlock::new);
 
     private CircuitsBlocks() {}
 

@@ -217,4 +217,29 @@ public class CreateDeviceGameTests {
             })
             .thenSucceed();
     }
+
+    @GameTest(template = "platform", timeoutTicks = 200)
+    public static void delayWithCreate(GameTestHelper helper) {
+        CircuitBench bench = new CircuitBench(helper, CircuitsBlocks.DELAY.get(), Direction.NORTH);
+        CircuitBench turned = new CircuitBench(helper, CircuitsBlocks.DELAY.get(), Direction.EAST);
+        helper.startSequence()
+            .thenExecute(() -> placeMachine(helper, CircuitsBlocks.DELAY.get(), Direction.NORTH))
+            .thenIdle(3)
+            .thenExecute(() -> speed(helper, Direction.NORTH, 256))
+            .thenIdle(MAX_DELAY)
+            .thenExecute(() -> {
+                bench.assertOutput(0, "a machine that just started");
+                assertGoggles(helper, "Delay", "Input: 15", "Delay: 20 ticks", "Output: 0", "Passes its input on after 20 ticks");
+            })
+            .thenIdle(20)
+            .thenExecute(() -> {
+                bench.assertOutput(15, "a machine that started a while ago");
+                bench.power(Direction.EAST, 6);
+                turn(helper);
+                turned.assertOutput(15, "a new input that is on its way");
+            })
+            .thenIdle(20)
+            .thenExecute(() -> turned.assertOutput(6, "the input after turning"))
+            .thenSucceed();
+    }
 }

@@ -8,11 +8,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.ticks.LevelTicks;
 
 import java.util.List;
 
@@ -44,13 +41,11 @@ public class ClockBE extends AbstractDeviceBE implements Adjustable {
     @Override
     public void onNeighborChanged() {
         if (!(level instanceof ServerLevel server)) return;
-        LevelTicks<Block> ticks = server.getBlockTicks();
-        Block block = getBlockState().getBlock();
         if (updateInputs().a() > 0) {
             cancelTick(server);
             setOutput(0);
-        } else if (!ticks.hasScheduledTick(worldPosition, block)) {
-            level.scheduleTick(worldPosition, block, 1);
+        } else if (!hasTick(server)) {
+            level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
         }
     }
 
@@ -68,12 +63,6 @@ public class ClockBE extends AbstractDeviceBE implements Adjustable {
     private void scheduleSwitch(ServerLevel server) {
         cancelTick(server);
         server.scheduleTick(worldPosition, getBlockState().getBlock(), period / 2);
-    }
-
-    private void cancelTick(ServerLevel server) {
-        if (server.getBlockTicks().hasScheduledTick(worldPosition, getBlockState().getBlock())) {
-            server.getBlockTicks().clearArea(new BoundingBox(worldPosition));
-        }
     }
 
     @Override

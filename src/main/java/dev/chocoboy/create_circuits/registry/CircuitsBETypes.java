@@ -22,6 +22,7 @@ import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.toggle.TFlipFlopBE;
 import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
 import dev.chocoboy.create_circuits.content.blocks.wire.WireBlockEntity;
+import dev.chocoboy.create_circuits.content.blocks.timing.delay.DelayBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -101,6 +102,9 @@ public final class CircuitsBETypes {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SelectorBE>> SELECTOR =
         register(SelectorBE::new, CircuitsBlocks.SELECTOR);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DelayBE>> DELAY =
+        register(DelayBE::new, CircuitsBlocks.DELAY);
 
     private CircuitsBETypes() {}
 

@@ -4,10 +4,12 @@ import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import dev.chocoboy.create_circuits.signal.SignalReaders;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 public abstract class AbstractDeviceBE extends AbstractFlipFlopBE {
 
@@ -24,6 +26,14 @@ public abstract class AbstractDeviceBE extends AbstractFlipFlopBE {
     }
 
     protected void onScheduledTick() {}
+
+    protected boolean hasTick(ServerLevel server) {
+        return server.getBlockTicks().hasScheduledTick(worldPosition, getBlockState().getBlock());
+    }
+
+    protected void cancelTick(ServerLevel server) {
+        if (hasTick(server)) server.getBlockTicks().clearArea(new BoundingBox(worldPosition));
+    }
 
     @Override
     protected SignalInputs readInputs() {

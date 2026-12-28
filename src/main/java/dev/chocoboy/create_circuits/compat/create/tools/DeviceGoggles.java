@@ -8,6 +8,7 @@ import dev.chocoboy.create_circuits.content.blocks.memory.cell.MemoryCellBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.counter.CounterBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.toggle.TFlipFlopBE;
 import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
+import dev.chocoboy.create_circuits.content.blocks.timing.delay.DelayBE;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.MutableComponent;
@@ -64,6 +65,11 @@ final class DeviceGoggles {
                 lines.add(value("right_input", inputs.b()));
                 lines.add(value("control", inputs.control()));
                 yield text(inputs.control() > 0 ? "formula.selector_right" : "formula.selector_left");
+            }
+            case DelayBE delay -> {
+                lines.add(value("input", inputs.a()));
+                lines.add(value("delay", text("ticks", delay.getDelay())));
+                yield text("formula.delay", delay.getDelay());
             }
             default -> throw new IllegalArgumentException("No goggle text for " + device);
         };
