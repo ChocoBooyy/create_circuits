@@ -1,25 +1,18 @@
 package dev.chocoboy.create_circuits.content.blocks.base;
 
-import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
-import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.List;
-
-public abstract class AbstractFlipFlopBE extends SmartBlockEntity {
+public abstract class AbstractFlipFlopBE extends SyncedBlockEntity {
 
     protected int output;
 
     protected AbstractFlipFlopBE(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
-
-    @Override
-    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
 
     public int getOutput() {
         return output;
@@ -42,14 +35,14 @@ public abstract class AbstractFlipFlopBE extends SmartBlockEntity {
     public abstract void onNeighborChanged();
 
     @Override
-    protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
         compound.putInt("Output", output);
-        super.write(compound, registries, clientPacket);
+        super.saveAdditional(compound, registries);
     }
 
     @Override
-    protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
         output = compound.getInt("Output");
-        super.read(compound, registries, clientPacket);
+        super.loadAdditional(compound, registries);
     }
 }

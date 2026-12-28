@@ -1,7 +1,5 @@
 package dev.chocoboy.create_circuits.registry;
 
-import com.simibubi.create.foundation.data.CreateRegistrate;
-import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.adder.AdderBE;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.max.MaxBE;
@@ -16,75 +14,78 @@ import dev.chocoboy.create_circuits.content.blocks.logic.or.OrGateBE;
 import dev.chocoboy.create_circuits.content.blocks.logic.xnor.XnorGateBE;
 import dev.chocoboy.create_circuits.content.blocks.logic.xor.XorGateBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBE;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class CircuitsBETypes {
 
-    static final CreateRegistrate REGISTRATE = CreateCircuits.REGISTRATE;
+    private static final DeferredRegister<BlockEntityType<?>> TYPES =
+        DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, CreateCircuits.MOD_ID);
 
-    public static final BlockEntityEntry<AndGateBE> AND_GATE = REGISTRATE
-            .blockEntity("and_gate", AndGateBE::new)
-            .validBlocks(CircuitsBlocks.AND_GATE)
-            .register();
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AndGateBE>> AND_GATE =
+        register(AndGateBE::new, CircuitsBlocks.AND_GATE);
 
-    public static final BlockEntityEntry<OrGateBE> OR_GATE = REGISTRATE
-            .blockEntity("or_gate", OrGateBE::new)
-            .validBlocks(CircuitsBlocks.OR_GATE)
-            .register();
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OrGateBE>> OR_GATE =
+        register(OrGateBE::new, CircuitsBlocks.OR_GATE);
 
-    public static final BlockEntityEntry<NotGateBE> NOT_GATE = REGISTRATE
-            .blockEntity("not_gate", NotGateBE::new)
-            .validBlocks(CircuitsBlocks.NOT_GATE)
-            .register();
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NotGateBE>> NOT_GATE =
+        register(NotGateBE::new, CircuitsBlocks.NOT_GATE);
 
-    public static final BlockEntityEntry<NandGateBE> NAND_GATE = REGISTRATE
-            .blockEntity("nand_gate", NandGateBE::new)
-            .validBlocks(CircuitsBlocks.NAND_GATE)
-            .register();
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NandGateBE>> NAND_GATE =
+        register(NandGateBE::new, CircuitsBlocks.NAND_GATE);
 
-    public static final BlockEntityEntry<NorGateBE> NOR_GATE = REGISTRATE
-            .blockEntity("nor_gate", NorGateBE::new)
-            .validBlocks(CircuitsBlocks.NOR_GATE)
-            .register();
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NorGateBE>> NOR_GATE =
+        register(NorGateBE::new, CircuitsBlocks.NOR_GATE);
 
-    public static final BlockEntityEntry<XorGateBE> XOR_GATE = REGISTRATE
-            .blockEntity("xor_gate", XorGateBE::new)
-            .validBlocks(CircuitsBlocks.XOR_GATE)
-            .register();
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<XorGateBE>> XOR_GATE =
+        register(XorGateBE::new, CircuitsBlocks.XOR_GATE);
 
-    public static final BlockEntityEntry<XnorGateBE> XNOR_GATE = REGISTRATE
-            .blockEntity("xnor_gate", XnorGateBE::new)
-            .validBlocks(CircuitsBlocks.XNOR_GATE)
-            .register();
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<XnorGateBE>> XNOR_GATE =
+        register(XnorGateBE::new, CircuitsBlocks.XNOR_GATE);
 
-    public static final BlockEntityEntry<AdderBE> ADDER = REGISTRATE
-            .blockEntity("adder", AdderBE::new)
-            .validBlocks(CircuitsBlocks.ADDER)
-            .register();
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AdderBE>> ADDER =
+        register(AdderBE::new, CircuitsBlocks.ADDER);
 
-    public static final BlockEntityEntry<SubtractorBE> SUBTRACTOR = REGISTRATE
-            .blockEntity("subtractor", SubtractorBE::new)
-            .validBlocks(CircuitsBlocks.SUBTRACTOR)
-            .register();
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SubtractorBE>> SUBTRACTOR =
+        register(SubtractorBE::new, CircuitsBlocks.SUBTRACTOR);
 
-    public static final BlockEntityEntry<MultiplierBE> MULTIPLIER = REGISTRATE
-            .blockEntity("multiplier", MultiplierBE::new)
-            .validBlocks(CircuitsBlocks.MULTIPLIER)
-            .register();
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MultiplierBE>> MULTIPLIER =
+        register(MultiplierBE::new, CircuitsBlocks.MULTIPLIER);
 
-    public static final BlockEntityEntry<MaxBE> MAX = REGISTRATE
-            .blockEntity("max", MaxBE::new)
-            .validBlocks(CircuitsBlocks.MAX)
-            .register();
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MaxBE>> MAX =
+        register(MaxBE::new, CircuitsBlocks.MAX);
 
-    public static final BlockEntityEntry<MinBE> MIN = REGISTRATE
-            .blockEntity("min", MinBE::new)
-            .validBlocks(CircuitsBlocks.MIN)
-            .register();
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MinBE>> MIN =
+        register(MinBE::new, CircuitsBlocks.MIN);
 
-    public static final BlockEntityEntry<SRLatchBE> SR_LATCH = REGISTRATE
-            .blockEntity("sr_latch", SRLatchBE::new)
-            .validBlocks(CircuitsBlocks.SR_LATCH)
-            .register();
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SRLatchBE>> SR_LATCH =
+        register(SRLatchBE::new, CircuitsBlocks.SR_LATCH);
 
-    public static void register() {}
+    private CircuitsBETypes() {}
+
+    @FunctionalInterface
+    private interface Factory<T extends BlockEntity> {
+        T create(BlockEntityType<?> type, BlockPos pos, BlockState state);
+    }
+
+    private static <T extends BlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> register(
+            Factory<T> factory, DeferredBlock<?> block) {
+        DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> type =
+            DeferredHolder.create(Registries.BLOCK_ENTITY_TYPE, block.getId());
+        TYPES.register(block.getId().getPath(), () -> BlockEntityType.Builder
+            .of((pos, state) -> factory.create(type.get(), pos, state), block.get())
+            .build(null));
+        return type;
+    }
+
+    public static void register(IEventBus modEventBus) {
+        TYPES.register(modEventBus);
+    }
 }

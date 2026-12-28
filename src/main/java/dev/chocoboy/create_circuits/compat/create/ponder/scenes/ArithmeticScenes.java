@@ -1,4 +1,4 @@
-package dev.chocoboy.create_circuits.infrastructure.ponder.scenes;
+package dev.chocoboy.create_circuits.compat.create.ponder.scenes;
 
 import com.simibubi.create.content.redstone.analogLever.AnalogLeverBlockEntity;
 import com.simibubi.create.content.redstone.nixieTube.NixieTubeBlockEntity;

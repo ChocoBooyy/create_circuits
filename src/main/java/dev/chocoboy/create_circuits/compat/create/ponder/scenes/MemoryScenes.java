@@ -1,4 +1,4 @@
-package dev.chocoboy.create_circuits.infrastructure.ponder.scenes;
+package dev.chocoboy.create_circuits.compat.create.ponder.scenes;
 
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBlock;

@@ -1,7 +1,7 @@
-package dev.chocoboy.create_circuits.util;
+package dev.chocoboy.create_circuits.compat.create;
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
-import dev.chocoboy.create_circuits.mixin.KineticBlockEntityAccessor;
+import dev.chocoboy.create_circuits.compat.create.mixin.KineticBlockEntityAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;

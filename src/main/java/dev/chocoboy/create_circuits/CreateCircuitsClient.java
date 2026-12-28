@@ -1,7 +1,9 @@
 package dev.chocoboy.create_circuits;
 
-import dev.chocoboy.create_circuits.infrastructure.ponder.CircuitsPonderPlugin;
-import net.createmod.ponder.foundation.PonderIndex;
+import dev.chocoboy.create_circuits.compat.create.CreateCompat;
+import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
@@ -13,7 +15,12 @@ public final class CreateCircuitsClient {
         modEventBus.addListener(CreateCircuitsClient::onClientSetup);
     }
 
+    @SuppressWarnings("deprecation") // the replacement is a render_type in each model file
     private static void onClientSetup(FMLClientSetupEvent event) {
-        PonderIndex.addPlugin(new CircuitsPonderPlugin());
+        event.enqueueWork(() -> CircuitsBlocks.getAllBlocks().forEach(block ->
+            ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutoutMipped())));
+        if (CreateCircuits.isCreateLoaded()) {
+            CreateCompat.registerPonder();
+        }
     }
 }

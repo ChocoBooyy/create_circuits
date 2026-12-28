@@ -33,4 +33,4 @@ ordering="AFTER"
 side="BOTH"
 
 [[mixins]]
-config="create_circuits.mixins.json"
+config="create_circuits.create.mixins.json"

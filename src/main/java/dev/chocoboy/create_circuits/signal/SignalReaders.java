@@ -1,6 +1,5 @@
 package dev.chocoboy.create_circuits.signal;
 
-import dev.chocoboy.create_circuits.util.CreateSignalHelper;
 import dev.chocoboy.create_circuits.util.DirectionHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -8,11 +7,19 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
 public final class SignalReaders {
 
-    private static final int DEFAULT_MAX_RPM = 256;
+    private static final List<SignalSource> EXTRA_SOURCES = new CopyOnWriteArrayList<>();
 
     private SignalReaders() {}
+
+    /** Used by mod compatibility. */
+    public static void addSource(SignalSource source) {
+        EXTRA_SOURCES.add(source);
+    }
 
     public static SignalInputs readInputs(Level level, BlockPos pos, Direction facing, boolean twoInput) {
         if (twoInput) {
@@ -36,11 +43,11 @@ public final class SignalReaders {
         int analog = neighborState.hasAnalogOutputSignal()
                 ? neighborState.getAnalogOutputSignal(level, neighborPos)
                 : 0;
-        int createSpeed = CreateSignalHelper.getSpeedSignalFrom(level, neighborPos, DEFAULT_MAX_RPM);
-        int createStress = CreateSignalHelper.getStressSignalFrom(level, neighborPos);
 
-        int max = Math.max(Math.max(weak, direct), Math.max(analog, Math.max(createSpeed, createStress)));
+        int max = Math.max(Math.max(weak, direct), analog);
+        for (SignalSource source : EXTRA_SOURCES) {
+            max = Math.max(max, source.getSignal(level, neighborPos));
+        }
         return Mth.clamp(max, 0, 15);
     }
 }
-

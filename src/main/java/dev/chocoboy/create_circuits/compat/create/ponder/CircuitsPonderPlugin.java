@@ -1,4 +1,4 @@
-package dev.chocoboy.create_circuits.infrastructure.ponder;
+package dev.chocoboy.create_circuits.compat.create.ponder;
 
 import dev.chocoboy.create_circuits.CreateCircuits;
 import net.createmod.ponder.api.registration.PonderPlugin;

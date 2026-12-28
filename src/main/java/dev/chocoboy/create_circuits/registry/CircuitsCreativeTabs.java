@@ -16,9 +16,9 @@ public final class CircuitsCreativeTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CIRCUITS_TAB =
         TABS.register("circuits_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.create_circuits"))
-            .icon(() -> CircuitsBlocks.AND_GATE.asStack())
+            .icon(() -> CircuitsBlocks.AND_GATE.toStack())
             .displayItems((params, output) -> {
-                CircuitsBlocks.getAllBlocks().forEach(b -> output.accept(b.asStack()));
+                CircuitsBlocks.getAllBlocks().forEach(b -> output.accept(b.toStack()));
             })
             .build());
 

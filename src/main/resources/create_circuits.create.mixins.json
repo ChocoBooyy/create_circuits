@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "dev.chocoboy.create_circuits.mixin",
+  "package": "dev.chocoboy.create_circuits.compat.create.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["KineticBlockEntityAccessor"],
   "client": [],

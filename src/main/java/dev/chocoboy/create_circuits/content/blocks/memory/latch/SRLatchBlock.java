@@ -1,6 +1,5 @@
 package dev.chocoboy.create_circuits.content.blocks.memory.latch;
 
-import com.simibubi.create.foundation.block.IBE;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractFlipFlopBlock;
 import dev.chocoboy.create_circuits.registry.CircuitsBETypes;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
@@ -13,12 +12,11 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
-public class SRLatchBlock extends AbstractFlipFlopBlock implements IBE<SRLatchBE> {
+public class SRLatchBlock extends AbstractFlipFlopBlock {
 
     public static final BooleanProperty INPUT_A = BooleanProperty.create("input_a");
     public static final BooleanProperty INPUT_B = BooleanProperty.create("input_b");
@@ -84,13 +82,5 @@ public class SRLatchBlock extends AbstractFlipFlopBlock implements IBE<SRLatchBE
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new SRLatchBE(CircuitsBETypes.SR_LATCH.get(), pos, state);
-    }
-
-    @Override
-    public Class<SRLatchBE> getBlockEntityClass() { return SRLatchBE.class; }
-
-    @Override
-    public BlockEntityType<? extends SRLatchBE> getBlockEntityType() {
-        return CircuitsBETypes.SR_LATCH.get();
     }
 }

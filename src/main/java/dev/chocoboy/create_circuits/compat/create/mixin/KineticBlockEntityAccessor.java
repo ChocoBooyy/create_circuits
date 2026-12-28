@@ -1,4 +1,4 @@
-package dev.chocoboy.create_circuits.mixin;
+package dev.chocoboy.create_circuits.compat.create.mixin;
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import org.spongepowered.asm.mixin.Mixin;

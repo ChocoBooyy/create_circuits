@@ -1,20 +1,19 @@
-package dev.chocoboy.create_circuits.infrastructure.ponder;
+package dev.chocoboy.create_circuits.compat.create.ponder;
 
-import com.tterrag.registrate.util.entry.ItemProviderEntry;
-import com.tterrag.registrate.util.entry.RegistryEntry;
-import dev.chocoboy.create_circuits.infrastructure.ponder.scenes.ArithmeticScenes;
-import dev.chocoboy.create_circuits.infrastructure.ponder.scenes.LogicScenes;
-import dev.chocoboy.create_circuits.infrastructure.ponder.scenes.MemoryScenes;
+import dev.chocoboy.create_circuits.compat.create.ponder.scenes.ArithmeticScenes;
+import dev.chocoboy.create_circuits.compat.create.ponder.scenes.LogicScenes;
+import dev.chocoboy.create_circuits.compat.create.ponder.scenes.MemoryScenes;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 public final class CircuitsPonderScenes {
 
     private CircuitsPonderScenes() {}
 
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
-        PonderSceneRegistrationHelper<ItemProviderEntry<?, ?>> HELPER = helper.withKeyFunction(RegistryEntry::getId);
+        PonderSceneRegistrationHelper<DeferredBlock<?>> HELPER = helper.withKeyFunction(DeferredBlock::getId);
 
         HELPER.forComponents(CircuitsBlocks.AND_GATE)
                 .addStoryBoard("and", LogicScenes::andGate, CircuitsPonderTags.CIRCUITS);

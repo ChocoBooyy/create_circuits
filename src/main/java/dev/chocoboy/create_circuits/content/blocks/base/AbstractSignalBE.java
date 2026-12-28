@@ -1,7 +1,5 @@
 package dev.chocoboy.create_circuits.content.blocks.base;
 
-import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
-import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import dev.chocoboy.create_circuits.signal.SignalReaders;
 import net.minecraft.core.BlockPos;
@@ -12,18 +10,13 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-import java.util.List;
-
-public abstract class AbstractSignalBE extends SmartBlockEntity {
+public abstract class AbstractSignalBE extends SyncedBlockEntity {
 
     private int output;
 
     protected AbstractSignalBE(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
-
-    @Override
-    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
 
     public int compute(int a, int b) {
         return ((AbstractSignalBlock) getBlockState().getBlock()).compute(a, b);
@@ -56,14 +49,14 @@ public abstract class AbstractSignalBE extends SmartBlockEntity {
     }
 
     @Override
-    protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
         compound.putInt("Output", output);
-        super.write(compound, registries, clientPacket);
+        super.saveAdditional(compound, registries);
     }
 
     @Override
-    protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
         output = compound.getInt("Output");
-        super.read(compound, registries, clientPacket);
+        super.loadAdditional(compound, registries);
     }
 }
