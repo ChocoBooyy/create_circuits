@@ -1,0 +1,11 @@
+{
+  "parent": "create_circuits:block/custom_chip",
+  "overrides": [
+    {
+      "model": "create_circuits:block/custom_chip_packed",
+      "predicate": {
+        "create_circuits:packed": 1.0
+      }
+    }
+  ]
+}

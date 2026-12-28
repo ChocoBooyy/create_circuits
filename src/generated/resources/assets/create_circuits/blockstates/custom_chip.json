@@ -1,0 +1,684 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip",
+        "y": 180
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip",
+        "y": 270
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip"
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip",
+        "y": 90
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_die"
+      },
+      "when": {
+        "OR": [
+          {
+            "back": "input_off|input_on|output_off|output_on"
+          },
+          {
+            "left": "input_off|input_on|output_off|output_on"
+          },
+          {
+            "front": "input_off|input_on|output_off|output_on"
+          },
+          {
+            "right": "input_off|input_on|output_off|output_on"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off"
+      },
+      "when": {
+        "back": "input_off",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off",
+        "y": 90
+      },
+      "when": {
+        "facing": "north",
+        "left": "input_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "front": "input_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off",
+        "y": 270
+      },
+      "when": {
+        "facing": "north",
+        "right": "input_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off",
+        "y": 90
+      },
+      "when": {
+        "back": "input_off",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off",
+        "y": 180
+      },
+      "when": {
+        "facing": "east",
+        "left": "input_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "front": "input_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off"
+      },
+      "when": {
+        "facing": "east",
+        "right": "input_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off",
+        "y": 180
+      },
+      "when": {
+        "back": "input_off",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off",
+        "y": 270
+      },
+      "when": {
+        "facing": "south",
+        "left": "input_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off"
+      },
+      "when": {
+        "facing": "south",
+        "front": "input_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off",
+        "y": 90
+      },
+      "when": {
+        "facing": "south",
+        "right": "input_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off",
+        "y": 270
+      },
+      "when": {
+        "back": "input_off",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off"
+      },
+      "when": {
+        "facing": "west",
+        "left": "input_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "front": "input_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_off",
+        "y": 180
+      },
+      "when": {
+        "facing": "west",
+        "right": "input_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on"
+      },
+      "when": {
+        "back": "input_on",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on",
+        "y": 90
+      },
+      "when": {
+        "facing": "north",
+        "left": "input_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "front": "input_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on",
+        "y": 270
+      },
+      "when": {
+        "facing": "north",
+        "right": "input_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on",
+        "y": 90
+      },
+      "when": {
+        "back": "input_on",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on",
+        "y": 180
+      },
+      "when": {
+        "facing": "east",
+        "left": "input_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "front": "input_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on"
+      },
+      "when": {
+        "facing": "east",
+        "right": "input_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on",
+        "y": 180
+      },
+      "when": {
+        "back": "input_on",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on",
+        "y": 270
+      },
+      "when": {
+        "facing": "south",
+        "left": "input_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on"
+      },
+      "when": {
+        "facing": "south",
+        "front": "input_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on",
+        "y": 90
+      },
+      "when": {
+        "facing": "south",
+        "right": "input_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on",
+        "y": 270
+      },
+      "when": {
+        "back": "input_on",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on"
+      },
+      "when": {
+        "facing": "west",
+        "left": "input_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "front": "input_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_input_on",
+        "y": 180
+      },
+      "when": {
+        "facing": "west",
+        "right": "input_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off"
+      },
+      "when": {
+        "back": "output_off",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off",
+        "y": 90
+      },
+      "when": {
+        "facing": "north",
+        "left": "output_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "front": "output_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off",
+        "y": 270
+      },
+      "when": {
+        "facing": "north",
+        "right": "output_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off",
+        "y": 90
+      },
+      "when": {
+        "back": "output_off",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off",
+        "y": 180
+      },
+      "when": {
+        "facing": "east",
+        "left": "output_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "front": "output_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off"
+      },
+      "when": {
+        "facing": "east",
+        "right": "output_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off",
+        "y": 180
+      },
+      "when": {
+        "back": "output_off",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off",
+        "y": 270
+      },
+      "when": {
+        "facing": "south",
+        "left": "output_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off"
+      },
+      "when": {
+        "facing": "south",
+        "front": "output_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off",
+        "y": 90
+      },
+      "when": {
+        "facing": "south",
+        "right": "output_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off",
+        "y": 270
+      },
+      "when": {
+        "back": "output_off",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off"
+      },
+      "when": {
+        "facing": "west",
+        "left": "output_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "front": "output_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_off",
+        "y": 180
+      },
+      "when": {
+        "facing": "west",
+        "right": "output_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on"
+      },
+      "when": {
+        "back": "output_on",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on",
+        "y": 90
+      },
+      "when": {
+        "facing": "north",
+        "left": "output_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "front": "output_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on",
+        "y": 270
+      },
+      "when": {
+        "facing": "north",
+        "right": "output_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on",
+        "y": 90
+      },
+      "when": {
+        "back": "output_on",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on",
+        "y": 180
+      },
+      "when": {
+        "facing": "east",
+        "left": "output_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "front": "output_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on"
+      },
+      "when": {
+        "facing": "east",
+        "right": "output_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on",
+        "y": 180
+      },
+      "when": {
+        "back": "output_on",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on",
+        "y": 270
+      },
+      "when": {
+        "facing": "south",
+        "left": "output_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on"
+      },
+      "when": {
+        "facing": "south",
+        "front": "output_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on",
+        "y": 90
+      },
+      "when": {
+        "facing": "south",
+        "right": "output_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on",
+        "y": 270
+      },
+      "when": {
+        "back": "output_on",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on"
+      },
+      "when": {
+        "facing": "west",
+        "left": "output_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "front": "output_on"
+      }
+    },
+    {
+      "apply": {
+        "model": "create_circuits:block/custom_chip_output_on",
+        "y": 180
+      },
+      "when": {
+        "facing": "west",
+        "right": "output_on"
+      }
+    }
+  ]
+}

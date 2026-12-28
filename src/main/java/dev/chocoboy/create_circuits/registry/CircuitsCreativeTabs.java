@@ -20,6 +20,7 @@ public final class CircuitsCreativeTabs {
             .icon(() -> CircuitsBlocks.AND_GATE.toStack())
             .displayItems((params, output) -> {
                 CircuitsBlocks.getAllBlocks().forEach(b -> output.accept(b.toStack()));
+                output.accept(CircuitsBlocks.CHIP_PACKER);
                 if (CreateCircuits.isCreateLoaded()) {
                     CreateCompat.getBlocks().forEach(b -> output.accept(b.toStack()));
                 }

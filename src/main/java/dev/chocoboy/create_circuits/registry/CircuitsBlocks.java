@@ -7,6 +7,9 @@ import dev.chocoboy.create_circuits.content.blocks.arithmetic.max.MaxBlock;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.min.MinBlock;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.multiplier.MultiplierBlock;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.subtractor.SubtractorBlock;
+import dev.chocoboy.create_circuits.content.blocks.chip.ChipBlock;
+import dev.chocoboy.create_circuits.content.blocks.chip.ChipItem;
+import dev.chocoboy.create_circuits.content.blocks.chip.ChipPackerItem;
 import dev.chocoboy.create_circuits.content.blocks.comparison.comparator.SignalComparatorBlock;
 import dev.chocoboy.create_circuits.content.blocks.display.NumberDisplayBlock;
 import dev.chocoboy.create_circuits.content.blocks.logic.and.AndGateBlock;
@@ -35,11 +38,13 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 
 public final class CircuitsBlocks {
@@ -75,6 +80,10 @@ public final class CircuitsBlocks {
     public static final DeferredBlock<ConstantBlock> CONSTANT = register("constant", ConstantBlock::new);
     public static final DeferredBlock<DividerBlock> DIVIDER = register("divider", DividerBlock::new);
     public static final DeferredBlock<RandomizerBlock> RANDOMIZER = register("randomizer", RandomizerBlock::new);
+    public static final DeferredBlock<ChipBlock> CUSTOM_CHIP = register("custom_chip", ChipBlock::new, ChipItem::new);
+
+    public static final DeferredItem<ChipPackerItem> CHIP_PACKER =
+        ITEMS.registerItem("chip_packer", ChipPackerItem::new, new Item.Properties().stacksTo(1));
 
     private CircuitsBlocks() {}
 
@@ -89,8 +98,13 @@ public final class CircuitsBlocks {
 
     private static <T extends Block> DeferredBlock<T> register(
             String name, Function<BlockBehaviour.Properties, T> factory) {
+        return register(name, factory, CircuitBlockItem::new);
+    }
+
+    private static <T extends Block> DeferredBlock<T> register(
+            String name, Function<BlockBehaviour.Properties, T> factory, BiFunction<Block, Item.Properties, Item> itemFactory) {
         DeferredBlock<T> block = BLOCKS.register(name, () -> factory.apply(properties()));
-        ITEMS.register(name, () -> new CircuitBlockItem(block.get(), new Item.Properties()));
+        ITEMS.register(name, () -> itemFactory.apply(block.get(), new Item.Properties()));
         ALL_BLOCKS.add(block);
         return block;
     }

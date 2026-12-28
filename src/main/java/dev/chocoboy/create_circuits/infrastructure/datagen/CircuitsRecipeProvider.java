@@ -2,7 +2,9 @@ package dev.chocoboy.create_circuits.infrastructure.datagen;
 
 import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.compat.create.registry.CreateCircuitsBlocks;
+import dev.chocoboy.create_circuits.content.blocks.chip.ChipCopyRecipe;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
+import dev.chocoboy.create_circuits.registry.CircuitsRecipes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -10,12 +12,13 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.common.conditions.NotCondition;
-import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
@@ -33,9 +36,10 @@ public class CircuitsRecipeProvider extends RecipeProvider {
 
         buildCommonRecipes(output);
         buildCreateRecipes(output.withConditions(withCreate), electronTube);
-        buildCoreRecipes(output.withConditions(withCreate), electronTube, "has_electron_tube", DeferredBlock::getId);
+        buildCoreRecipes(output.withConditions(withCreate), electronTube, "has_electron_tube", DeferredHolder::getId);
         buildCoreRecipes(output.withConditions(new NotCondition(withCreate)), Items.QUARTZ, "has_quartz",
             block -> block.getId().withSuffix("_from_quartz"));
+        SpecialRecipeBuilder.special(ChipCopyRecipe::new).save(output, CircuitsRecipes.CHIP_COPY.getId());
     }
 
     private void buildCreateRecipes(RecipeOutput output, Item electronTube) {
@@ -109,7 +113,7 @@ public class CircuitsRecipeProvider extends RecipeProvider {
     }
 
     private void buildCoreRecipes(RecipeOutput output, Item core, String coreCriterion,
-                                  Function<DeferredBlock<?>, ResourceLocation> id) {
+                                  Function<DeferredHolder<?, ?>, ResourceLocation> id) {
         // AND Gate
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.AND_GATE.get())
                 .pattern("RIR")
@@ -356,5 +360,27 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('E', core)
                 .unlockedBy("has_dropper", has(Items.DROPPER))
                 .save(output, id.apply(CircuitsBlocks.RANDOMIZER));
+
+        // Custom Chip
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.CUSTOM_CHIP.get())
+                .pattern("WGW")
+                .pattern("GEG")
+                .pattern("WGW")
+                .define('W', CircuitsBlocks.CIRCUIT_WIRE.get())
+                .define('G', Items.GOLD_INGOT)
+                .define('E', core)
+                .unlockedBy("has_circuit_wire", has(CircuitsBlocks.CIRCUIT_WIRE.get()))
+                .save(output, id.apply(CircuitsBlocks.CUSTOM_CHIP));
+
+        // Chip Packer
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.CHIP_PACKER.get())
+                .pattern(" GE")
+                .pattern(" IG")
+                .pattern("I  ")
+                .define('G', Items.GOLD_INGOT)
+                .define('I', Items.IRON_INGOT)
+                .define('E', core)
+                .unlockedBy("has_custom_chip", has(CircuitsBlocks.CUSTOM_CHIP.get()))
+                .save(output, id.apply(CircuitsBlocks.CHIP_PACKER));
     }
 }

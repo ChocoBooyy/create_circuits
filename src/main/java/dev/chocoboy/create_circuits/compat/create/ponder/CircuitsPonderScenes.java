@@ -1,6 +1,7 @@
 package dev.chocoboy.create_circuits.compat.create.ponder;
 
 import dev.chocoboy.create_circuits.compat.create.ponder.scenes.ArithmeticScenes;
+import dev.chocoboy.create_circuits.compat.create.ponder.scenes.ChipScenes;
 import dev.chocoboy.create_circuits.compat.create.ponder.scenes.DeviceScenes;
 import dev.chocoboy.create_circuits.compat.create.ponder.scenes.KineticScenes;
 import dev.chocoboy.create_circuits.compat.create.ponder.scenes.LogicScenes;
@@ -73,6 +74,7 @@ public final class CircuitsPonderScenes {
         addOnPlatform(HELPER, CircuitsBlocks.RANDOMIZER, DeviceScenes::randomizer);
         addOnPlatform(HELPER, CircuitsBlocks.CIRCUIT_WIRE, WireScenes::circuitWire);
         addOnPlatform(HELPER, CircuitsBlocks.WIRE_CROSSING, WireScenes::wireCrossing);
+        addOnPlatform(HELPER, CircuitsBlocks.CUSTOM_CHIP, ChipScenes::customChip);
         addOnPlatform(HELPER, CreateCircuitsBlocks.KINETIC_THRESHOLD, KineticScenes::kineticThreshold);
         addOnPlatform(HELPER, CreateCircuitsBlocks.LOGIC_CLUTCH, KineticScenes::logicClutch);
     }

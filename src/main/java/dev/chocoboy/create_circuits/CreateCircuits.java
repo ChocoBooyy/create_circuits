@@ -1,11 +1,14 @@
 package dev.chocoboy.create_circuits;
 
 import dev.chocoboy.create_circuits.compat.create.CreateCompat;
+import dev.chocoboy.create_circuits.content.blocks.chip.ChipTicks;
 import dev.chocoboy.create_circuits.content.blocks.wire.WireNetworks;
 import dev.chocoboy.create_circuits.infrastructure.datagen.CircuitsDatagen;
 import dev.chocoboy.create_circuits.registry.CircuitsBETypes;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
+import dev.chocoboy.create_circuits.registry.CircuitsComponents;
 import dev.chocoboy.create_circuits.registry.CircuitsCreativeTabs;
+import dev.chocoboy.create_circuits.registry.CircuitsRecipes;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -22,9 +25,12 @@ public class CreateCircuits {
     public CreateCircuits(IEventBus modEventBus) {
         CircuitsBlocks.register(modEventBus);
         CircuitsBETypes.register(modEventBus);
+        CircuitsComponents.register(modEventBus);
+        CircuitsRecipes.register(modEventBus);
         CircuitsCreativeTabs.register(modEventBus);
         modEventBus.addListener(CircuitsDatagen::gatherData);
         WireNetworks.init();
+        ChipTicks.init();
         if (isCreateLoaded()) {
             CreateCompat.init(modEventBus);
         }

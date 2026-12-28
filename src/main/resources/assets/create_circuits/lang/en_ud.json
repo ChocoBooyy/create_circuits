@@ -5,6 +5,7 @@
   "block.create_circuits.clock": "ʞɔoןƆ",
   "block.create_circuits.constant": "ʇuɐʇsuoƆ",
   "block.create_circuits.counter": "ɹǝʇunoƆ",
+  "block.create_circuits.custom_chip": "dıɥƆ ɯoʇsnƆ",
   "block.create_circuits.delay": "ʎɐןǝᗡ",
   "block.create_circuits.divider": "ɹǝpıʌıᗡ",
   "block.create_circuits.max": "xɐW",
@@ -25,5 +26,6 @@
   "block.create_circuits.t_flip_flop": "doןℲ-dıןℲ ⟘",
   "block.create_circuits.wire_crossing": "ƃuıssoɹƆ ǝɹıM",
   "block.create_circuits.xnor_gate": "ǝʇɐ⅁ ɹouX",
-  "block.create_circuits.xor_gate": "ǝʇɐ⅁ ɹoX"
+  "block.create_circuits.xor_gate": "ǝʇɐ⅁ ɹoX",
+  "item.create_circuits.chip_packer": "ɹǝʞɔɐԀ dıɥƆ"
 }

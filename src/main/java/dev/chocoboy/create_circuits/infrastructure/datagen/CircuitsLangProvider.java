@@ -41,6 +41,8 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("block.create_circuits.constant", "Constant");
         add("block.create_circuits.divider", "Divider");
         add("block.create_circuits.randomizer", "Randomizer");
+        add("block.create_circuits.custom_chip", "Custom Chip");
+        add("item.create_circuits.chip_packer", "Chip Packer");
 
         add("block.create_circuits.and_gate.tooltip", "Outputs 15 when both inputs are powered");
         add("block.create_circuits.or_gate.tooltip", "Outputs 15 when at least one input is powered");
@@ -69,6 +71,8 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("block.create_circuits.constant.tooltip", "Always outputs the value you set by clicking");
         add("block.create_circuits.divider.tooltip", "Divides the left input by the right input; click to output the remainder instead");
         add("block.create_circuits.randomizer.tooltip", "Every pulse on the input picks a random value from 0 to 15");
+        add("block.create_circuits.custom_chip.tooltip", "Holds a whole circuit of up to 8 by 8 blocks, packed with a Chip Packer");
+        add("item.create_circuits.chip_packer.tooltip", "Click two opposite corners of a circuit to copy it into a blank Custom Chip; sneak to start over");
 
         add("block.create_circuits.kinetic_threshold", "Kinetic Threshold");
         add("block.create_circuits.kinetic_threshold.tooltip", "Outputs 15 when a machine reaches the speed or stress you set");
@@ -97,9 +101,35 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("create_circuits.divider.remainder", "Remainder");
 
         addGoggleTexts();
+        addChipTexts();
         add("create_circuits.display_source.circuit_output", "Circuit Output");
 
         CreateCompat.providePonderLang(this::add);
+    }
+
+    private void addChipTexts() {
+        add("create_circuits.chip.side.front", "front");
+        add("create_circuits.chip.side.back", "back");
+        add("create_circuits.chip.side.left", "left");
+        add("create_circuits.chip.side.right", "right");
+        add("create_circuits.chip.blank", "Blank");
+        add("create_circuits.chip.size", "Blocks inside: %s");
+        add("create_circuits.chip.inputs", "Inputs: %s");
+        add("create_circuits.chip.outputs", "Outputs: %s");
+        add("create_circuits.chip.corner", "First corner set. Click the opposite corner");
+        add("create_circuits.chip.cleared", "Selection cleared");
+        add("create_circuits.chip.packed", "Packed %s blocks");
+        add("create_circuits.chip.error.too_large", "Too far apart: a chip holds one layer of up to %s by %s blocks. This is the new first corner");
+        add("create_circuits.chip.error.cannot_pack", "%s cannot go into a chip");
+        add("create_circuits.chip.error.empty", "There is no circuit between these corners");
+        add("create_circuits.chip.error.no_connections", "Nothing goes in or out. Leave the levers, lamps or wires around the circuit in place");
+        add("create_circuits.chip.error.conflict", "Different signals cross the %s side. A chip has one connection on each side");
+        add("create_circuits.chip.error.unclear", "The wire on the %s side could be an input or an output. Put a lever or a lamp there");
+        add("create_circuits.chip.error.no_blank", "You need a blank Custom Chip");
+        add("create_circuits.goggles.chip_input", "Input %s: %s");
+        add("create_circuits.goggles.chip_output", "Output %s: %s");
+        add("create_circuits.goggles.chip_size", "%s blocks inside");
+        add("create_circuits.goggles.chip_blank", "Blank: use a Chip Packer");
     }
 
     private void addGoggleTexts() {

@@ -1,0 +1,172 @@
+{
+  "parent": "create_circuits:block/circuit_plate",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#base"
+        },
+        "east": {
+          "texture": "#circuit",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            3.0
+          ]
+        },
+        "north": {
+          "texture": "#circuit",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#circuit",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            3.0
+          ]
+        },
+        "up": {
+          "texture": "#circuit"
+        },
+        "west": {
+          "texture": "#circuit",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            3.0
+          ]
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#circuit",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            3.0
+          ]
+        },
+        "north": {
+          "texture": "#circuit",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#circuit",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            3.0
+          ]
+        },
+        "up": {
+          "texture": "#circuit"
+        },
+        "west": {
+          "texture": "#circuit",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            3.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#die",
+          "uv": [
+            4.0,
+            4.0,
+            12.0,
+            4.5
+          ]
+        },
+        "north": {
+          "texture": "#die",
+          "uv": [
+            4.0,
+            4.0,
+            12.0,
+            4.5
+          ]
+        },
+        "south": {
+          "texture": "#die",
+          "uv": [
+            4.0,
+            4.0,
+            12.0,
+            4.5
+          ]
+        },
+        "up": {
+          "texture": "#die"
+        },
+        "west": {
+          "texture": "#die",
+          "uv": [
+            4.0,
+            4.0,
+            12.0,
+            4.5
+          ]
+        }
+      },
+      "from": [
+        4,
+        3,
+        4
+      ],
+      "to": [
+        12,
+        3.25,
+        12
+      ]
+    }
+  ],
+  "textures": {
+    "circuit": "create_circuits:block/custom_chip/custom_chip",
+    "die": "create_circuits:block/custom_chip/custom_chip_die"
+  }
+}

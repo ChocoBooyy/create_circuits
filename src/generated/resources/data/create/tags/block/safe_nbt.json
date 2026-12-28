@@ -11,6 +11,7 @@
     "create_circuits:pulse",
     "create_circuits:constant",
     "create_circuits:divider",
-    "create_circuits:randomizer"
+    "create_circuits:randomizer",
+    "create_circuits:custom_chip"
   ]
 }

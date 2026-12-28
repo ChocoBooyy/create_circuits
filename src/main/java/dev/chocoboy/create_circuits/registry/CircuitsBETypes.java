@@ -7,6 +7,7 @@ import dev.chocoboy.create_circuits.content.blocks.arithmetic.max.MaxBE;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.min.MinBE;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.multiplier.MultiplierBE;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.subtractor.SubtractorBE;
+import dev.chocoboy.create_circuits.content.blocks.chip.ChipBE;
 import dev.chocoboy.create_circuits.content.blocks.comparison.comparator.SignalComparatorBE;
 import dev.chocoboy.create_circuits.content.blocks.display.NumberDisplayBE;
 import dev.chocoboy.create_circuits.content.blocks.logic.and.AndGateBE;
@@ -120,6 +121,9 @@ public final class CircuitsBETypes {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RandomizerBE>> RANDOMIZER =
         register(RandomizerBE::new, CircuitsBlocks.RANDOMIZER);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ChipBE>> CUSTOM_CHIP =
+        register(ChipBE::new, CircuitsBlocks.CUSTOM_CHIP);
 
     private CircuitsBETypes() {}
 

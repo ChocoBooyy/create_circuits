@@ -6,6 +6,9 @@ import dev.chocoboy.create_circuits.compat.create.registry.CreateCircuitsBlocks;
 import dev.chocoboy.create_circuits.compat.create.threshold.KineticThresholdBlock;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBlock;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractSignalBlock;
+import dev.chocoboy.create_circuits.content.blocks.chip.ChipBlock;
+import dev.chocoboy.create_circuits.content.blocks.chip.ChipItem;
+import dev.chocoboy.create_circuits.content.blocks.chip.ChipSide;
 import dev.chocoboy.create_circuits.content.blocks.display.NumberDisplayBlock;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBlock;
 import dev.chocoboy.create_circuits.content.blocks.wire.CircuitWireBlock;
@@ -18,12 +21,14 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.ModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
@@ -53,6 +58,8 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
                 wireCrossing();
             } else if (block == CircuitsBlocks.NUMBER_DISPLAY) {
                 numberDisplay(block);
+            } else if (block == CircuitsBlocks.CUSTOM_CHIP) {
+                customChip(block);
             } else if (block.get() instanceof AbstractDeviceBlock) {
                 device(block);
             } else {
@@ -197,6 +204,61 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
         track(item, WIRE + "off", 6, 11, 10, 16);
         track(item, OVER + "off", 0, 6, 16, 10);
         itemModels().getBuilder(name).parent(item);
+    }
+
+    private void customChip(DeferredBlock<?> block) {
+        String name = block.getId().getPath();
+        MultiPartBlockStateBuilder chip = getMultipartBuilder(block.get());
+        BlockModelBuilder blank = chipPackage(name);
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            chip.part().modelFile(blank).rotationY(yRot(facing)).addModel().condition(ChipBlock.FACING, facing).end();
+        }
+        MultiPartBlockStateBuilder.PartBuilder die = chip.part().modelFile(chipDie(wireModel(name + "_die"))).addModel().useOr();
+        ChipSide[] used = Arrays.stream(ChipSide.values()).filter(side -> side != ChipSide.NONE).toArray(ChipSide[]::new);
+        ChipBlock.SIDES.forEach(side -> die.condition(side, used));
+        die.end();
+        for (ChipSide use : used) {
+            BlockModelBuilder mark = chipMark(name + "_" + use.getSerializedName(), use);
+            for (Direction facing : Direction.Plane.HORIZONTAL) {
+                for (int i = 0; i < 4; i++) {
+                    // The model has the mark in front, but the sides start at the back
+                    chip.part().modelFile(mark).rotationY((yRot(facing) + 180 + 90 * i) % 360).addModel()
+                        .condition(ChipBlock.FACING, facing).condition(ChipBlock.SIDES.get(i), use).end();
+                }
+            }
+        }
+        itemModels().withExistingParent(name, modLoc("block/" + name)).override()
+            .predicate(ChipItem.PACKED, 1).model(chipDie(chipPackage(name + "_packed"))).end();
+        itemModels().basicItem(CircuitsBlocks.CHIP_PACKER.get());
+    }
+
+    private BlockModelBuilder chipPackage(String name) {
+        BlockModelBuilder model = wireModel(name).texture("circuit", modLoc("block/custom_chip/custom_chip"));
+        model.element().from(0, 0, 0).to(16, 2, 16).allFaces((side, face) -> chipFace(face, side, side == Direction.DOWN ? "#base" : "#circuit")).end();
+        model.element().from(2, 2, 2).to(14, 3, 14).allFacesExcept((side, face) -> chipFace(face, side, "#circuit"), Set.of(Direction.DOWN)).end();
+        return model;
+    }
+
+    private static void chipFace(ModelBuilder<BlockModelBuilder>.ElementBuilder.FaceBuilder face, Direction side, String texture) {
+        face.texture(texture);
+        if (side == Direction.DOWN) face.cullface(side);
+        else if (side != Direction.UP) face.uvs(2, 2, 14, 3);
+    }
+
+    private BlockModelBuilder chipDie(BlockModelBuilder model) {
+        model.texture("die", modLoc("block/custom_chip/custom_chip_die"));
+        model.element().from(4, 3, 4).to(12, 3.25f, 12).allFacesExcept((side, face) -> {
+            face.texture("#die");
+            if (side.getAxis().isHorizontal()) face.uvs(4, 4, 12, 4.5f);
+        }, Set.of(Direction.DOWN)).end();
+        return model;
+    }
+
+    private BlockModelBuilder chipMark(String name, ChipSide use) {
+        BlockModelBuilder model = wireModel(name).texture("mark", modLoc("block/custom_chip/" + name));
+        model.element().from(6, 2, 0).to(10, use.isOutput() ? 4 : 2.5f, 2)
+            .allFacesExcept((side, face) -> face.texture("#mark").uvs(6, 0, 10, 2), Set.of(Direction.DOWN)).end();
+        return model;
     }
 
     private BlockModelBuilder wireModel(String name) {

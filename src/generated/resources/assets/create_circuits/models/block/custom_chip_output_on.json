@@ -1,0 +1,61 @@
+{
+  "parent": "create_circuits:block/circuit_plate",
+  "elements": [
+    {
+      "faces": {
+        "east": {
+          "texture": "#mark",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            2.0
+          ]
+        },
+        "north": {
+          "texture": "#mark",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#mark",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#mark"
+        },
+        "west": {
+          "texture": "#mark",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            2.0
+          ]
+        }
+      },
+      "from": [
+        6,
+        2,
+        0
+      ],
+      "to": [
+        10,
+        4,
+        2
+      ]
+    }
+  ],
+  "textures": {
+    "mark": "create_circuits:block/custom_chip/custom_chip_output_on"
+  }
+}

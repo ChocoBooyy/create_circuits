@@ -3,6 +3,7 @@ package dev.chocoboy.create_circuits.infrastructure.datagen;
 import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.compat.create.CreateCompat;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBlock;
+import dev.chocoboy.create_circuits.content.blocks.chip.ChipBlock;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -28,7 +29,7 @@ public class CircuitsBlockTagsProvider extends BlockTagsProvider {
     protected void addTags(HolderLookup.Provider registries) {
         CircuitsBlocks.getAllBlocks().forEach(block -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(block.get()));
         // Create's schematics only copy the settings of blocks with this tag
-        CircuitsBlocks.getAllBlocks().stream().filter(block -> block.get() instanceof AbstractDeviceBlock)
+        CircuitsBlocks.getAllBlocks().stream().filter(block -> block.get() instanceof AbstractDeviceBlock || block.get() instanceof ChipBlock)
             .forEach(block -> tag(SAFE_NBT).add(block.get()));
         // Optional, these don't exist without Create
         CreateCompat.getBlocks().forEach(block -> tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(block.getId()));
