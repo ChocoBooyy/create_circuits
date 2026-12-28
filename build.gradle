@@ -30,6 +30,37 @@ repositories {
     maven { url = 'https://maven.architectury.dev' }
 }
 
+// Create is optional: main only compiles against it, withCreate adds it at runtime
+sourceSets {
+    main.resources {
+        srcDir 'src/generated/resources'
+        exclude '.cache/'
+    }
+    withCreate {
+        runtimeClasspath += main.output
+    }
+    gameTest {
+        compileClasspath += main.output
+        runtimeClasspath += main.output
+    }
+    gameTestWithCreate {
+        compileClasspath += main.output + gameTest.output
+        runtimeClasspath += main.output + gameTest.output
+    }
+}
+
+configurations {
+    createCompileOnly { canBeResolved = false; canBeConsumed = false }
+    createRuntimeOnly { canBeResolved = false; canBeConsumed = false }
+
+    compileOnly.extendsFrom createCompileOnly
+    withCreateRuntimeOnly.extendsFrom createCompileOnly, createRuntimeOnly, implementation, runtimeOnly
+    gameTestImplementation.extendsFrom implementation
+    gameTestRuntimeOnly.extendsFrom runtimeOnly
+    gameTestWithCreateImplementation.extendsFrom createCompileOnly, implementation
+    gameTestWithCreateRuntimeOnly.extendsFrom createRuntimeOnly, runtimeOnly
+}
+
 neoForge {
     version = project.neo_version
 
@@ -38,49 +69,100 @@ neoForge {
         minecraftVersion = project.minecraft_version
     }
 
+    addModdingDependenciesTo sourceSets.withCreate
+    addModdingDependenciesTo sourceSets.gameTest
+    addModdingDependenciesTo sourceSets.gameTestWithCreate
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+        gameTests {
+            sourceSet(sourceSets.gameTest)
+        }
+        gameTestsWithCreate {
+            sourceSet(sourceSets.gameTest)
+            sourceSet(sourceSets.gameTestWithCreate)
+        }
+    }
+
     runs {
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+            loadedMods = [mods."${mod_id}"]
+        }
         client {
             client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            sourceSet = sourceSets.withCreate
+        }
+        clientWithoutCreate {
+            client()
+            gameDirectory = file('run/without_create')
         }
         server {
             server()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            sourceSet = sourceSets.withCreate
+            programArgument '--nogui'
+        }
+        serverWithoutCreate {
+            server()
+            gameDirectory = file('run/without_create')
             programArgument '--nogui'
         }
         data {
             data()
+            sourceSet = sourceSets.withCreate
             programArguments.addAll '--mod', project.mod_id,
                 '--all',
                 '--output', file('src/generated/resources').absolutePath,
                 '--existing', file('src/main/resources').absolutePath,
                 '--existing-mod', 'create'
         }
-        configureEach {
-            systemProperty 'forge.logging.markers', 'REGISTRIES'
-            logLevel = org.slf4j.event.Level.DEBUG
+
+        // Automated checks
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTestWithCreate
+            loadedMods = [mods."${mod_id}", mods.gameTestsWithCreate]
+            gameDirectory = layout.buildDirectory.dir('gameTest/server_with_create')
+        }
+        gameTestServerWithoutCreate {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods."${mod_id}", mods.gameTests]
+            gameDirectory = layout.buildDirectory.dir('gameTest/server_without_create')
+        }
+        clientCheck {
+            client()
+            sourceSet = sourceSets.gameTestWithCreate
+            loadedMods = [mods."${mod_id}", mods.gameTestsWithCreate]
+            gameDirectory = layout.buildDirectory.dir('gameTest/client_with_create')
+        }
+        clientCheckWithoutCreate {
+            client()
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods."${mod_id}", mods.gameTests]
+            gameDirectory = layout.buildDirectory.dir('gameTest/client_without_create')
+        }
+        named { it.startsWith('gameTest') || it.startsWith('clientCheck') }.configureEach {
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'create_circuits_tests'
+        }
+        named { it.startsWith('clientCheck') }.configureEach {
+            systemProperty 'create_circuits.clientCheck', 'true'
         }
     }
-
-    mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
-        }
-    }
-}
-
-sourceSets.main.resources {
-    srcDir 'src/generated/resources'
-    exclude '.cache/'
 }
 
 dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
-    implementation("com.simibubi.create:create-${minecraft_version}:${create_version}") { transitive = false }
-    implementation "net.createmod.ponder:Ponder-NeoForge-${minecraft_version}:${ponder_version}"
-    compileOnly "dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}"
-    runtimeOnly "dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}"
-    implementation "com.tterrag.registrate:Registrate:${registrate_version}"
+
+    createCompileOnly("com.simibubi.create:create-${minecraft_version}:${create_version}") { transitive = false }
+    createCompileOnly "net.createmod.ponder:Ponder-NeoForge-${minecraft_version}:${ponder_version}"
+    createCompileOnly "dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}"
+    createCompileOnly "com.tterrag.registrate:Registrate:${registrate_version}"
+    createRuntimeOnly "dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}"
+
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"

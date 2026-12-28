@@ -1,18 +1,28 @@
 package dev.chocoboy.create_circuits.infrastructure.datagen;
 
-import com.simibubi.create.AllItems;
+import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
+import net.neoforged.neoforge.common.conditions.NotCondition;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Function;
 
 public class CircuitsRecipeProvider extends RecipeProvider {
+
+    private static final ResourceLocation ELECTRON_TUBE =
+        ResourceLocation.fromNamespaceAndPath(CreateCircuits.CREATE_ID, "electron_tube");
 
     public CircuitsRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries);
@@ -20,26 +30,16 @@ public class CircuitsRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes(RecipeOutput output) {
-        // AND Gate
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.AND_GATE.get())
-                .pattern("RIR")
-                .pattern("IEI")
-                .define('R', Items.REDSTONE)
-                .define('I', Items.IRON_INGOT)
-                .define('E', AllItems.ELECTRON_TUBE.get())
-                .unlockedBy("has_electron_tube", has(AllItems.ELECTRON_TUBE.get()))
-                .save(output);
+        ModLoadedCondition withCreate = new ModLoadedCondition(CreateCircuits.CREATE_ID);
+        Item electronTube = BuiltInRegistries.ITEM.getOptional(ELECTRON_TUBE).orElseThrow();
 
-        // OR Gate
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.OR_GATE.get())
-                .pattern("RER")
-                .pattern("III")
-                .define('R', Items.REDSTONE)
-                .define('I', Items.IRON_INGOT)
-                .define('E', AllItems.ELECTRON_TUBE.get())
-                .unlockedBy("has_electron_tube", has(AllItems.ELECTRON_TUBE.get()))
-                .save(output);
+        buildCommonRecipes(output);
+        buildCoreRecipes(output.withConditions(withCreate), electronTube, "has_electron_tube", DeferredBlock::getId);
+        buildCoreRecipes(output.withConditions(new NotCondition(withCreate)), Items.QUARTZ, "has_quartz",
+            block -> block.getId().withSuffix("_from_quartz"));
+    }
 
+    private void buildCommonRecipes(RecipeOutput output) {
         // NOT Gate
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.NOT_GATE.get())
                 .pattern("TIT")
@@ -68,16 +68,6 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_or_gate", has(CircuitsBlocks.OR_GATE.get()))
                 .save(output);
 
-        // XOR Gate
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.XOR_GATE.get())
-                .pattern("CEC")
-                .pattern("I I")
-                .define('C', Items.COMPARATOR)
-                .define('E', AllItems.ELECTRON_TUBE.get())
-                .define('I', Items.IRON_INGOT)
-                .unlockedBy("has_comparator", has(Items.COMPARATOR))
-                .save(output);
-
         // XNOR Gate
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.XNOR_GATE.get())
                 .pattern(" T ")
@@ -87,6 +77,39 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('I', Items.IRON_INGOT)
                 .unlockedBy("has_xor_gate", has(CircuitsBlocks.XOR_GATE.get()))
                 .save(output);
+    }
+
+    private void buildCoreRecipes(RecipeOutput output, Item core, String coreCriterion,
+                                  Function<DeferredBlock<?>, ResourceLocation> id) {
+        // AND Gate
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.AND_GATE.get())
+                .pattern("RIR")
+                .pattern("IEI")
+                .define('R', Items.REDSTONE)
+                .define('I', Items.IRON_INGOT)
+                .define('E', core)
+                .unlockedBy(coreCriterion, has(core))
+                .save(output, id.apply(CircuitsBlocks.AND_GATE));
+
+        // OR Gate
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.OR_GATE.get())
+                .pattern("RER")
+                .pattern("III")
+                .define('R', Items.REDSTONE)
+                .define('I', Items.IRON_INGOT)
+                .define('E', core)
+                .unlockedBy(coreCriterion, has(core))
+                .save(output, id.apply(CircuitsBlocks.OR_GATE));
+
+        // XOR Gate
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.XOR_GATE.get())
+                .pattern("CEC")
+                .pattern("I I")
+                .define('C', Items.COMPARATOR)
+                .define('E', core)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_comparator", has(Items.COMPARATOR))
+                .save(output, id.apply(CircuitsBlocks.XOR_GATE));
 
         // Adder
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.ADDER.get())
@@ -95,9 +118,9 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('R', Items.REDSTONE)
                 .define('C', Items.COMPARATOR)
                 .define('I', Items.IRON_INGOT)
-                .define('E', AllItems.ELECTRON_TUBE.get())
+                .define('E', core)
                 .unlockedBy("has_comparator", has(Items.COMPARATOR))
-                .save(output);
+                .save(output, id.apply(CircuitsBlocks.ADDER));
 
         // Subtractor
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.SUBTRACTOR.get())
@@ -107,9 +130,9 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('R', Items.REDSTONE)
                 .define('C', Items.COMPARATOR)
                 .define('I', Items.IRON_INGOT)
-                .define('E', AllItems.ELECTRON_TUBE.get())
+                .define('E', core)
                 .unlockedBy("has_comparator", has(Items.COMPARATOR))
-                .save(output);
+                .save(output, id.apply(CircuitsBlocks.SUBTRACTOR));
 
         // Multiplier
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.MULTIPLIER.get())
@@ -118,9 +141,9 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('R', Items.REDSTONE)
                 .define('G', Items.GOLD_INGOT)
                 .define('I', Items.IRON_INGOT)
-                .define('E', AllItems.ELECTRON_TUBE.get())
+                .define('E', core)
                 .unlockedBy("has_gold", has(Items.GOLD_INGOT))
-                .save(output);
+                .save(output, id.apply(CircuitsBlocks.MULTIPLIER));
 
         // Max
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.MAX.get())
@@ -129,9 +152,9 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .pattern(" R ")
                 .define('R', Items.REDSTONE)
                 .define('I', Items.IRON_INGOT)
-                .define('E', AllItems.ELECTRON_TUBE.get())
-                .unlockedBy("has_electron_tube", has(AllItems.ELECTRON_TUBE.get()))
-                .save(output);
+                .define('E', core)
+                .unlockedBy(coreCriterion, has(core))
+                .save(output, id.apply(CircuitsBlocks.MAX));
 
         // Min
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.MIN.get())
@@ -140,9 +163,9 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .pattern("R R")
                 .define('R', Items.REDSTONE)
                 .define('I', Items.IRON_INGOT)
-                .define('E', AllItems.ELECTRON_TUBE.get())
-                .unlockedBy("has_electron_tube", has(AllItems.ELECTRON_TUBE.get()))
-                .save(output);
+                .define('E', core)
+                .unlockedBy(coreCriterion, has(core))
+                .save(output, id.apply(CircuitsBlocks.MIN));
 
         // SR Latch
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.SR_LATCH.get())
@@ -151,8 +174,8 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('R', Items.REDSTONE)
                 .define('T', Items.REDSTONE_TORCH)
                 .define('I', Items.IRON_INGOT)
-                .define('E', AllItems.ELECTRON_TUBE.get())
+                .define('E', core)
                 .unlockedBy("has_redstone_torch", has(Items.REDSTONE_TORCH))
-                .save(output);
+                .save(output, id.apply(CircuitsBlocks.SR_LATCH));
     }
 }
