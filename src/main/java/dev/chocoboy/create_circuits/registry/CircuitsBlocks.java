@@ -13,6 +13,7 @@ import dev.chocoboy.create_circuits.content.blocks.logic.nand.NandGateBlock;
 import dev.chocoboy.create_circuits.content.blocks.logic.nor.NorGateBlock;
 import dev.chocoboy.create_circuits.content.blocks.logic.not.NotGateBlock;
 import dev.chocoboy.create_circuits.content.blocks.logic.or.OrGateBlock;
+import dev.chocoboy.create_circuits.content.blocks.logic.selector.SelectorBlock;
 import dev.chocoboy.create_circuits.content.blocks.logic.xnor.XnorGateBlock;
 import dev.chocoboy.create_circuits.content.blocks.logic.xor.XorGateBlock;
 import dev.chocoboy.create_circuits.content.blocks.memory.cell.MemoryCellBlock;
@@ -63,6 +64,7 @@ public final class CircuitsBlocks {
     public static final DeferredBlock<CircuitWireBlock> CIRCUIT_WIRE = register("circuit_wire", CircuitWireBlock::new);
     public static final DeferredBlock<WireCrossingBlock> WIRE_CROSSING = register("wire_crossing", WireCrossingBlock::new);
     public static final DeferredBlock<MemoryCellBlock> MEMORY_CELL = register("memory_cell", MemoryCellBlock::new);
+    public static final DeferredBlock<SelectorBlock> SELECTOR = register("selector", SelectorBlock::new);
 
     private CircuitsBlocks() {}
 

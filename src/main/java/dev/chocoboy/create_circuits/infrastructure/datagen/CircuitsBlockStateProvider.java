@@ -37,7 +37,8 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
         Map.entry(CircuitsBlocks.COUNTER, "lapis_block"),
         Map.entry(CircuitsBlocks.T_FLIP_FLOP, "copper_block"),
         Map.entry(CircuitsBlocks.SIGNAL_COMPARATOR, "quartz_block_top"),
-        Map.entry(CircuitsBlocks.MEMORY_CELL, "emerald_block"));
+        Map.entry(CircuitsBlocks.MEMORY_CELL, "emerald_block"),
+        Map.entry(CircuitsBlocks.SELECTOR, "amethyst_block"));
 
     public CircuitsBlockStateProvider(PackOutput output, ExistingFileHelper helper) {
         super(output, CreateCircuits.MOD_ID, helper);

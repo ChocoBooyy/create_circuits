@@ -13,6 +13,7 @@ import dev.chocoboy.create_circuits.content.blocks.logic.nand.NandGateBE;
 import dev.chocoboy.create_circuits.content.blocks.logic.nor.NorGateBE;
 import dev.chocoboy.create_circuits.content.blocks.logic.not.NotGateBE;
 import dev.chocoboy.create_circuits.content.blocks.logic.or.OrGateBE;
+import dev.chocoboy.create_circuits.content.blocks.logic.selector.SelectorBE;
 import dev.chocoboy.create_circuits.content.blocks.logic.xnor.XnorGateBE;
 import dev.chocoboy.create_circuits.content.blocks.logic.xor.XorGateBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.cell.MemoryCellBE;
@@ -97,6 +98,9 @@ public final class CircuitsBETypes {
         register(WireBlockEntity::new, CircuitsBlocks.WIRE_CROSSING);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MemoryCellBE>> MEMORY_CELL =
         register(MemoryCellBE::new, CircuitsBlocks.MEMORY_CELL);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SelectorBE>> SELECTOR =
+        register(SelectorBE::new, CircuitsBlocks.SELECTOR);
 
     private CircuitsBETypes() {}
 

@@ -189,4 +189,32 @@ public class CreateDeviceGameTests {
             })
             .thenSucceed();
     }
+
+    @GameTest(template = "platform", timeoutTicks = 200)
+    public static void selectorWithCreate(GameTestHelper helper) {
+        CircuitBench bench = new CircuitBench(helper, CircuitsBlocks.SELECTOR.get(), Direction.NORTH);
+        CircuitBench turned = new CircuitBench(helper, CircuitsBlocks.SELECTOR.get(), Direction.EAST);
+        helper.startSequence()
+            .thenExecute(() -> {
+                placeMachine(helper, CircuitsBlocks.SELECTOR.get(), Direction.NORTH);
+                bench.power(bench.left(), 4);
+                bench.power(bench.right(), 11);
+            })
+            .thenIdle(3)
+            .thenExecute(() -> {
+                bench.assertOutput(4, "an idle machine as control");
+                assertGoggles(helper, "Selector", "Left input: 4", "Right input: 11", "Control (back): 0", "Output: 4",
+                    "Control off: passes the left input");
+                speed(helper, Direction.NORTH, 256);
+            })
+            .thenIdle(MAX_DELAY)
+            .thenExecute(() -> {
+                bench.assertOutput(11, "a running machine as control");
+                assertGoggles(helper, "Selector", "Left input: 4", "Right input: 11", "Control (back): 15", "Output: 11",
+                    "Control on: passes the right input");
+                turn(helper);
+                turned.assertOutput(15, "other inputs after turning");
+            })
+            .thenSucceed();
+    }
 }

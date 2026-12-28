@@ -21,6 +21,7 @@
     "create_circuits:circuit_wire",
     "create_circuits:wire_crossing",
     "create_circuits:memory_cell",
+    "create_circuits:selector",
     {
       "id": "create_circuits:kinetic_threshold",
       "required": false

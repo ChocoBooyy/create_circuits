@@ -291,5 +291,16 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('E', core)
                 .unlockedBy("has_chest", has(Items.CHEST))
                 .save(output, id.apply(CircuitsBlocks.MEMORY_CELL));
+
+        // Selector
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.SELECTOR.get())
+                .pattern("CRC")
+                .pattern("IEI")
+                .define('R', Items.REDSTONE)
+                .define('C', Items.COMPARATOR)
+                .define('I', Items.IRON_INGOT)
+                .define('E', core)
+                .unlockedBy("has_comparator", has(Items.COMPARATOR))
+                .save(output, id.apply(CircuitsBlocks.SELECTOR));
     }
 }

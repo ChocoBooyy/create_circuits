@@ -3,6 +3,7 @@ package dev.chocoboy.create_circuits.compat.create.tools;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBE;
 import dev.chocoboy.create_circuits.content.blocks.comparison.comparator.SignalComparatorBE;
 import dev.chocoboy.create_circuits.content.blocks.display.NumberDisplayBE;
+import dev.chocoboy.create_circuits.content.blocks.logic.selector.SelectorBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.cell.MemoryCellBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.counter.CounterBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.toggle.TFlipFlopBE;
@@ -57,6 +58,12 @@ final class DeviceGoggles {
                 lines.add(value("value_input", inputs.a()));
                 lines.add(value("store", inputs.b()));
                 yield text("formula.cell", inputs.a());
+            }
+            case SelectorBE selector -> {
+                lines.add(value("left_input", inputs.a()));
+                lines.add(value("right_input", inputs.b()));
+                lines.add(value("control", inputs.control()));
+                yield text(inputs.control() > 0 ? "formula.selector_right" : "formula.selector_left");
             }
             default -> throw new IllegalArgumentException("No goggle text for " + device);
         };

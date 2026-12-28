@@ -20,6 +20,7 @@ public abstract class SyncedBlockEntity extends BlockEntity {
 
     private static final String INPUT_A = "InputA";
     private static final String INPUT_B = "InputB";
+    private static final String CONTROL = "InputControl";
 
     @Nullable
     private SignalInputs inputs;
@@ -62,7 +63,7 @@ public abstract class SyncedBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
         super.loadAdditional(compound, registries);
         if (compound.contains(INPUT_A)) {
-            inputs = new SignalInputs(compound.getInt(INPUT_A), compound.getInt(INPUT_B));
+            inputs = new SignalInputs(compound.getInt(INPUT_A), compound.getInt(INPUT_B), compound.getInt(CONTROL));
         }
     }
 
@@ -72,6 +73,7 @@ public abstract class SyncedBlockEntity extends BlockEntity {
         SignalInputs current = getInputs();
         tag.putInt(INPUT_A, current.a());
         tag.putInt(INPUT_B, current.b());
+        tag.putInt(CONTROL, current.control());
         return tag;
     }
 
