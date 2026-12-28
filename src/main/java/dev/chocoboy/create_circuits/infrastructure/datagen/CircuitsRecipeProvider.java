@@ -250,5 +250,16 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('E', core)
                 .unlockedBy("has_comparator", has(Items.COMPARATOR))
                 .save(output, id.apply(CircuitsBlocks.SIGNAL_COMPARATOR));
+
+        // Number Display
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.NUMBER_DISPLAY.get())
+                .pattern("RLR")
+                .pattern("IEI")
+                .define('R', Items.REDSTONE)
+                .define('L', Items.REDSTONE_LAMP)
+                .define('I', Items.IRON_INGOT)
+                .define('E', core)
+                .unlockedBy("has_redstone_lamp", has(Items.REDSTONE_LAMP))
+                .save(output, id.apply(CircuitsBlocks.NUMBER_DISPLAY));
     }
 }

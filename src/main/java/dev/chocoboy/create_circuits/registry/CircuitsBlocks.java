@@ -7,6 +7,7 @@ import dev.chocoboy.create_circuits.content.blocks.arithmetic.min.MinBlock;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.multiplier.MultiplierBlock;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.subtractor.SubtractorBlock;
 import dev.chocoboy.create_circuits.content.blocks.comparison.comparator.SignalComparatorBlock;
+import dev.chocoboy.create_circuits.content.blocks.display.NumberDisplayBlock;
 import dev.chocoboy.create_circuits.content.blocks.logic.and.AndGateBlock;
 import dev.chocoboy.create_circuits.content.blocks.logic.nand.NandGateBlock;
 import dev.chocoboy.create_circuits.content.blocks.logic.nor.NorGateBlock;
@@ -55,6 +56,7 @@ public final class CircuitsBlocks {
     public static final DeferredBlock<CounterBlock> COUNTER = register("counter", CounterBlock::new);
     public static final DeferredBlock<TFlipFlopBlock> T_FLIP_FLOP = register("t_flip_flop", TFlipFlopBlock::new);
     public static final DeferredBlock<SignalComparatorBlock> SIGNAL_COMPARATOR = register("signal_comparator", SignalComparatorBlock::new);
+    public static final DeferredBlock<NumberDisplayBlock> NUMBER_DISPLAY = register("number_display", NumberDisplayBlock::new);
 
     private CircuitsBlocks() {}
 

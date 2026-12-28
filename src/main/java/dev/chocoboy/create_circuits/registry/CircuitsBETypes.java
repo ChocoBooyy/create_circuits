@@ -7,6 +7,7 @@ import dev.chocoboy.create_circuits.content.blocks.arithmetic.min.MinBE;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.multiplier.MultiplierBE;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.subtractor.SubtractorBE;
 import dev.chocoboy.create_circuits.content.blocks.comparison.comparator.SignalComparatorBE;
+import dev.chocoboy.create_circuits.content.blocks.display.NumberDisplayBE;
 import dev.chocoboy.create_circuits.content.blocks.logic.and.AndGateBE;
 import dev.chocoboy.create_circuits.content.blocks.logic.nand.NandGateBE;
 import dev.chocoboy.create_circuits.content.blocks.logic.nor.NorGateBE;
@@ -83,6 +84,9 @@ public final class CircuitsBETypes {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SignalComparatorBE>> SIGNAL_COMPARATOR =
         register(SignalComparatorBE::new, CircuitsBlocks.SIGNAL_COMPARATOR);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NumberDisplayBE>> NUMBER_DISPLAY =
+        register(NumberDisplayBE::new, CircuitsBlocks.NUMBER_DISPLAY);
 
     private CircuitsBETypes() {}
 

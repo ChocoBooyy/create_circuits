@@ -17,6 +17,7 @@
     "create_circuits:counter",
     "create_circuits:t_flip_flop",
     "create_circuits:signal_comparator",
+    "create_circuits:number_display",
     {
       "id": "create_circuits:kinetic_threshold",
       "required": false

@@ -1,0 +1,244 @@
+{
+  "variants": {
+    "facing=east,power=0": {
+      "model": "create_circuits:block/number_display_0",
+      "y": 270
+    },
+    "facing=east,power=1": {
+      "model": "create_circuits:block/number_display_1",
+      "y": 270
+    },
+    "facing=east,power=10": {
+      "model": "create_circuits:block/number_display_10",
+      "y": 270
+    },
+    "facing=east,power=11": {
+      "model": "create_circuits:block/number_display_11",
+      "y": 270
+    },
+    "facing=east,power=12": {
+      "model": "create_circuits:block/number_display_12",
+      "y": 270
+    },
+    "facing=east,power=13": {
+      "model": "create_circuits:block/number_display_13",
+      "y": 270
+    },
+    "facing=east,power=14": {
+      "model": "create_circuits:block/number_display_14",
+      "y": 270
+    },
+    "facing=east,power=15": {
+      "model": "create_circuits:block/number_display_15",
+      "y": 270
+    },
+    "facing=east,power=2": {
+      "model": "create_circuits:block/number_display_2",
+      "y": 270
+    },
+    "facing=east,power=3": {
+      "model": "create_circuits:block/number_display_3",
+      "y": 270
+    },
+    "facing=east,power=4": {
+      "model": "create_circuits:block/number_display_4",
+      "y": 270
+    },
+    "facing=east,power=5": {
+      "model": "create_circuits:block/number_display_5",
+      "y": 270
+    },
+    "facing=east,power=6": {
+      "model": "create_circuits:block/number_display_6",
+      "y": 270
+    },
+    "facing=east,power=7": {
+      "model": "create_circuits:block/number_display_7",
+      "y": 270
+    },
+    "facing=east,power=8": {
+      "model": "create_circuits:block/number_display_8",
+      "y": 270
+    },
+    "facing=east,power=9": {
+      "model": "create_circuits:block/number_display_9",
+      "y": 270
+    },
+    "facing=north,power=0": {
+      "model": "create_circuits:block/number_display_0",
+      "y": 180
+    },
+    "facing=north,power=1": {
+      "model": "create_circuits:block/number_display_1",
+      "y": 180
+    },
+    "facing=north,power=10": {
+      "model": "create_circuits:block/number_display_10",
+      "y": 180
+    },
+    "facing=north,power=11": {
+      "model": "create_circuits:block/number_display_11",
+      "y": 180
+    },
+    "facing=north,power=12": {
+      "model": "create_circuits:block/number_display_12",
+      "y": 180
+    },
+    "facing=north,power=13": {
+      "model": "create_circuits:block/number_display_13",
+      "y": 180
+    },
+    "facing=north,power=14": {
+      "model": "create_circuits:block/number_display_14",
+      "y": 180
+    },
+    "facing=north,power=15": {
+      "model": "create_circuits:block/number_display_15",
+      "y": 180
+    },
+    "facing=north,power=2": {
+      "model": "create_circuits:block/number_display_2",
+      "y": 180
+    },
+    "facing=north,power=3": {
+      "model": "create_circuits:block/number_display_3",
+      "y": 180
+    },
+    "facing=north,power=4": {
+      "model": "create_circuits:block/number_display_4",
+      "y": 180
+    },
+    "facing=north,power=5": {
+      "model": "create_circuits:block/number_display_5",
+      "y": 180
+    },
+    "facing=north,power=6": {
+      "model": "create_circuits:block/number_display_6",
+      "y": 180
+    },
+    "facing=north,power=7": {
+      "model": "create_circuits:block/number_display_7",
+      "y": 180
+    },
+    "facing=north,power=8": {
+      "model": "create_circuits:block/number_display_8",
+      "y": 180
+    },
+    "facing=north,power=9": {
+      "model": "create_circuits:block/number_display_9",
+      "y": 180
+    },
+    "facing=south,power=0": {
+      "model": "create_circuits:block/number_display_0"
+    },
+    "facing=south,power=1": {
+      "model": "create_circuits:block/number_display_1"
+    },
+    "facing=south,power=10": {
+      "model": "create_circuits:block/number_display_10"
+    },
+    "facing=south,power=11": {
+      "model": "create_circuits:block/number_display_11"
+    },
+    "facing=south,power=12": {
+      "model": "create_circuits:block/number_display_12"
+    },
+    "facing=south,power=13": {
+      "model": "create_circuits:block/number_display_13"
+    },
+    "facing=south,power=14": {
+      "model": "create_circuits:block/number_display_14"
+    },
+    "facing=south,power=15": {
+      "model": "create_circuits:block/number_display_15"
+    },
+    "facing=south,power=2": {
+      "model": "create_circuits:block/number_display_2"
+    },
+    "facing=south,power=3": {
+      "model": "create_circuits:block/number_display_3"
+    },
+    "facing=south,power=4": {
+      "model": "create_circuits:block/number_display_4"
+    },
+    "facing=south,power=5": {
+      "model": "create_circuits:block/number_display_5"
+    },
+    "facing=south,power=6": {
+      "model": "create_circuits:block/number_display_6"
+    },
+    "facing=south,power=7": {
+      "model": "create_circuits:block/number_display_7"
+    },
+    "facing=south,power=8": {
+      "model": "create_circuits:block/number_display_8"
+    },
+    "facing=south,power=9": {
+      "model": "create_circuits:block/number_display_9"
+    },
+    "facing=west,power=0": {
+      "model": "create_circuits:block/number_display_0",
+      "y": 90
+    },
+    "facing=west,power=1": {
+      "model": "create_circuits:block/number_display_1",
+      "y": 90
+    },
+    "facing=west,power=10": {
+      "model": "create_circuits:block/number_display_10",
+      "y": 90
+    },
+    "facing=west,power=11": {
+      "model": "create_circuits:block/number_display_11",
+      "y": 90
+    },
+    "facing=west,power=12": {
+      "model": "create_circuits:block/number_display_12",
+      "y": 90
+    },
+    "facing=west,power=13": {
+      "model": "create_circuits:block/number_display_13",
+      "y": 90
+    },
+    "facing=west,power=14": {
+      "model": "create_circuits:block/number_display_14",
+      "y": 90
+    },
+    "facing=west,power=15": {
+      "model": "create_circuits:block/number_display_15",
+      "y": 90
+    },
+    "facing=west,power=2": {
+      "model": "create_circuits:block/number_display_2",
+      "y": 90
+    },
+    "facing=west,power=3": {
+      "model": "create_circuits:block/number_display_3",
+      "y": 90
+    },
+    "facing=west,power=4": {
+      "model": "create_circuits:block/number_display_4",
+      "y": 90
+    },
+    "facing=west,power=5": {
+      "model": "create_circuits:block/number_display_5",
+      "y": 90
+    },
+    "facing=west,power=6": {
+      "model": "create_circuits:block/number_display_6",
+      "y": 90
+    },
+    "facing=west,power=7": {
+      "model": "create_circuits:block/number_display_7",
+      "y": 90
+    },
+    "facing=west,power=8": {
+      "model": "create_circuits:block/number_display_8",
+      "y": 90
+    },
+    "facing=west,power=9": {
+      "model": "create_circuits:block/number_display_9",
+      "y": 90
+    }
+  }
+}

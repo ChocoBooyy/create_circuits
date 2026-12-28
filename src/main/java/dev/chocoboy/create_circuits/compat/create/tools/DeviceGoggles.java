@@ -2,6 +2,7 @@ package dev.chocoboy.create_circuits.compat.create.tools;
 
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBE;
 import dev.chocoboy.create_circuits.content.blocks.comparison.comparator.SignalComparatorBE;
+import dev.chocoboy.create_circuits.content.blocks.display.NumberDisplayBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.counter.CounterBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.toggle.TFlipFlopBE;
 import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
@@ -47,9 +48,13 @@ final class DeviceGoggles {
                 lines.add(value("threshold", comparator.getThreshold()));
                 yield text(output > 0 ? "formula.reached" : "formula.not_reached", inputs.a(), comparator.getThreshold());
             }
+            case NumberDisplayBE display -> {
+                lines.add(value("input", inputs.a()));
+                yield text("formula.display");
+            }
             default -> throw new IllegalArgumentException("No goggle text for " + device);
         };
-        lines.add(value("output", output));
+        if (!(device instanceof NumberDisplayBE)) lines.add(value("output", output));
         lines.add(state.withStyle(ChatFormatting.GOLD));
         return lines;
     }

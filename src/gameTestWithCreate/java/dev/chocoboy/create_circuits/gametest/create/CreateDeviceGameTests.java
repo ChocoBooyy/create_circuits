@@ -144,4 +144,24 @@ public class CreateDeviceGameTests {
             })
             .thenSucceed();
     }
+
+    @GameTest(template = "platform", timeoutTicks = 200)
+    public static void displayWithCreate(GameTestHelper helper) {
+        helper.startSequence()
+            .thenExecute(() -> placeMachine(helper, CircuitsBlocks.NUMBER_DISPLAY.get(), Direction.WEST))
+            .thenIdle(3)
+            .thenExecute(() -> {
+                assertGoggles(helper, "Number Display", "Input: 0", "Shows its strongest side");
+                speed(helper, Direction.WEST, 256);
+            })
+            .thenIdle(MAX_DELAY)
+            .thenExecute(() -> {
+                helper.assertBlockProperty(CENTER, BlockStateProperties.POWER, 15);
+                assertGoggles(helper, "Number Display", "Input: 15", "Shows its strongest side");
+                turn(helper);
+                helper.assertBlockProperty(CENTER, BlockStateProperties.HORIZONTAL_FACING, Direction.EAST);
+                helper.assertBlockProperty(CENTER, BlockStateProperties.POWER, 15);
+            })
+            .thenSucceed();
+    }
 }

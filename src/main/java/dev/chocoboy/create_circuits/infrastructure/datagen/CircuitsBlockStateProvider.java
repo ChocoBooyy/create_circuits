@@ -6,6 +6,7 @@ import dev.chocoboy.create_circuits.compat.create.registry.CreateCircuitsBlocks;
 import dev.chocoboy.create_circuits.compat.create.threshold.KineticThresholdBlock;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBlock;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractSignalBlock;
+import dev.chocoboy.create_circuits.content.blocks.display.NumberDisplayBlock;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBlock;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.Direction;
@@ -13,12 +14,14 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
@@ -41,6 +44,8 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
                 latch(block);
             } else if (block == CircuitsBlocks.NOT_GATE) {
                 gateOneInput(block);
+            } else if (block == CircuitsBlocks.NUMBER_DISPLAY) {
+                numberDisplay(block);
             } else if (block.get() instanceof AbstractDeviceBlock) {
                 device(block);
             } else {
@@ -124,6 +129,42 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
                 .build();
         });
         itemModels().withExistingParent(name, modLoc("block/" + name + "_off"));
+    }
+
+    private void numberDisplay(DeferredBlock<?> block) {
+        String name = block.getId().getPath();
+        getVariantBuilder(block.get()).forAllStates(state -> {
+            int number = state.getValue(NumberDisplayBlock.POWER);
+            BlockModelBuilder model = models().withExistingParent(name + "_" + number, modLoc("block/circuit_off"))
+                .texture("indicator", mcLoc("block/black_concrete"))
+                .texture("particle", mcLoc("block/black_concrete"))
+                .texture("segment", mcLoc("block/redstone_block"));
+            if (model.getElementCount() == 0) {
+                model.element().from(0, 0, 0).to(16, 2, 16)
+                    .allFaces((side, face) -> face.texture(side == Direction.DOWN ? "#bottom" : "#indicator")
+                        .cullface(side == Direction.DOWN ? side : null)).end();
+                if (number < 10) {
+                    digit(model, number, 5.5f);
+                } else {
+                    digit(model, number / 10, 2);
+                    digit(model, number % 10, 9);
+                }
+            }
+            return ConfiguredModel.builder().modelFile(model).rotationY(yRot(state.getValue(NumberDisplayBlock.FACING))).build();
+        });
+        itemModels().withExistingParent(name, modLoc("block/" + name + "_8"));
+    }
+
+    private static final String[] SEGMENTS = {"02356789", "2345689", "0235689", "045689", "01234789", "0268", "013456789"};
+
+    private static void digit(BlockModelBuilder model, int digit, float x) {
+        float[][] places = {{1, 3, 4, 4}, {1, 7.5f, 4, 8.5f}, {1, 12, 4, 13}, {0, 3, 1, 8}, {4, 3, 5, 8}, {0, 8, 1, 13}, {4, 8, 5, 13}};
+        for (int i = 0; i < places.length; i++) {
+            if (SEGMENTS[i].indexOf('0' + digit) < 0) continue;
+            float[] place = places[i];
+            model.element().from(x + place[0], 2, place[1]).to(x + place[2], 2.25f, place[3])
+                .allFacesExcept((side, face) -> face.texture("#segment"), Set.of(Direction.DOWN)).end();
+        }
     }
 
     private void circuit(DeferredBlock<?> holder, String itemSuffix,

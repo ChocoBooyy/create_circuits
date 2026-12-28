@@ -31,6 +31,7 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("block.create_circuits.counter", "Counter");
         add("block.create_circuits.t_flip_flop", "T Flip-Flop");
         add("block.create_circuits.signal_comparator", "Signal Comparator");
+        add("block.create_circuits.number_display", "Number Display");
 
         add("block.create_circuits.and_gate.tooltip", "Outputs 15 when both inputs are powered");
         add("block.create_circuits.or_gate.tooltip", "Outputs 15 when at least one input is powered");
@@ -49,6 +50,7 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("block.create_circuits.counter.tooltip", "Counts pulses on the left from 0 to 15, then starts over; the right input resets it");
         add("block.create_circuits.t_flip_flop.tooltip", "Every pulse on the input switches the output on or off");
         add("block.create_circuits.signal_comparator.tooltip", "Outputs 15 when the input is at least as strong as the value you set by clicking");
+        add("block.create_circuits.number_display.tooltip", "Shows the strongest signal around it as a number from 0 to 15");
 
         add("block.create_circuits.kinetic_threshold", "Kinetic Threshold");
         add("block.create_circuits.kinetic_threshold.tooltip", "Outputs 15 when a machine reaches the speed or stress you set");
@@ -115,6 +117,7 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("create_circuits.goggles.formula.counter", "%s, the next pulse makes %s");
         add("create_circuits.goggles.formula.counter_reset", "Held at 0 by the reset input");
         add("create_circuits.goggles.formula.toggle", "The next pulse turns it %s");
+        add("create_circuits.goggles.formula.display", "Shows its strongest side");
         add("create_circuits.goggles.formula.clock_running", "On for %s ticks, off for %s");
         add("create_circuits.goggles.formula.clock_paused", "Paused by its input");
         add("create_circuits.goggles.speed", "Speed: %s");
