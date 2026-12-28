@@ -40,7 +40,8 @@
   Adder<br/>
   Subtractor<br/>
   Multiplier<br/>
-  Min / Max
+  Min / Max<br/>
+  Divider: outputs the quotient or the remainder
 </p>
 
 <h3 align="center">Memory</h3>
@@ -73,8 +74,15 @@
   Number Display: shows a signal as a number from 0 to 15
 </p>
 
+<h3 align="center">Values</h3>
+
 <p align="center">
-  <em>Click a Clock, Delay or Signal Comparator with an empty hand to change its setting, and sneak to go back.</em>
+  Constant: always outputs the value you set, from 0 to 15<br/>
+  Randomizer: picks a random value from 0 to 15 on every pulse
+</p>
+
+<p align="center">
+  <em>Click a Clock, Delay, Signal Comparator, Constant or Divider with an empty hand to change its setting, and sneak to go back.</em>
 </p>
 
 <h2 align="center">With Create Installed</h2>
