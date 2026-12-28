@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  Compact logic, maths and memory blocks for redstone, for NeoForge 1.21.1.<br/>
+  Compact logic, maths, memory, timing and wiring blocks for redstone, for NeoForge 1.21.1.<br/>
   Works on its own, with optional Create integration.
 </p>
 
@@ -29,25 +29,27 @@
 <h3 align="center">Logic Gates</h3>
 
 <p align="center">
-  AND, OR, NOT<br/>
-  NAND, NOR, XOR, XNOR<br/>
+  AND: on when both inputs are on<br/>
+  OR: on when at least one input is on<br/>
+  XOR: on when exactly one input is on<br/>
+  NAND, NOR, XNOR: the opposite of AND, OR and XOR<br/>
+  NOT: on when its input is off<br/>
   Selector: passes the left or the right input on, depending on a control signal
 </p>
 
 <h3 align="center">Arithmetic Blocks</h3>
 
 <p align="center">
-  Adder<br/>
-  Subtractor<br/>
-  Multiplier<br/>
-  Min / Max<br/>
-  Divider: outputs the quotient or the remainder
+  Adder, Multiplier: the sum or the product of both inputs, up to 15<br/>
+  Subtractor: the left input minus the right one, down to 0<br/>
+  Divider: the left input divided by the right one, or the remainder<br/>
+  Min / Max: the weaker or the stronger input
 </p>
 
 <h3 align="center">Memory</h3>
 
 <p align="center">
-  SR Latch<br/>
+  SR Latch: one input turns it on, the other one turns it off<br/>
   T Flip-Flop: every pulse switches it on or off<br/>
   Counter: counts pulses from 0 to 15, with a reset input<br/>
   Memory Cell: stores a signal strength from 0 to 15 on every pulse
@@ -89,10 +91,10 @@
 
 <p align="center">
   Circuits read the speed and stress of Create machines next to their inputs, and follow every change<br/>
-  A wrench turns a circuit, or picks it up while sneaking<br/>
+  A wrench turns a circuit, or picks it up while sneaking. Wires and crossings can only be picked up<br/>
   Goggles show the inputs, the output and the formula, such as 7 + 5 = 12<br/>
   Display Links can show the output of a circuit<br/>
-  Ponder tutorials for the logic gates, the arithmetic blocks and the SR Latch<br/>
+  Every block has a Ponder tutorial<br/>
   Recipes use electron tubes instead of quartz
 </p>
 
