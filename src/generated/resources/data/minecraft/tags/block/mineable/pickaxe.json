@@ -1,0 +1,17 @@
+{
+  "values": [
+    "create_circuits:and_gate",
+    "create_circuits:or_gate",
+    "create_circuits:not_gate",
+    "create_circuits:nand_gate",
+    "create_circuits:nor_gate",
+    "create_circuits:xor_gate",
+    "create_circuits:xnor_gate",
+    "create_circuits:adder",
+    "create_circuits:subtractor",
+    "create_circuits:multiplier",
+    "create_circuits:max",
+    "create_circuits:min",
+    "create_circuits:sr_latch"
+  ]
+}

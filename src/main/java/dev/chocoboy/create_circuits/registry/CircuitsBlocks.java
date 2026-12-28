@@ -21,6 +21,7 @@ import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBlock;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -89,6 +90,7 @@ public final class CircuitsBlocks {
                     .rotationY(yRot(state.getValue(AbstractSignalBlock.FACING)))
                     .build();
             }))
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .item()
             .model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/" + c.getName() + "_00")))
             .build()
@@ -119,6 +121,7 @@ public final class CircuitsBlocks {
                     .rotationY(yRot(state.getValue(AbstractSignalBlock.FACING)))
                     .build();
             }))
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .item()
             .model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/" + c.getName() + "_0")))
             .build()
@@ -151,6 +154,7 @@ public final class CircuitsBlocks {
                     .rotationY(yRot(state.getValue(SRLatchBlock.FACING)))
                     .build();
             }))
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .item()
             .model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/" + c.getName() + "_00")))
             .build()
