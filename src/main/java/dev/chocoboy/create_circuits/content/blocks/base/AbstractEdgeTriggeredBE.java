@@ -20,6 +20,10 @@ public abstract class AbstractEdgeTriggeredBE extends AbstractDeviceBE {
 
     protected abstract void onInputs(SignalInputs inputs, boolean triggered);
 
+    protected int getTrigger(SignalInputs inputs) {
+        return inputs.a();
+    }
+
     @Override
     public void onNeighborChanged() {
         if (level == null || level.isClientSide) return;
@@ -35,7 +39,7 @@ public abstract class AbstractEdgeTriggeredBE extends AbstractDeviceBE {
     }
 
     private boolean rememberInput(SignalInputs inputs) {
-        boolean on = inputs.a() > 0;
+        boolean on = getTrigger(inputs) > 0;
         if (on == wasOn) return false;
         wasOn = on;
         setChanged();

@@ -32,11 +32,12 @@ import java.util.stream.IntStream;
 
 public class CircuitsBlockStateProvider extends BlockStateProvider {
 
-    private static final Map<DeferredBlock<?>, String> DEVICE_TEXTURES = Map.of(
-        CircuitsBlocks.CLOCK, "gold_block",
-        CircuitsBlocks.COUNTER, "lapis_block",
-        CircuitsBlocks.T_FLIP_FLOP, "copper_block",
-        CircuitsBlocks.SIGNAL_COMPARATOR, "quartz_block_top");
+    private static final Map<DeferredBlock<?>, String> DEVICE_TEXTURES = Map.ofEntries(
+        Map.entry(CircuitsBlocks.CLOCK, "gold_block"),
+        Map.entry(CircuitsBlocks.COUNTER, "lapis_block"),
+        Map.entry(CircuitsBlocks.T_FLIP_FLOP, "copper_block"),
+        Map.entry(CircuitsBlocks.SIGNAL_COMPARATOR, "quartz_block_top"),
+        Map.entry(CircuitsBlocks.MEMORY_CELL, "emerald_block"));
 
     public CircuitsBlockStateProvider(PackOutput output, ExistingFileHelper helper) {
         super(output, CreateCircuits.MOD_ID, helper);

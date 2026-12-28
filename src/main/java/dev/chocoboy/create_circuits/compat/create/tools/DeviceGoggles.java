@@ -3,6 +3,7 @@ package dev.chocoboy.create_circuits.compat.create.tools;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBE;
 import dev.chocoboy.create_circuits.content.blocks.comparison.comparator.SignalComparatorBE;
 import dev.chocoboy.create_circuits.content.blocks.display.NumberDisplayBE;
+import dev.chocoboy.create_circuits.content.blocks.memory.cell.MemoryCellBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.counter.CounterBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.toggle.TFlipFlopBE;
 import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
@@ -51,6 +52,11 @@ final class DeviceGoggles {
             case NumberDisplayBE display -> {
                 lines.add(value("input", inputs.a()));
                 yield text("formula.display");
+            }
+            case MemoryCellBE cell -> {
+                lines.add(value("value_input", inputs.a()));
+                lines.add(value("store", inputs.b()));
+                yield text("formula.cell", inputs.a());
             }
             default -> throw new IllegalArgumentException("No goggle text for " + device);
         };

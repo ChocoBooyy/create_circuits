@@ -281,5 +281,15 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('E', core)
                 .unlockedBy("has_circuit_wire", has(CircuitsBlocks.CIRCUIT_WIRE.get()))
                 .save(output, id.apply(CircuitsBlocks.WIRE_CROSSING));
+        // Memory Cell
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.MEMORY_CELL.get())
+                .pattern("RCR")
+                .pattern("IEI")
+                .define('R', Items.REDSTONE)
+                .define('C', Items.CHEST)
+                .define('I', Items.IRON_INGOT)
+                .define('E', core)
+                .unlockedBy("has_chest", has(Items.CHEST))
+                .save(output, id.apply(CircuitsBlocks.MEMORY_CELL));
     }
 }

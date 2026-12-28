@@ -34,6 +34,7 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("block.create_circuits.number_display", "Number Display");
         add("block.create_circuits.circuit_wire", "Circuit Wire");
         add("block.create_circuits.wire_crossing", "Wire Crossing");
+        add("block.create_circuits.memory_cell", "Memory Cell");
 
         add("block.create_circuits.and_gate.tooltip", "Outputs 15 when both inputs are powered");
         add("block.create_circuits.or_gate.tooltip", "Outputs 15 when at least one input is powered");
@@ -55,6 +56,7 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("block.create_circuits.number_display.tooltip", "Shows the strongest signal around it as a number from 0 to 15");
         add("block.create_circuits.circuit_wire.tooltip", "Carries the strongest signal without loss, through up to 1024 connected wires");
         add("block.create_circuits.wire_crossing.tooltip", "Lets two signals cross without mixing: north to south, and east to west");
+        add("block.create_circuits.memory_cell.tooltip", "A pulse on the right stores the signal strength on the left, from 0 to 15");
 
         add("block.create_circuits.kinetic_threshold", "Kinetic Threshold");
         add("block.create_circuits.kinetic_threshold.tooltip", "Outputs 15 when a machine reaches the speed or stress you set");
@@ -127,6 +129,9 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("create_circuits.goggles.formula.display", "Shows its strongest side");
         add("create_circuits.goggles.formula.clock_running", "On for %s ticks, off for %s");
         add("create_circuits.goggles.formula.clock_paused", "Paused by its input");
+        add("create_circuits.goggles.value_input", "Value (left): %s");
+        add("create_circuits.goggles.store", "Store (right): %s");
+        add("create_circuits.goggles.formula.cell", "The next pulse stores %s");
         add("create_circuits.goggles.speed", "Speed: %s");
         add("create_circuits.goggles.stress", "Stress: %s");
         add("create_circuits.goggles.threshold", "Threshold: %s");

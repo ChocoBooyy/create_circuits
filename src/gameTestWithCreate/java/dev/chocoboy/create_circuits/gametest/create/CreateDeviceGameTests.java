@@ -164,4 +164,29 @@ public class CreateDeviceGameTests {
             })
             .thenSucceed();
     }
+
+    @GameTest(template = "platform", timeoutTicks = 200)
+    public static void cellWithCreate(GameTestHelper helper) {
+        CircuitBench bench = new CircuitBench(helper, CircuitsBlocks.MEMORY_CELL.get(), Direction.NORTH);
+        CircuitBench turned = new CircuitBench(helper, CircuitsBlocks.MEMORY_CELL.get(), Direction.EAST);
+        helper.startSequence()
+            .thenExecute(() -> placeMachine(helper, CircuitsBlocks.MEMORY_CELL.get(), bench.left()))
+            .thenIdle(3)
+            .thenExecute(() -> speed(helper, bench.left(), 256))
+            .thenIdle(MAX_DELAY)
+            .thenExecute(() -> {
+                bench.assertOutput(0, "a running machine before the pulse");
+                assertGoggles(helper, "Memory Cell", "Value (left): 15", "Store (right): 0", "Output: 0", "The next pulse stores 15");
+                bench.power(bench.right(), 3);
+                bench.assertOutput(15, "the speed stored");
+                assertGoggles(helper, "Memory Cell", "Value (left): 15", "Store (right): 3", "Output: 15", "The next pulse stores 15");
+                bench.power(turned.right(), 15);
+                turn(helper);
+                turned.assertOutput(15, "a store signal that was there before turning");
+                bench.power(turned.right(), 0);
+                bench.power(turned.right(), 15);
+                turned.assertOutput(0, "a pulse after turning");
+            })
+            .thenSucceed();
+    }
 }
