@@ -53,7 +53,8 @@
 <h3 align="center">Wiring</h3>
 
 <p align="center">
-  Circuit Wire: carries the strongest signal it gets, 0 to 15, without loss over distance
+  Circuit Wire: carries the strongest signal it gets, 0 to 15, without loss over distance<br/>
+  Wire Crossing: lets two signals cross without mixing
 </p>
 
 <p align="center">

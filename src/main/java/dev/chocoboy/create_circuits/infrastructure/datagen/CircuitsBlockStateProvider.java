@@ -9,6 +9,7 @@ import dev.chocoboy.create_circuits.content.blocks.base.AbstractSignalBlock;
 import dev.chocoboy.create_circuits.content.blocks.display.NumberDisplayBlock;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBlock;
 import dev.chocoboy.create_circuits.content.blocks.wire.CircuitWireBlock;
+import dev.chocoboy.create_circuits.content.blocks.wire.WireCrossingBlock;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
@@ -50,6 +51,8 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
                 gateOneInput(block);
             } else if (block == CircuitsBlocks.CIRCUIT_WIRE) {
                 circuitWire();
+            } else if (block == CircuitsBlocks.WIRE_CROSSING) {
+                wireCrossing();
             } else if (block == CircuitsBlocks.NUMBER_DISPLAY) {
                 numberDisplay(block);
             } else if (block.get() instanceof AbstractDeviceBlock) {
@@ -188,10 +191,25 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
                     .condition(CircuitWireBlock.connection(side), true).condition(CircuitWireBlock.POWER, powers).end();
             }
         }
-        itemModels().getBuilder(name).parent(wireItem(name));
+        itemModels().getBuilder(name).parent(wireItem(name, new float[][] {{6, 0, 10, 16}, {0, 6, 6, 10}, {10, 6, 16, 10}}));
     }
 
-    private ModelFile wirePart(String name, boolean on, float[][] tracks) {
+    private void wireCrossing() {
+        String name = CircuitsBlocks.WIRE_CROSSING.getId().getPath();
+        MultiPartBlockStateBuilder crossing = getMultipartBuilder(CircuitsBlocks.WIRE_CROSSING.get())
+            .part().modelFile(wirePart(name + "_plate", false, new float[][] {})).addModel().end();
+        for (boolean on : new boolean[] {false, true}) {
+            Integer[] powers = IntStream.rangeClosed(on ? 1 : 0, on ? 15 : 0).boxed().toArray(Integer[]::new);
+            String suffix = on ? "_on" : "_off";
+            crossing.part().modelFile(wirePart(name + "_under" + suffix, on, new float[][] {{6, 0, 10, 5}, {6, 11, 10, 16}})).addModel()
+                .condition(WireCrossingBlock.NORTH_SOUTH, powers).end();
+            crossing.part().modelFile(wirePart(name + "_over" + suffix, on, new float[][] {{0, 6, 16, 10}})).addModel()
+                .condition(WireCrossingBlock.EAST_WEST, powers).end();
+        }
+        itemModels().getBuilder(name).parent(wireItem(name, new float[][] {{6, 0, 10, 5}, {6, 11, 10, 16}, {0, 6, 16, 10}}));
+    }
+
+    private BlockModelBuilder wirePart(String name, boolean on, float[][] tracks) {
         BlockModelBuilder model = models().withExistingParent(name, modLoc("block/circuit_off"))
             .texture("indicator", mcLoc("block/smooth_stone"))
             .texture("particle", mcLoc("block/smooth_stone"))
@@ -204,9 +222,9 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
         return model;
     }
 
-    private ModelFile wireItem(String name) {
-        ModelFile model = wirePart(name + "_item", false, new float[][] {{6, 0, 10, 16}, {0, 6, 6, 10}, {10, 6, 16, 10}});
-        plate((BlockModelBuilder) model);
+    private ModelFile wireItem(String name, float[][] tracks) {
+        BlockModelBuilder model = wirePart(name + "_item", false, tracks);
+        plate(model);
         return model;
     }
 

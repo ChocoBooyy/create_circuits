@@ -271,5 +271,15 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('E', core)
                 .unlockedBy("has_redstone", has(Items.REDSTONE))
                 .save(output, id.apply(CircuitsBlocks.CIRCUIT_WIRE));
+
+        // Wire Crossing
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.WIRE_CROSSING.get(), 2)
+                .pattern(" W ")
+                .pattern("WEW")
+                .pattern(" W ")
+                .define('W', CircuitsBlocks.CIRCUIT_WIRE.get())
+                .define('E', core)
+                .unlockedBy("has_circuit_wire", has(CircuitsBlocks.CIRCUIT_WIRE.get()))
+                .save(output, id.apply(CircuitsBlocks.WIRE_CROSSING));
     }
 }

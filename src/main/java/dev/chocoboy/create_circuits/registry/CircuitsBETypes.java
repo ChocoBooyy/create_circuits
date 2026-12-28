@@ -92,6 +92,9 @@ public final class CircuitsBETypes {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WireBlockEntity>> CIRCUIT_WIRE =
         register(WireBlockEntity::new, CircuitsBlocks.CIRCUIT_WIRE);
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WireBlockEntity>> WIRE_CROSSING =
+        register(WireBlockEntity::new, CircuitsBlocks.WIRE_CROSSING);
+
     private CircuitsBETypes() {}
 
     @FunctionalInterface

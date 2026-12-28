@@ -42,4 +42,18 @@ public class CreateWireGameTests {
             .thenExecute(() -> helper.assertBlockProperty(CENTER.east(), BlockStateProperties.POWER, 0))
             .thenSucceed();
     }
+
+    @GameTest(template = "platform")
+    public static void crossingWithCreate(GameTestHelper helper) {
+        helper.setBlock(CENTER, CircuitsBlocks.WIRE_CROSSING.get());
+        helper.setBlock(CENTER.west(), AllBlocks.SHAFT.getDefaultState());
+        KineticBlockEntity machine = helper.getBlockEntity(CENTER.west());
+        helper.startSequence()
+            .thenIdle(3)
+            .thenExecute(() -> machine.setSpeed(256))
+            .thenIdle(10)
+            .thenExecute(() -> helper.assertValueEqual(CreateToolGameTests.goggles(helper),
+                List.of("Wire Crossing", "North to south: 0", "East to west: 15"), "goggle text"))
+            .thenSucceed();
+    }
 }

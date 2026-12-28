@@ -1,0 +1,68 @@
+{
+  "parent": "create_circuits:block/circuit_off",
+  "elements": [
+    {
+      "faces": {
+        "east": {
+          "texture": "#track"
+        },
+        "north": {
+          "texture": "#track"
+        },
+        "south": {
+          "texture": "#track"
+        },
+        "up": {
+          "texture": "#track"
+        },
+        "west": {
+          "texture": "#track"
+        }
+      },
+      "from": [
+        6,
+        1,
+        0
+      ],
+      "to": [
+        10,
+        2,
+        5
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#track"
+        },
+        "north": {
+          "texture": "#track"
+        },
+        "south": {
+          "texture": "#track"
+        },
+        "up": {
+          "texture": "#track"
+        },
+        "west": {
+          "texture": "#track"
+        }
+      },
+      "from": [
+        6,
+        1,
+        11
+      ],
+      "to": [
+        10,
+        2,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "indicator": "minecraft:block/smooth_stone",
+    "particle": "minecraft:block/smooth_stone",
+    "track": "minecraft:block/black_concrete"
+  }
+}

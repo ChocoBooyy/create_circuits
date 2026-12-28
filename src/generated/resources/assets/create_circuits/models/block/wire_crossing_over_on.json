@@ -1,0 +1,39 @@
+{
+  "parent": "create_circuits:block/circuit_off",
+  "elements": [
+    {
+      "faces": {
+        "east": {
+          "texture": "#track"
+        },
+        "north": {
+          "texture": "#track"
+        },
+        "south": {
+          "texture": "#track"
+        },
+        "up": {
+          "texture": "#track"
+        },
+        "west": {
+          "texture": "#track"
+        }
+      },
+      "from": [
+        0,
+        1,
+        6
+      ],
+      "to": [
+        16,
+        2,
+        10
+      ]
+    }
+  ],
+  "textures": {
+    "indicator": "minecraft:block/smooth_stone",
+    "particle": "minecraft:block/smooth_stone",
+    "track": "minecraft:block/redstone_block"
+  }
+}

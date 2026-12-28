@@ -20,6 +20,7 @@ import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBlock;
 import dev.chocoboy.create_circuits.content.blocks.memory.toggle.TFlipFlopBlock;
 import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBlock;
 import dev.chocoboy.create_circuits.content.blocks.wire.CircuitWireBlock;
+import dev.chocoboy.create_circuits.content.blocks.wire.WireCrossingBlock;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -59,6 +60,7 @@ public final class CircuitsBlocks {
     public static final DeferredBlock<SignalComparatorBlock> SIGNAL_COMPARATOR = register("signal_comparator", SignalComparatorBlock::new);
     public static final DeferredBlock<NumberDisplayBlock> NUMBER_DISPLAY = register("number_display", NumberDisplayBlock::new);
     public static final DeferredBlock<CircuitWireBlock> CIRCUIT_WIRE = register("circuit_wire", CircuitWireBlock::new);
+    public static final DeferredBlock<WireCrossingBlock> WIRE_CROSSING = register("wire_crossing", WireCrossingBlock::new);
 
     private CircuitsBlocks() {}
 

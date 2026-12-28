@@ -19,6 +19,7 @@
     "create_circuits:signal_comparator",
     "create_circuits:number_display",
     "create_circuits:circuit_wire",
+    "create_circuits:wire_crossing",
     {
       "id": "create_circuits:kinetic_threshold",
       "required": false
