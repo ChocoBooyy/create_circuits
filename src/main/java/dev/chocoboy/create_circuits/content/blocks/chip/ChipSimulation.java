@@ -205,6 +205,10 @@ final class ChipSimulation {
         now += Math.min(time, Math.max(0, ticksUntilNext()));
     }
 
+    void advanceToNextTick() {
+        if (!ticks.isEmpty()) advance(Math.max(0, ticksUntilNext()));
+    }
+
     long ticksUntilNext() {
         long next = Long.MAX_VALUE;
         for (ScheduledTick tick : ticks) next = Math.min(next, tick.due() - now);

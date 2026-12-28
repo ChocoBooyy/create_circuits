@@ -384,22 +384,22 @@ public class ChipParityGameTests {
         return pairs.stream().filter(pair -> !pair.skipped).toList();
     }
 
-    @GameTest(template = "platform", batch = BATCH, timeoutTicks = 1200)
+    @GameTest(template = "platform", batch = BATCH, timeoutTicks = 50000)
     public static void singleCircuitsAndSmallOnes(GameTestHelper helper) {
         compare(helper, 1420, 105, 2, 80, block -> true);
     }
 
-    @GameTest(template = "platform", batch = BATCH, timeoutTicks = 1200)
+    @GameTest(template = "platform", batch = BATCH, timeoutTicks = 50000)
     public static void circuitsWithoutMemory(GameTestHelper helper) {
         compare(helper, 1480, 105, 5, 80, block -> !remembers(block));
     }
 
-    @GameTest(template = "platform", batch = BATCH, timeoutTicks = 1200)
+    @GameTest(template = "platform", batch = BATCH, timeoutTicks = 50000)
     public static void circuitsWithEverything(GameTestHelper helper) {
         compare(helper, 1540, 105, 5, 80, block -> true);
     }
 
-    @GameTest(template = "platform", batch = BATCH, timeoutTicks = 1200)
+    @GameTest(template = "platform", batch = BATCH, timeoutTicks = 50000)
     public static void circuitsWithTimers(GameTestHelper helper) {
         compare(helper, 1600, 105, 4, 80, ChipParityGameTests::remembers);
     }

@@ -43,6 +43,9 @@ public class ChipBE extends SyncedBlockEntity {
     @Nullable
     private CompoundTag savedState;
     private boolean restored;
+    /** The game times a loaded block tick differently, so that tick decides when the first one inside runs. */
+    private boolean resumed;
+    private long resumedFor;
     private long simulatedUntil;
     private long scheduledFor;
 
@@ -100,6 +103,7 @@ public class ChipBE extends SyncedBlockEntity {
     }
 
     private void start(ServerLevel server) {
+        resumed = false;
         cancelTick(server);
         if (design == null) return;
         simulation = new ChipSimulation(design, server.getRandom());
@@ -117,10 +121,23 @@ public class ChipBE extends SyncedBlockEntity {
     @Override
     public void onLoad() {
         super.onLoad();
-        if (level instanceof ServerLevel server && design != null && simulation == null) {
+        resume();
+    }
+
+    /** The first block tick or update can come before onLoad. */
+    private void resume() {
+        if (!(level instanceof ServerLevel server) || design == null || simulation != null || restored) return;
+        ChipSimulation saved = new ChipSimulation(design, server.getRandom());
+        if (savedState != null && saved.load(savedState, signals)) {
+            simulation = saved;
+            savedState = null;
+            simulatedUntil = server.getGameTime();
+            resumed = hasTick(server) && simulation.ticksUntilNext() != Long.MAX_VALUE;
+            resumedFor = simulation.now() + simulation.ticksUntilNext();
+        } else {
             start(server);
-            ChipTicks.add(server, worldPosition);
         }
+        ChipTicks.add(server, worldPosition);
     }
 
     private boolean isInput(Direction inside) {
@@ -137,6 +154,7 @@ public class ChipBE extends SyncedBlockEntity {
     }
 
     void onNeighborChanged() {
+        resume();
         if (simulation == null || restored) return;
         advance();
         boolean changed = false;
@@ -167,8 +185,18 @@ public class ChipBE extends SyncedBlockEntity {
             onNeighborChanged();
             return;
         }
-        if (simulation == null) return;
-        advance();
+        if (simulation == null) {
+            resume();
+            if (simulation == null) return;
+            resumed = true;
+        }
+        if (resumed) {
+            resumed = false;
+            simulation.advanceToNextTick();
+            simulatedUntil = server.getGameTime();
+        } else {
+            advance();
+        }
         simulation.runDueTicks();
         settle(false);
     }
@@ -247,6 +275,10 @@ public class ChipBE extends SyncedBlockEntity {
 
     private void scheduleNextTick(ServerLevel server) {
         long wait = simulation.ticksUntilNext();
+        if (resumed) {
+            if (hasTick(server) && simulation.now() + wait == resumedFor) return;
+            resumed = false;
+        }
         Block block = getBlockState().getBlock();
         if (wait == Long.MAX_VALUE) {
             cancelTick(server);

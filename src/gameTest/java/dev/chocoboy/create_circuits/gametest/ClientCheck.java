@@ -152,7 +152,11 @@ public final class ClientCheck {
         if (ticksInWorld == 40) {
             origin = minecraft.player.blockPosition().offset(-3 * CircuitsBlocks.getAllBlocks().size() / 2, 0, -24);
             ServerLevel server = minecraft.getSingleplayerServer().overworld();
-            minecraft.getSingleplayerServer().execute(() -> placeCircuits(server));
+            minecraft.getSingleplayerServer().execute(() -> {
+                // The player keeps items from the last run
+                server.players().getFirst().getInventory().clearContent();
+                placeCircuits(server);
+            });
             minecraft.player.setXRot(25);
             minecraft.player.setYRot(180);
         } else if (ticksInWorld == 100) {

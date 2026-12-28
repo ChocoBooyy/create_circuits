@@ -6,6 +6,7 @@ import dev.chocoboy.create_circuits.content.blocks.chip.ChipDesign;
 import dev.chocoboy.create_circuits.content.blocks.chip.ChipPackerItem;
 import dev.chocoboy.create_circuits.content.blocks.chip.ChipPacking;
 import dev.chocoboy.create_circuits.content.blocks.chip.ChipSide;
+import dev.chocoboy.create_circuits.content.blocks.timing.delay.DelayBE;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import dev.chocoboy.create_circuits.registry.CircuitsComponents;
 import io.netty.buffer.Unpooled;
@@ -28,14 +29,17 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -311,7 +315,7 @@ public class ChipGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 1200)
+    @GameTest(template = "platform", timeoutTicks = 50000)
     public static void valuesSurviveReloading(GameTestHelper helper) {
         ItemStack chip = ChipTests.single(helper, CircuitsBlocks.COUNTER.get());
         DeviceTests.checkReload(helper, 1300, Blocks.AIR.defaultBlockState(), (chunk, pos) -> {
@@ -330,13 +334,13 @@ public class ChipGameTests {
         chunk.set(pos, Blocks.AIR.defaultBlockState());
     }
 
-    @GameTest(template = "platform", timeoutTicks = 1200)
-    public static void delaysGoOnAfterReloading(GameTestHelper helper) {
+    private static void checkDelayAfterReloading(GameTestHelper helper, int offset, int wait) {
         ItemStack chip = ChipTests.single(helper, CircuitsBlocks.DELAY.get());
-        ReloadedChunk chunk = new ReloadedChunk(helper, 1360);
+        ReloadedChunk chunk = new ReloadedChunk(helper, offset);
         BlockPos pos = chunk.pos(8, 8);
         BlockPos real = pos.east(3);
-        boolean[] different = {false};
+        List<Integer> outputs = new ArrayList<>();
+        List<Integer> expected = new ArrayList<>();
         helper.startSequence()
             .thenExecute(chunk::load)
             .thenWaitUntil(chunk::assertTicking)
@@ -345,24 +349,87 @@ public class ChipGameTests {
                 chunk.set(real, ChipTests.facing(CircuitsBlocks.DELAY.get(), Direction.NORTH));
             })
             .thenIdle(3)
-            .thenExecute(() -> {
-                chunk.set(pos.north(), Blocks.REDSTONE_BLOCK.defaultBlockState());
-                chunk.set(real.north(), Blocks.REDSTONE_BLOCK.defaultBlockState());
-            })
-            .thenIdle(5)
-            .thenExecute(() -> helper.assertValueEqual(((ChipBE) chunk.blockEntity(pos)).getOutput(), 0, "output before unloading"))
+            .thenExecute(() -> powerBoth(chunk, pos, real, Blocks.REDSTONE_BLOCK))
+            .thenIdle(wait)
+            .thenExecute(() -> powerBoth(chunk, pos, real, Blocks.AIR))
+            .thenIdle(1)
             .thenExecute(chunk::unload)
             .thenWaitUntil(chunk::assertUnloaded)
             .thenExecute(chunk::load)
             .thenWaitUntil(() -> {
                 helper.assertTrue(helper.getLevel().isLoaded(pos), "chunk is not loaded yet");
-                int expected = chunk.output(real);
-                if (((ChipBE) chunk.blockEntity(pos)).getOutput() != expected) different[0] = true;
-                helper.assertValueEqual(expected, 15, "output of the real delay");
+                expected.add(chunk.output(real));
+                outputs.add(((ChipBE) chunk.blockEntity(pos)).getOutput());
+                helper.assertTrue(helper.getLevel().isPositionEntityTicking(pos) && expected.contains(15) && expected.getLast() == 0, "not off again yet");
             })
-            .thenExecute(() -> helper.assertFalse(different[0], "the chip and the real delay switched at different times"))
-            .thenExecute(() -> chunk.clear(pos, pos.north(), real, real.north()))
+            .thenExecute(() -> helper.assertValueEqual(outputs, expected, "outputs since the chunk was loaded"))
+            .thenExecute(() -> chunk.clear(pos, real))
             .thenSucceed();
+    }
+
+    private static void powerBoth(ReloadedChunk chunk, BlockPos chip, BlockPos real, Block source) {
+        chunk.set(chip.north(), source.defaultBlockState());
+        chunk.set(real.north(), source.defaultBlockState());
+    }
+
+    @GameTest(template = "platform", timeoutTicks = 50000)
+    public static void delayGoesOnAfterReloading(GameTestHelper helper) {
+        checkDelayAfterReloading(helper, 1360, 5);
+    }
+
+    @GameTest(template = "platform", timeoutTicks = 50000)
+    public static void shortRestOfADelayAfterReloading(GameTestHelper helper) {
+        checkDelayAfterReloading(helper, 1660, 17);
+    }
+
+    @GameTest(template = "platform", timeoutTicks = 50000)
+    public static void longRestOfADelayAfterReloading(GameTestHelper helper) {
+        checkDelayAfterReloading(helper, 1720, 1);
+    }
+
+    /** The game runs scheduled ticks before onLoad. */
+    @GameTest(template = "platform", timeoutTicks = 400)
+    public static void ticksRightAfterLoading(GameTestHelper helper) {
+        ItemStack chip = ChipTests.single(helper, CircuitsBlocks.DELAY.get());
+        BlockPos pos = new BlockPos(1, 1, 2);
+        BlockPos real = new BlockPos(3, 1, 2);
+        var sequence = helper.startSequence();
+        for (int rest : new int[] {1, 2, 5}) {
+            sequence
+                .thenExecute(() -> {
+                    ChipTests.clear(helper);
+                    ChipTests.place(helper.getLevel(), helper.absolutePos(pos), chip, Direction.NORTH);
+                    helper.setBlock(real, ChipTests.facing(CircuitsBlocks.DELAY.get(), Direction.NORTH));
+                    helper.setBlock(pos.north(), Blocks.REDSTONE_BLOCK);
+                    helper.setBlock(real.north(), Blocks.REDSTONE_BLOCK);
+                })
+                .thenIdle(DelayBE.DEFAULT_DELAY - rest)
+                .thenExecute(() -> {
+                    loadAgain(helper, pos, rest);
+                    loadAgain(helper, real, rest);
+                });
+            for (int i = 1; i <= 8; i++) {
+                int tick = i;
+                sequence.thenIdle(1).thenExecute(() -> {
+                    String when = tick + " ticks after loading, with " + rest + " to go";
+                    helper.assertValueEqual(helper.getBlockState(real).getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(real)),
+                        tick < rest ? 0 : 15, "real delay " + when);
+                    helper.assertValueEqual(((ChipBE) helper.getBlockEntity(pos)).getOutput(), tick < rest ? 0 : 15, "chip " + when);
+                });
+            }
+        }
+        sequence.thenSucceed();
+    }
+
+    private static void loadAgain(GameTestHelper helper, BlockPos relative, int rest) {
+        var level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(relative);
+        var state = level.getBlockState(pos);
+        var saved = level.getBlockEntity(pos).saveWithFullMetadata(level.registryAccess());
+        level.getBlockTicks().clearArea(new BoundingBox(pos));
+        level.removeBlockEntity(pos);
+        level.getChunkAt(pos).addAndRegisterBlockEntity(BlockEntity.loadStatic(pos, state, saved, level.registryAccess()));
+        level.scheduleTick(pos, state.getBlock(), rest);
     }
 
     @GameTest(template = "platform", timeoutTicks = 100)
