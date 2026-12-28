@@ -1,5 +1,7 @@
 package dev.chocoboy.create_circuits.compat.create.tools;
 
+import dev.chocoboy.create_circuits.content.blocks.arithmetic.divider.DividerBE;
+import dev.chocoboy.create_circuits.content.blocks.arithmetic.divider.DividerMode;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBE;
 import dev.chocoboy.create_circuits.content.blocks.comparison.comparator.SignalComparatorBE;
 import dev.chocoboy.create_circuits.content.blocks.display.NumberDisplayBE;
@@ -13,6 +15,7 @@ import dev.chocoboy.create_circuits.content.blocks.timing.pulse.PulseBE;
 import dev.chocoboy.create_circuits.content.blocks.values.constant.ConstantBE;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
 import java.util.ArrayList;
@@ -78,6 +81,15 @@ final class DeviceGoggles {
                 yield text("formula.pulse", PulseBE.LENGTH);
             }
             case ConstantBE constant -> text("formula.constant", constant.getValue());
+            case DividerBE divider -> {
+                lines.add(value("left_input", inputs.a()));
+                lines.add(value("right_input", inputs.b()));
+                lines.add(value("divider_mode", divider.getMode().getDisplayName()));
+                if (inputs.b() == 0) yield text("formula.divide_by_zero");
+                yield divider.getMode() == DividerMode.REMAINDER
+                    ? text("formula.remainder", inputs.a(), inputs.b(), output)
+                    : Component.literal(inputs.a() + " ÷ " + inputs.b() + " = " + output);
+            }
             default -> throw new IllegalArgumentException("No goggle text for " + device);
         };
         if (!(device instanceof NumberDisplayBE)) lines.add(value("output", output));

@@ -2,6 +2,7 @@ package dev.chocoboy.create_circuits.registry;
 
 import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.adder.AdderBlock;
+import dev.chocoboy.create_circuits.content.blocks.arithmetic.divider.DividerBlock;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.max.MaxBlock;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.min.MinBlock;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.multiplier.MultiplierBlock;
@@ -71,6 +72,7 @@ public final class CircuitsBlocks {
     public static final DeferredBlock<DelayBlock> DELAY = register("delay", DelayBlock::new);
     public static final DeferredBlock<PulseBlock> PULSE = register("pulse", PulseBlock::new);
     public static final DeferredBlock<ConstantBlock> CONSTANT = register("constant", ConstantBlock::new);
+    public static final DeferredBlock<DividerBlock> DIVIDER = register("divider", DividerBlock::new);
 
     private CircuitsBlocks() {}
 

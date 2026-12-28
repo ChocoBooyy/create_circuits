@@ -2,6 +2,7 @@ package dev.chocoboy.create_circuits.registry;
 
 import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.adder.AdderBE;
+import dev.chocoboy.create_circuits.content.blocks.arithmetic.divider.DividerBE;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.max.MaxBE;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.min.MinBE;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.multiplier.MultiplierBE;
@@ -112,6 +113,9 @@ public final class CircuitsBETypes {
         register(PulseBE::new, CircuitsBlocks.PULSE);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ConstantBE>> CONSTANT =
         register(ConstantBE::new, CircuitsBlocks.CONSTANT);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DividerBE>> DIVIDER =
+        register(DividerBE::new, CircuitsBlocks.DIVIDER);
 
     private CircuitsBETypes() {}
 
