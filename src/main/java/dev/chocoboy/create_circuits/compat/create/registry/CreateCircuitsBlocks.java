@@ -1,6 +1,8 @@
 package dev.chocoboy.create_circuits.compat.create.registry;
 
 import dev.chocoboy.create_circuits.CreateCircuits;
+import dev.chocoboy.create_circuits.compat.create.clutch.LogicClutchBlock;
+import dev.chocoboy.create_circuits.compat.create.clutch.LogicClutchBlockEntity;
 import dev.chocoboy.create_circuits.compat.create.threshold.KineticThresholdBlock;
 import dev.chocoboy.create_circuits.compat.create.threshold.KineticThresholdBlockEntity;
 import dev.chocoboy.create_circuits.registry.CircuitBlockItem;
@@ -31,9 +33,16 @@ public final class CreateCircuitsBlocks {
     public static final DeferredBlock<KineticThresholdBlock> KINETIC_THRESHOLD =
         register("kinetic_threshold", KineticThresholdBlock::new);
 
+    public static final DeferredBlock<LogicClutchBlock> LOGIC_CLUTCH =
+        register("logic_clutch", LogicClutchBlock::new);
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<KineticThresholdBlockEntity>> KINETIC_THRESHOLD_BE =
         BLOCK_ENTITIES.register("kinetic_threshold", () -> BlockEntityType.Builder
             .of(KineticThresholdBlockEntity::new, KINETIC_THRESHOLD.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LogicClutchBlockEntity>> LOGIC_CLUTCH_BE =
+        BLOCK_ENTITIES.register("logic_clutch", () -> BlockEntityType.Builder
+            .of(LogicClutchBlockEntity::new, LOGIC_CLUTCH.get()).build(null));
 
     private CreateCircuitsBlocks() {}
 

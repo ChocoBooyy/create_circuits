@@ -50,6 +50,16 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("create_circuits.kinetic_threshold.rpm", "%s RPM");
         add("create_circuits.kinetic_threshold.percent", "%s%% of capacity");
 
+        add("block.create_circuits.logic_clutch", "Logic Clutch");
+        add("block.create_circuits.logic_clutch.tooltip", "Connects its shaft while its two redstone inputs fulfil the operation you set");
+        add("create_circuits.logic_clutch.title", "Connect When");
+        add("create_circuits.logic_clutch.and", "AND: both inputs on");
+        add("create_circuits.logic_clutch.or", "OR: at least one input on");
+        add("create_circuits.logic_clutch.xor", "XOR: exactly one input on");
+        add("create_circuits.logic_clutch.nand", "NAND: not both inputs on");
+        add("create_circuits.logic_clutch.nor", "NOR: no input on");
+        add("create_circuits.logic_clutch.xnor", "XNOR: both inputs the same");
+
         addGoggleTexts();
         add("create_circuits.display_source.circuit_output", "Circuit Output");
 
@@ -81,6 +91,13 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("create_circuits.goggles.formula.latch_reset", "Reset: turned off");
         add("create_circuits.goggles.formula.latch_both", "Both inputs on: Reset wins");
         add("create_circuits.goggles.formula.latch_stored", "No input: stays %s");
+        add("create_circuits.goggles.north_input", "North input: %s");
+        add("create_circuits.goggles.south_input", "South input: %s");
+        add("create_circuits.goggles.east_input", "East input: %s");
+        add("create_circuits.goggles.west_input", "West input: %s");
+        add("create_circuits.goggles.shaft", "Shaft: %s");
+        add("create_circuits.goggles.connected", "Connected");
+        add("create_circuits.goggles.disconnected", "Disconnected");
         add("create_circuits.goggles.speed", "Speed: %s");
         add("create_circuits.goggles.stress", "Stress: %s");
         add("create_circuits.goggles.threshold", "Threshold: %s");

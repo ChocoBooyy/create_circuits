@@ -1,6 +1,7 @@
 package dev.chocoboy.create_circuits.infrastructure.datagen;
 
 import dev.chocoboy.create_circuits.CreateCircuits;
+import dev.chocoboy.create_circuits.compat.create.clutch.LogicClutchBlock;
 import dev.chocoboy.create_circuits.compat.create.registry.CreateCircuitsBlocks;
 import dev.chocoboy.create_circuits.compat.create.threshold.KineticThresholdBlock;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractSignalBlock;
@@ -37,6 +38,23 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
             }
         }
         kineticThreshold();
+        logicClutch();
+    }
+
+    private void logicClutch() {
+        DeferredBlock<?> block = CreateCircuitsBlocks.LOGIC_CLUTCH;
+        String name = block.getId().getPath();
+        getVariantBuilder(block.get()).forAllStates(state -> {
+            String suffix = state.getValue(LogicClutchBlock.ENGAGED) ? "_on" : "_off";
+            return ConfiguredModel.builder()
+                .modelFile(models()
+                    .withExistingParent(name + suffix, modLoc("block/logic_clutch_base"))
+                    .texture("input", ResourceLocation.fromNamespaceAndPath(CreateCircuits.CREATE_ID, "block/clutch" + suffix))
+                    .renderType("cutout_mipped"))
+                .rotationY(state.getValue(LogicClutchBlock.HORIZONTAL_AXIS) == Direction.Axis.X ? 90 : 0)
+                .build();
+        });
+        itemModels().withExistingParent(name, modLoc("block/" + name + "_off"));
     }
 
     private void kineticThreshold() {

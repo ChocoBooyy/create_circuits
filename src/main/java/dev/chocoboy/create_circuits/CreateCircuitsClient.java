@@ -1,6 +1,7 @@
 package dev.chocoboy.create_circuits;
 
 import dev.chocoboy.create_circuits.compat.create.CreateCompat;
+import dev.chocoboy.create_circuits.compat.create.client.CreateCompatClient;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
@@ -13,6 +14,9 @@ public final class CreateCircuitsClient {
 
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(CreateCircuitsClient::onClientSetup);
+        if (CreateCircuits.isCreateLoaded()) {
+            CreateCompatClient.init(modEventBus);
+        }
     }
 
     @SuppressWarnings("deprecation") // the replacement is a render_type in each model file

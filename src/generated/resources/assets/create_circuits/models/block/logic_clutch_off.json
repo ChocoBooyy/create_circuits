@@ -1,0 +1,7 @@
+{
+  "parent": "create_circuits:block/logic_clutch_base",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "input": "create:block/clutch_off"
+  }
+}

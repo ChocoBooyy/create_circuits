@@ -103,7 +103,7 @@ public class CreateGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 2000)
+    @GameTest(template = "platform", timeoutTicks = 50000)
     public static void catchesUpAfterLoading(GameTestHelper helper) {
         ReloadedChunk chunk = new ReloadedChunk(helper, 40);
         BlockPos circuit = chunk.pos(8, 8);

@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#casing",
+    "casing": "create:block/brass_casing",
+    "frame": "create:block/funnel/brass_funnel_frame",
+    "shaft": "create:block/gearbox"
+  },
+  "elements": [
+    {
+      "name": "Body",
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#frame", "cullface": "north"},
+        "east":  {"uv": [0, 0, 16, 16], "texture": "#input", "cullface": "east"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#frame", "cullface": "south"},
+        "west":  {"uv": [0, 0, 16, 16], "texture": "#input", "cullface": "west"},
+        "up":    {"uv": [0, 0, 16, 16], "texture": "#casing", "cullface": "up"},
+        "down":  {"uv": [0, 0, 16, 16], "texture": "#casing", "cullface": "down"}
+      }
+    },
+    {
+      "name": "Shaft ends",
+      "from": [0.1, 0.1, 1],
+      "to": [15.9, 15.9, 15],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#shaft"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#shaft"}
+      }
+    }
+  ]
+}

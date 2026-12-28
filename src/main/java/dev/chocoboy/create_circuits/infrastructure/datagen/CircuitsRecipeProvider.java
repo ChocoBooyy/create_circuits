@@ -50,6 +50,17 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('E', electronTube)
                 .unlockedBy("has_electron_tube", has(electronTube))
                 .save(output);
+
+        // Logic Clutch
+        Item clutch = createItem("clutch");
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CreateCircuitsBlocks.LOGIC_CLUTCH.get())
+                .pattern("RCR")
+                .pattern(" E ")
+                .define('R', Items.REDSTONE)
+                .define('C', clutch)
+                .define('E', electronTube)
+                .unlockedBy("has_clutch", has(clutch))
+                .save(output);
     }
 
     private static Item createItem(String name) {

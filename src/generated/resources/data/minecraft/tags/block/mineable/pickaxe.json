@@ -16,6 +16,10 @@
     {
       "id": "create_circuits:kinetic_threshold",
       "required": false
+    },
+    {
+      "id": "create_circuits:logic_clutch",
+      "required": false
     }
   ]
 }

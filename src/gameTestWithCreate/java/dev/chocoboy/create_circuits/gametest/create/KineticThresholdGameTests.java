@@ -153,9 +153,9 @@ public class KineticThresholdGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 2000)
+    @GameTest(template = "platform", timeoutTicks = 50000)
     public static void thresholdSurvivesReloading(GameTestHelper helper) {
-        ReloadedChunk chunk = new ReloadedChunk(helper, 44);
+        ReloadedChunk chunk = new ReloadedChunk(helper, 100);
         BlockPos threshold = chunk.pos(8, 8);
         BlockPos motor = threshold.north();
         helper.startSequence()

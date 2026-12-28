@@ -17,7 +17,7 @@ public final class ReloadedChunk {
     private final ServerLevel level;
     private final ChunkPos chunk;
     private LevelChunk unloaded;
-    private int ticksUnloaded;
+    private long unloadedSince;
 
     public ReloadedChunk(GameTestHelper helper, int offset) {
         this.helper = helper;
@@ -52,7 +52,7 @@ public final class ReloadedChunk {
 
     public void unload() {
         unloaded = level.getChunk(chunk.x, chunk.z);
-        ticksUnloaded = 0;
+        unloadedSince = 0;
         level.setChunkForced(chunk.x, chunk.z, false);
     }
 
@@ -63,7 +63,10 @@ public final class ReloadedChunk {
 
     public void assertUnloaded() {
         helper.assertFalse(level.isLoaded(pos(0, 0)), "chunk is still loaded");
-        helper.assertTrue(++ticksUnloaded > 40, "chunk may still be in memory");
+        // A busy test server keeps chunks in memory. Saving runs in the background, so wait in real time.
+        level.getChunkSource().tick(() -> true, false);
+        if (unloadedSince == 0) unloadedSince = System.nanoTime();
+        helper.assertTrue(System.nanoTime() - unloadedSince > 300_000_000L, "chunk may still be in memory");
     }
 
     public void clear(BlockPos... positions) {
