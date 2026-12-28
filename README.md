@@ -5,12 +5,11 @@
 </p>
 
 <p align="center">
-  Compact logic, maths, memory, timing and wiring blocks for redstone, for NeoForge 1.21.1.<br/>
-  Works on its own, with optional Create integration.
+  Compact logic, maths, memory, timing and wiring blocks for redstone, for NeoForge 26.4.1.
 </p>
 
 <p align="center">
-  <em>Formerly "Create: Circuits". Existing worlds keep working, because the mod id, block ids and saved data are the same.</em>
+  <em>Formerly "Create: Circuits"</em>
 </p>
 
 <h2 align="center">Download</h2>
@@ -112,31 +111,9 @@
 </p>
 
 <p align="center">
-  <em>The circuit has to be one layer of this mod's own blocks. Chips, the Kinetic Threshold and the Logic Clutch cannot go into a chip.<br/>
+  <em>The circuit has to be one layer of this mod's own blocks. A chip cannot go into another chip.<br/>
   The original circuit stays where it is, and memory in a new chip starts empty.<br/>
   Settings, such as the period of a Clock, are packed too and cannot be changed in the chip.</em>
-</p>
-
-<h2 align="center">With Create Installed</h2>
-
-<p align="center">
-  Circuits read the speed and stress of Create machines next to their inputs, and follow every change<br/>
-  A wrench turns a circuit, or picks it up while sneaking. Wires and crossings can only be picked up<br/>
-  Goggles show the inputs, the output and the formula, such as 7 + 5 = 12<br/>
-  Display Links can show the output of a circuit<br/>
-  Every block has a Ponder tutorial<br/>
-  Recipes use electron tubes instead of quartz
-</p>
-
-<h3 align="center">Extra Blocks</h3>
-
-<p align="center">
-  Kinetic Threshold: outputs 15 when a machine reaches the speed or stress you set<br/>
-  Logic Clutch: connects its shaft while its two redstone inputs fulfil AND, OR, XOR, NAND, NOR or XNOR
-</p>
-
-<p align="center">
-  <em>These two blocks need Create. They disappear from a world that is opened without it.</em>
 </p>
 
 <h2 align="center">Annotated Builds</h2>
@@ -152,16 +129,14 @@
 <h2 align="center">Requirements</h2>
 
 <p align="center">
-  Minecraft 1.21.1 (NeoForge 21.1.206+)<br/>
-  Optional: Create 6.0.9+
+  Minecraft 26.4.1 (NeoForge 26.4.1.7-beta+)
 </p>
 
 <h2 align="center">About</h2>
 
 <p align="center">
   Redstone Circuits fits common redstone circuits into single, readable blocks<br/>
-  with consistent signal behavior, so builds stay compact.<br/>
-  It needs no other mod, and connects to Create machines when Create is installed.
+  with consistent signal behavior, so builds stay compact.
 </p>
 
 <p align="center">
