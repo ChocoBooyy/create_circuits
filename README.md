@@ -45,7 +45,21 @@
 <h3 align="center">Memory</h3>
 
 <p align="center">
-  SR Latch
+  SR Latch<br/>
+  T Flip-Flop: every pulse switches it on or off<br/>
+  Counter: counts pulses from 0 to 15, with a reset input
+</p>
+
+<h3 align="center">Timing, Comparison and Display</h3>
+
+<p align="center">
+  Clock: a steady pulse with a period of 4 to 200 ticks<br/>
+  Signal Comparator: outputs 15 when a signal reaches the strength you set<br/>
+  Number Display: shows a signal as a number from 0 to 15
+</p>
+
+<p align="center">
+  <em>Click a Clock or Signal Comparator with an empty hand to change its setting, and sneak to go back.</em>
 </p>
 
 <h2 align="center">With Create Installed</h2>
@@ -55,7 +69,7 @@
   A wrench turns a circuit, or picks it up while sneaking<br/>
   Goggles show the inputs, the output and the formula, such as 7 + 5 = 12<br/>
   Display Links can show the output of a circuit<br/>
-  Ponder tutorials for the logic, arithmetic and memory blocks<br/>
+  Ponder tutorials for the logic gates, the arithmetic blocks and the SR Latch<br/>
   Recipes use electron tubes instead of quartz
 </p>
 
