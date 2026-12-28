@@ -23,6 +23,7 @@
     "create_circuits:memory_cell",
     "create_circuits:selector",
     "create_circuits:delay",
+    "create_circuits:pulse",
     {
       "id": "create_circuits:kinetic_threshold",
       "required": false

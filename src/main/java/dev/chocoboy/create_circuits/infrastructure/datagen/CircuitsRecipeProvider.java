@@ -313,5 +313,16 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('E', core)
                 .unlockedBy("has_repeater", has(Items.REPEATER))
                 .save(output, id.apply(CircuitsBlocks.DELAY));
+
+        // Pulse
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.PULSE.get())
+                .pattern("ROR")
+                .pattern("IEI")
+                .define('R', Items.REDSTONE)
+                .define('O', Items.OBSERVER)
+                .define('I', Items.IRON_INGOT)
+                .define('E', core)
+                .unlockedBy("has_observer", has(Items.OBSERVER))
+                .save(output, id.apply(CircuitsBlocks.PULSE));
     }
 }

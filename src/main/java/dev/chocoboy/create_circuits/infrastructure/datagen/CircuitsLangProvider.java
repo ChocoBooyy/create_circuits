@@ -37,6 +37,7 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("block.create_circuits.memory_cell", "Memory Cell");
         add("block.create_circuits.selector", "Selector");
         add("block.create_circuits.delay", "Delay");
+        add("block.create_circuits.pulse", "Pulse");
 
         add("block.create_circuits.and_gate.tooltip", "Outputs 15 when both inputs are powered");
         add("block.create_circuits.or_gate.tooltip", "Outputs 15 when at least one input is powered");
@@ -61,6 +62,7 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("block.create_circuits.memory_cell.tooltip", "A pulse on the right stores the signal strength on the left, from 0 to 15");
         add("block.create_circuits.selector.tooltip", "Passes the left input on, or the right input while the back is powered");
         add("block.create_circuits.delay.tooltip", "Passes its input on later, at the same strength; click to change the delay");
+        add("block.create_circuits.pulse.tooltip", "Turns on for 2 ticks when its input turns on, however long it stays on");
 
         add("block.create_circuits.kinetic_threshold", "Kinetic Threshold");
         add("block.create_circuits.kinetic_threshold.tooltip", "Outputs 15 when a machine reaches the speed or stress you set");
@@ -142,6 +144,7 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("create_circuits.goggles.formula.selector_right", "Control on: passes the right input");
         add("create_circuits.goggles.delay", "Delay: %s");
         add("create_circuits.goggles.formula.delay", "Passes its input on after %s ticks");
+        add("create_circuits.goggles.formula.pulse", "Turns on for %s ticks when its input turns on");
         add("create_circuits.goggles.speed", "Speed: %s");
         add("create_circuits.goggles.stress", "Stress: %s");
         add("create_circuits.goggles.threshold", "Threshold: %s");

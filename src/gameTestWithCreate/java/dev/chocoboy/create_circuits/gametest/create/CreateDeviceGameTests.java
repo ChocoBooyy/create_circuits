@@ -242,4 +242,29 @@ public class CreateDeviceGameTests {
             .thenExecute(() -> turned.assertOutput(6, "the input after turning"))
             .thenSucceed();
     }
+
+    @GameTest(template = "platform", timeoutTicks = 200)
+    public static void pulseWithCreate(GameTestHelper helper) {
+        CircuitBench bench = new CircuitBench(helper, CircuitsBlocks.PULSE.get(), Direction.NORTH);
+        CircuitBench turned = new CircuitBench(helper, CircuitsBlocks.PULSE.get(), Direction.EAST);
+        int[] ticksOn = {0};
+        helper.startSequence()
+            .thenExecute(() -> placeMachine(helper, CircuitsBlocks.PULSE.get(), Direction.NORTH))
+            .thenIdle(3)
+            .thenExecute(() -> speed(helper, Direction.NORTH, 256))
+            .thenExecuteFor(MAX_DELAY, () -> {
+                if (bench.signalTo(bench.outputSide()) > 0) ticksOn[0]++;
+            })
+            .thenExecute(() -> {
+                helper.assertValueEqual(ticksOn[0], 2, "ticks with an output after the machine started");
+                assertGoggles(helper, "Pulse", "Input: 15", "Output: 0", "Turns on for 2 ticks when its input turns on");
+                bench.power(Direction.EAST, 15);
+                turn(helper);
+                turned.assertOutput(0, "a signal that was there before turning");
+                bench.power(Direction.EAST, 0);
+                bench.power(Direction.EAST, 15);
+                turned.assertOutput(15, "a new signal after turning");
+            })
+            .thenSucceed();
+    }
 }

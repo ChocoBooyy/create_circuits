@@ -24,6 +24,7 @@ import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBlock;
 import dev.chocoboy.create_circuits.content.blocks.wire.CircuitWireBlock;
 import dev.chocoboy.create_circuits.content.blocks.wire.WireCrossingBlock;
 import dev.chocoboy.create_circuits.content.blocks.timing.delay.DelayBlock;
+import dev.chocoboy.create_circuits.content.blocks.timing.pulse.PulseBlock;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -67,6 +68,7 @@ public final class CircuitsBlocks {
     public static final DeferredBlock<MemoryCellBlock> MEMORY_CELL = register("memory_cell", MemoryCellBlock::new);
     public static final DeferredBlock<SelectorBlock> SELECTOR = register("selector", SelectorBlock::new);
     public static final DeferredBlock<DelayBlock> DELAY = register("delay", DelayBlock::new);
+    public static final DeferredBlock<PulseBlock> PULSE = register("pulse", PulseBlock::new);
 
     private CircuitsBlocks() {}
 
