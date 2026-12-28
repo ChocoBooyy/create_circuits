@@ -87,6 +87,20 @@
   <em>Click a Clock, Delay, Signal Comparator, Constant or Divider with an empty hand to change its setting, and sneak to go back.</em>
 </p>
 
+<h3 align="center">Custom Chip</h3>
+
+<p align="center">
+  Packs a whole circuit of up to 8 by 8 blocks into a single block that works the same<br/>
+  Click two opposite corners of the circuit with a Chip Packer, with a blank chip in your inventory<br/>
+  Each side of the chip can be one input or one output. The levers, lamps and wires around the circuit decide which<br/>
+  Craft a packed chip together with blank ones to copy it, and name it in an anvil
+</p>
+
+<p align="center">
+  <em>The circuit has to be one layer of this mod's own blocks. Chips, the Kinetic Threshold and the Logic Clutch cannot go into a chip.<br/>
+  The original circuit stays where it is, and memory in a new chip starts empty.</em>
+</p>
+
 <h2 align="center">With Create Installed</h2>
 
 <p align="center">
