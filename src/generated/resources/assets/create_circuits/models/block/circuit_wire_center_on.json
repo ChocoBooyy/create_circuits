@@ -26,12 +26,12 @@
       ],
       "to": [
         10,
-        2,
+        1.98,
         10
       ]
     }
   ],
   "textures": {
-    "track": "create_circuits:block/circuit_wire/circuit_wire_on"
+    "track": "create_circuits:block/circuit_wire/circuit_wire_center_on"
   }
 }

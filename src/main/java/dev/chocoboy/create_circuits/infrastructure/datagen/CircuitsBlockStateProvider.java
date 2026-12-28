@@ -122,8 +122,10 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
             .part().modelFile(wirePlate(name + "_plate")).addModel().end();
         for (boolean on : new boolean[] {false, true}) {
             Integer[] powers = IntStream.rangeClosed(on ? 1 : 0, on ? 15 : 0).boxed().toArray(Integer[]::new);
-            ModelFile arm = track(wireModel(name + "_arm_" + onOff(on)), WIRE + onOff(on), 6, 0, 10, 6);
-            wire.part().modelFile(track(wireModel(name + "_center_" + onOff(on)), WIRE + onOff(on), 6, 6, 10, 10)).addModel()
+            // The center is a little lower so the arms don't flicker, and their inner end is unshaded to hide the step
+            BlockModelBuilder arm = track(wireModel(name + "_arm_" + onOff(on)), WIRE + onOff(on), 6, 0, 10, 7, 2, Set.of(Direction.DOWN, Direction.SOUTH));
+            arm.element().from(6, 1, 7).to(10, 2, 7).shade(false).ao(false).face(Direction.SOUTH).texture("#track").end().end();
+            wire.part().modelFile(track(wireModel(name + "_center_" + onOff(on)), WIRE + "center_" + onOff(on), 6, 6, 10, 10, 1.98f, Set.of(Direction.DOWN))).addModel()
                 .condition(CircuitWireBlock.POWER, powers).end();
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 wire.part().modelFile(arm).rotationY(((int) side.toYRot() + 180) % 360).addModel()
@@ -170,10 +172,15 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
     }
 
     private BlockModelBuilder track(BlockModelBuilder model, String texture, int fromX, int fromZ, int toX, int toZ) {
+        return track(model, texture, fromX, fromZ, toX, toZ, 2, Set.of(Direction.DOWN));
+    }
+
+    private BlockModelBuilder track(BlockModelBuilder model, String texture, int fromX, int fromZ, int toX, int toZ,
+                                    float top, Set<Direction> hidden) {
         String key = texture.startsWith(OVER) ? "over" : "track";
         model.texture(key, modLoc(texture));
-        model.element().from(fromX, 1, fromZ).to(toX, 2, toZ)
-            .allFacesExcept((side, face) -> face.texture("#" + key), Set.of(Direction.DOWN)).end();
+        model.element().from(fromX, 1, fromZ).to(toX, top, toZ)
+            .allFacesExcept((side, face) -> face.texture("#" + key), hidden).end();
         return model;
     }
 
