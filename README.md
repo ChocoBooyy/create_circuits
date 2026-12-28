@@ -139,16 +139,6 @@
   <em>These two blocks need Create. They disappear from a world that is opened without it.</em>
 </p>
 
-<h2 align="center">Annotated Builds</h2>
-
-<p align="center">
-  <img src="src/main/resources/assets/create_circuits/annotations/half_adder_annotated.png" alt="Half adder annotated" width="650" />
-</p>
-
-<p align="center">
-  <img src="src/main/resources/assets/create_circuits/annotations/mini_alu_annotated.png" alt="Mini ALU annotated" width="650" />
-</p>
-
 <h2 align="center">Requirements</h2>
 
 <p align="center">
