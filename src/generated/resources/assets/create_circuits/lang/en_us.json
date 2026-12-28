@@ -72,7 +72,7 @@
   "create_circuits.kinetic_threshold.rpm": "%s RPM",
   "create_circuits.kinetic_threshold.speed": "Speed",
   "create_circuits.kinetic_threshold.stress": "Stress",
-  "create_circuits.kinetic_threshold.title": "Output From",
+  "create_circuits.kinetic_threshold.title": "Output When at Least",
   "create_circuits.logic_clutch.and": "AND: both inputs on",
   "create_circuits.logic_clutch.nand": "NAND: not both inputs on",
   "create_circuits.logic_clutch.nor": "NOR: no input on",

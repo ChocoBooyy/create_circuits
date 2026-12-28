@@ -44,7 +44,7 @@ public class CircuitsLangProvider extends LanguageProvider {
 
         add("block.create_circuits.kinetic_threshold", "Kinetic Threshold");
         add("block.create_circuits.kinetic_threshold.tooltip", "Outputs 15 when a machine reaches the speed or stress you set");
-        add("create_circuits.kinetic_threshold.title", "Output From");
+        add("create_circuits.kinetic_threshold.title", "Output When at Least");
         add("create_circuits.kinetic_threshold.speed", "Speed");
         add("create_circuits.kinetic_threshold.stress", "Stress");
         add("create_circuits.kinetic_threshold.rpm", "%s RPM");
