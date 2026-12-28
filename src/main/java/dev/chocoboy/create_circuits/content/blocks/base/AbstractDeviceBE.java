@@ -4,6 +4,8 @@ import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import dev.chocoboy.create_circuits.signal.SignalReaders;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
@@ -12,6 +14,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 public abstract class AbstractDeviceBE extends AbstractFlipFlopBE {
+
+    private boolean restored;
 
     protected AbstractDeviceBE(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -26,6 +30,30 @@ public abstract class AbstractDeviceBE extends AbstractFlipFlopBE {
     }
 
     protected void onScheduledTick() {}
+
+    /** Contraptions and schematics place the block first and load its data after, so recheck a tick later. */
+    @Override
+    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
+        super.loadAdditional(compound, registries);
+        if (!(level instanceof ServerLevel server)) return;
+        restored = true;
+        cancelTick(server);
+        server.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+    }
+
+    final void tick() {
+        if (restored) {
+            restored = false;
+            showOutput();
+            onPlacedOrTurned();
+        } else {
+            onScheduledTick();
+        }
+    }
+
+    boolean isRestored() {
+        return restored;
+    }
 
     protected boolean hasTick(ServerLevel server) {
         return server.getBlockTicks().hasScheduledTick(worldPosition, getBlockState().getBlock());
@@ -61,10 +89,13 @@ public abstract class AbstractDeviceBE extends AbstractFlipFlopBE {
         if (next == output) return;
         output = next;
         setChanged();
+        showOutput();
+    }
 
+    private void showOutput() {
         BlockState state = level.getBlockState(worldPosition);
         if (!(state.getBlock() instanceof AbstractDeviceBlock block)) return;
-        BlockState shown = block.withOutput(state, next);
+        BlockState shown = block.withOutput(state, output);
         if (shown != state) {
             level.setBlock(worldPosition, shown, Block.UPDATE_CLIENTS);
         } else {

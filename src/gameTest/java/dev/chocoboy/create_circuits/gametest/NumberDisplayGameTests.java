@@ -1,5 +1,6 @@
 package dev.chocoboy.create_circuits.gametest;
 
+import dev.chocoboy.create_circuits.content.blocks.base.Adjustable;
 import dev.chocoboy.create_circuits.content.blocks.display.NumberDisplayBlock;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.BlockPos;
@@ -50,6 +51,21 @@ public class NumberDisplayGameTests {
             helper.assertBlockProperty(CircuitBench.CENTER, BlockStateProperties.HORIZONTAL_FACING, facing);
             helper.assertFalse(helper.getBlockState(CircuitBench.CENTER).hasAnalogOutputSignal(), "a comparator can read it");
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void displayReadsCircuits(GameTestHelper helper) {
+        BlockPos constant = CircuitBench.CENTER.south();
+        helper.setBlock(constant, CircuitsBlocks.CONSTANT.get().defaultBlockState()
+            .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
+        helper.setBlock(CircuitBench.CENTER, CircuitsBlocks.NUMBER_DISPLAY.get());
+        assertShows(helper, 15);
+        Adjustable setting = (Adjustable) helper.getLevel().getBlockEntity(helper.absolutePos(constant));
+        setting.step(1);
+        assertShows(helper, 0);
+        setting.step(1);
+        assertShows(helper, 1);
         helper.succeed();
     }
 
