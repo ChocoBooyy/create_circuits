@@ -51,8 +51,15 @@ public class DelayBE extends AbstractDeviceBE implements Adjustable {
     public void onNeighborChanged() {
         if (!(level instanceof ServerLevel server)) return;
         int strength = updateInputs().a();
-        // Placed by a command or another mod without its tick
-        if (!pending.isEmpty() && !hasTick(server)) scheduleFirst(server);
+        if (!pending.isEmpty() && !hasTick(server)) {
+            if (server.getBlockTicks().willTickThisTick(worldPosition, getBlockState().getBlock())) {
+                // The first change arrives later this tick, so queue behind it
+                firstDue = server.getGameTime();
+            } else {
+                // Placed by a command or another mod without its tick
+                scheduleFirst(server);
+            }
+        }
         if (strength == lastStrength()) return;
 
         if (pending.isEmpty()) {

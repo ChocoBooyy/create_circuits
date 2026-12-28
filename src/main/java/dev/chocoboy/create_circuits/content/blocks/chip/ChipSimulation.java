@@ -215,6 +215,10 @@ final class ChipSimulation {
         return ticks.stream().anyMatch(tick -> tick.cell() == cell && tick.due() > now);
     }
 
+    boolean isDue(ChipCell cell) {
+        return ticks.stream().anyMatch(tick -> tick.cell() == cell && tick.due() <= now);
+    }
+
     void schedule(ChipCell cell, int delay) {
         if (!hasTick(cell)) ticks.add(new ScheduledTick(cell, now + delay, nextOrder++));
     }

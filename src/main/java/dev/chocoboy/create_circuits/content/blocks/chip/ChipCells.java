@@ -240,7 +240,7 @@ final class ChipCells {
         @Override
         void onNeighborChanged() {
             int strength = back();
-            if (!pending.isEmpty() && !chip.hasTick(this)) scheduleFirst();
+            if (!pending.isEmpty() && !chip.hasTick(this) && !chip.isDue(this)) scheduleFirst();
             if (strength == lastStrength()) return;
 
             if (pending.isEmpty()) {

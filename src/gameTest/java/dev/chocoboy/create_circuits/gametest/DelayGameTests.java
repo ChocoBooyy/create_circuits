@@ -1,15 +1,19 @@
 package dev.chocoboy.create_circuits.gametest;
 
+import dev.chocoboy.create_circuits.content.blocks.base.Adjustable;
 import dev.chocoboy.create_circuits.content.blocks.timing.delay.DelayBE;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -154,5 +158,65 @@ public class DelayGameTests {
                 chunk.clear(pos);
             })
             .thenSucceed();
+    }
+
+    private static void checkClockIntoDelay(GameTestHelper helper, int period, int delay) {
+        BlockPos clock = new BlockPos(1, 1, 1);
+        BlockPos chip = new BlockPos(3, 1, 1);
+        List<Integer> in = new ArrayList<>();
+        List<Integer> out = new ArrayList<>();
+        ChipTests.clear(helper);
+        placeWithSetting(helper, clock, CircuitsBlocks.CLOCK.get(), "Period: " + period + " ticks");
+        placeWithSetting(helper, clock.south(), CircuitsBlocks.DELAY.get(), "Delay: " + delay + " ticks");
+        ItemStack packed = ChipTests.packed(helper, clock, clock.south());
+        ChipTests.place(helper.getLevel(), helper.absolutePos(chip), packed, Direction.NORTH);
+        helper.startSequence()
+            .thenExecuteFor(4 * period, () -> {
+                in.add(output(helper, clock));
+                out.add(output(helper, clock.south()));
+                if (out.size() > delay) {
+                    helper.assertValueEqual(out.getLast(), in.get(out.size() - 1 - delay), "delayed output in tick " + out.size());
+                }
+            })
+            .thenExecute(() -> helper.assertTrue(out.contains(15) && in.contains(0), "the clock did not switch"))
+            // A clock in a chip starts on its own, so only compare lengths
+            .thenExecute(() -> {
+                in.clear();
+                out.clear();
+            })
+            .thenExecuteFor(4 * period, () -> out.add(helper.getLevel().getSignal(helper.absolutePos(chip), Direction.NORTH)))
+            .thenExecute(() -> {
+                int changes = 0;
+                int last = -1;
+                for (int i = 1; i < out.size(); i++) {
+                    if (out.get(i).equals(out.get(i - 1))) continue;
+                    changes++;
+                    if (last >= 0) helper.assertValueEqual(i - last, period / 2, "ticks between two changes in the chip");
+                    last = i;
+                }
+                helper.assertTrue(changes >= 7, "the chip changed only " + changes + " times: " + out);
+            })
+            .thenSucceed();
+    }
+
+    private static void placeWithSetting(GameTestHelper helper, BlockPos pos, Block circuit, String setting) {
+        helper.setBlock(pos, ChipTests.facing(circuit, Direction.NORTH));
+        Adjustable adjustable = (Adjustable) helper.getLevel().getBlockEntity(helper.absolutePos(pos));
+        for (int i = 0; i < 10 && !adjustable.describeSetting().getString().equals(setting); i++) adjustable.step(1);
+        helper.assertValueEqual(adjustable.describeSetting().getString(), setting, "setting");
+    }
+
+    private static int output(GameTestHelper helper, BlockPos pos) {
+        return helper.getBlockState(pos).getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(pos));
+    }
+
+    @GameTest(template = "platform", timeoutTicks = 200)
+    public static void clockOf20IntoDelayOf10(GameTestHelper helper) {
+        checkClockIntoDelay(helper, 20, 10);
+    }
+
+    @GameTest(template = "platform", timeoutTicks = 200)
+    public static void clockOf4IntoDelayOf2(GameTestHelper helper) {
+        checkClockIntoDelay(helper, 4, 2);
     }
 }
