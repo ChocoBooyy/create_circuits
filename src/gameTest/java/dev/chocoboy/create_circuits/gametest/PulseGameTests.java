@@ -16,7 +16,7 @@ public class PulseGameTests {
 
     @GameTest(template = "platform")
     public static void pulseSavedNames(GameTestHelper helper) {
-        DeviceTests.checkSavedNames(helper, CircuitsBlocks.PULSE, "pulse", Set.of("facing", "active"), Set.of("Output", "WasOn"));
+        DeviceTests.checkSavedNames(helper, CircuitsBlocks.PULSE, "pulse", Set.of("facing", "active", "input_a"), Set.of("Output", "WasOn"));
         helper.succeed();
     }
 

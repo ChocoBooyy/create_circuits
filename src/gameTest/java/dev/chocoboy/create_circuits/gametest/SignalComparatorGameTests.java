@@ -23,7 +23,7 @@ public class SignalComparatorGameTests {
     @GameTest(template = "platform")
     public static void comparatorSavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.SIGNAL_COMPARATOR, "signal_comparator",
-            Set.of("facing", "active"), Set.of("Output", "Threshold"));
+            Set.of("facing", "active", "input_a"), Set.of("Output", "Threshold"));
         helper.succeed();
     }
 

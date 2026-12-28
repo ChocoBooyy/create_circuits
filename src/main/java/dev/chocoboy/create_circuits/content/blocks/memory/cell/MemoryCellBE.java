@@ -13,11 +13,6 @@ public class MemoryCellBE extends AbstractEdgeTriggeredBE {
     }
 
     @Override
-    protected boolean isTwoInput() {
-        return true;
-    }
-
-    @Override
     protected int getTrigger(SignalInputs inputs) {
         return inputs.b();
     }

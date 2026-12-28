@@ -16,11 +16,6 @@ public class SelectorBE extends AbstractDeviceBE {
     }
 
     @Override
-    protected boolean isTwoInput() {
-        return true;
-    }
-
-    @Override
     protected SignalInputs readInputs() {
         Direction back = level.getBlockState(worldPosition).getValue(AbstractDeviceBlock.FACING);
         return super.readInputs().withControl(

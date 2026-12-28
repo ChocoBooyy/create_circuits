@@ -1,5 +1,6 @@
 package dev.chocoboy.create_circuits.content.blocks.base;
 
+import dev.chocoboy.create_circuits.signal.SignalInputs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -21,14 +22,29 @@ public abstract class AbstractDeviceBlock extends AbstractFlipFlopBlock {
 
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
 
+    public static final BooleanProperty INPUT_A = AbstractSignalBlock.INPUT_A;
+    public static final BooleanProperty INPUT_B = AbstractSignalBlock.INPUT_B;
+    public static final BooleanProperty INPUT_CONTROL = BooleanProperty.create("input_control");
+
     protected AbstractDeviceBlock(Properties properties) {
         super(properties);
-        registerDefaultState(withOutput(stateDefinition.any().setValue(FACING, Direction.NORTH), 0));
+        registerDefaultState(withInputs(withOutput(stateDefinition.any().setValue(FACING, Direction.NORTH), 0), SignalInputs.NONE));
+    }
+
+    protected boolean isTwoInput() {
+        return false;
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, ACTIVE);
+        builder.add(FACING, ACTIVE, INPUT_A);
+        if (isTwoInput()) builder.add(INPUT_B);
+    }
+
+    BlockState withInputs(BlockState state, SignalInputs inputs) {
+        return state.trySetValue(INPUT_A, inputs.a() > 0)
+            .trySetValue(INPUT_B, inputs.b() > 0)
+            .trySetValue(INPUT_CONTROL, inputs.control() > 0);
     }
 
     protected BlockState withOutput(BlockState state, int output) {

@@ -1,33 +1,123 @@
 {
   "variants": {
-    "active=false,facing=east": {
+    "active=false,facing=east,input_a=false,input_b=false": {
       "model": "create_circuits:block/divider_off",
       "y": 270
     },
-    "active=false,facing=north": {
+    "active=false,facing=east,input_a=false,input_b=true": {
+      "model": "create_circuits:block/divider_off_right",
+      "y": 270
+    },
+    "active=false,facing=east,input_a=true,input_b=false": {
+      "model": "create_circuits:block/divider_off_left",
+      "y": 270
+    },
+    "active=false,facing=east,input_a=true,input_b=true": {
+      "model": "create_circuits:block/divider_off_left_right",
+      "y": 270
+    },
+    "active=false,facing=north,input_a=false,input_b=false": {
       "model": "create_circuits:block/divider_off",
       "y": 180
     },
-    "active=false,facing=south": {
+    "active=false,facing=north,input_a=false,input_b=true": {
+      "model": "create_circuits:block/divider_off_right",
+      "y": 180
+    },
+    "active=false,facing=north,input_a=true,input_b=false": {
+      "model": "create_circuits:block/divider_off_left",
+      "y": 180
+    },
+    "active=false,facing=north,input_a=true,input_b=true": {
+      "model": "create_circuits:block/divider_off_left_right",
+      "y": 180
+    },
+    "active=false,facing=south,input_a=false,input_b=false": {
       "model": "create_circuits:block/divider_off"
     },
-    "active=false,facing=west": {
+    "active=false,facing=south,input_a=false,input_b=true": {
+      "model": "create_circuits:block/divider_off_right"
+    },
+    "active=false,facing=south,input_a=true,input_b=false": {
+      "model": "create_circuits:block/divider_off_left"
+    },
+    "active=false,facing=south,input_a=true,input_b=true": {
+      "model": "create_circuits:block/divider_off_left_right"
+    },
+    "active=false,facing=west,input_a=false,input_b=false": {
       "model": "create_circuits:block/divider_off",
       "y": 90
     },
-    "active=true,facing=east": {
+    "active=false,facing=west,input_a=false,input_b=true": {
+      "model": "create_circuits:block/divider_off_right",
+      "y": 90
+    },
+    "active=false,facing=west,input_a=true,input_b=false": {
+      "model": "create_circuits:block/divider_off_left",
+      "y": 90
+    },
+    "active=false,facing=west,input_a=true,input_b=true": {
+      "model": "create_circuits:block/divider_off_left_right",
+      "y": 90
+    },
+    "active=true,facing=east,input_a=false,input_b=false": {
       "model": "create_circuits:block/divider_on",
       "y": 270
     },
-    "active=true,facing=north": {
+    "active=true,facing=east,input_a=false,input_b=true": {
+      "model": "create_circuits:block/divider_on_right",
+      "y": 270
+    },
+    "active=true,facing=east,input_a=true,input_b=false": {
+      "model": "create_circuits:block/divider_on_left",
+      "y": 270
+    },
+    "active=true,facing=east,input_a=true,input_b=true": {
+      "model": "create_circuits:block/divider_on_left_right",
+      "y": 270
+    },
+    "active=true,facing=north,input_a=false,input_b=false": {
       "model": "create_circuits:block/divider_on",
       "y": 180
     },
-    "active=true,facing=south": {
+    "active=true,facing=north,input_a=false,input_b=true": {
+      "model": "create_circuits:block/divider_on_right",
+      "y": 180
+    },
+    "active=true,facing=north,input_a=true,input_b=false": {
+      "model": "create_circuits:block/divider_on_left",
+      "y": 180
+    },
+    "active=true,facing=north,input_a=true,input_b=true": {
+      "model": "create_circuits:block/divider_on_left_right",
+      "y": 180
+    },
+    "active=true,facing=south,input_a=false,input_b=false": {
       "model": "create_circuits:block/divider_on"
     },
-    "active=true,facing=west": {
+    "active=true,facing=south,input_a=false,input_b=true": {
+      "model": "create_circuits:block/divider_on_right"
+    },
+    "active=true,facing=south,input_a=true,input_b=false": {
+      "model": "create_circuits:block/divider_on_left"
+    },
+    "active=true,facing=south,input_a=true,input_b=true": {
+      "model": "create_circuits:block/divider_on_left_right"
+    },
+    "active=true,facing=west,input_a=false,input_b=false": {
       "model": "create_circuits:block/divider_on",
+      "y": 90
+    },
+    "active=true,facing=west,input_a=false,input_b=true": {
+      "model": "create_circuits:block/divider_on_right",
+      "y": 90
+    },
+    "active=true,facing=west,input_a=true,input_b=false": {
+      "model": "create_circuits:block/divider_on_left",
+      "y": 90
+    },
+    "active=true,facing=west,input_a=true,input_b=true": {
+      "model": "create_circuits:block/divider_on_left_right",
       "y": 90
     }
   }

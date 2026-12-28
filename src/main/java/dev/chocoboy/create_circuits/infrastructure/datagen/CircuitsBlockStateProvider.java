@@ -23,6 +23,8 @@ import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.IntStream;
@@ -104,7 +106,26 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
     }
 
     private void device(DeferredBlock<?> block) {
-        circuit(block, "off", AbstractDeviceBlock.FACING, state -> onOff(state.getValue(AbstractDeviceBlock.ACTIVE)));
+        String name = block.getId().getPath();
+        getVariantBuilder(block.get()).forAllStates(state -> ConfiguredModel.builder()
+            .modelFile(deviceModel(name, state))
+            .rotationY(yRot(state.getValue(AbstractDeviceBlock.FACING)))
+            .build());
+        itemModels().withExistingParent(name, modLoc("block/" + name + "_off"));
+    }
+
+    private ModelFile deviceModel(String name, BlockState state) {
+        String look = name + "_" + onOff(state.getValue(AbstractDeviceBlock.ACTIVE));
+        boolean twoInput = state.hasProperty(AbstractDeviceBlock.INPUT_B);
+        List<String> lit = new ArrayList<>();
+        if (state.getOptionalValue(AbstractDeviceBlock.INPUT_A).orElse(false)) lit.add(twoInput ? "left" : "back");
+        if (state.getOptionalValue(AbstractDeviceBlock.INPUT_B).orElse(false)) lit.add("right");
+        if (state.getOptionalValue(AbstractDeviceBlock.INPUT_CONTROL).orElse(false)) lit.add("back");
+        if (lit.isEmpty()) return texturedModel(name, look, "block/circuit");
+        BlockModelBuilder model = models().withExistingParent(look + "_" + String.join("_", lit), modLoc("block/circuit_inputs"))
+            .texture("circuit", modLoc("block/" + name + "/" + look));
+        lit.forEach(mark -> model.texture(mark, modLoc("block/circuit_input_on")));
+        return model;
     }
 
     private void numberDisplay(DeferredBlock<?> block) {

@@ -1,0 +1,7 @@
+{
+  "parent": "create_circuits:block/circuit_inputs",
+  "textures": {
+    "circuit": "create_circuits:block/divider/divider_on",
+    "left": "create_circuits:block/circuit_input_on"
+  }
+}

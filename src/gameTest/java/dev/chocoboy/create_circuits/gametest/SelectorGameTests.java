@@ -16,7 +16,7 @@ public class SelectorGameTests {
 
     @GameTest(template = "platform")
     public static void selectorSavedNames(GameTestHelper helper) {
-        DeviceTests.checkSavedNames(helper, CircuitsBlocks.SELECTOR, "selector", Set.of("facing", "active"), Set.of("Output"));
+        DeviceTests.checkSavedNames(helper, CircuitsBlocks.SELECTOR, "selector", Set.of("facing", "active", "input_a", "input_b", "input_control"), Set.of("Output"));
         helper.succeed();
     }
 

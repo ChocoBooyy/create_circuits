@@ -21,10 +21,6 @@ public abstract class AbstractDeviceBE extends AbstractFlipFlopBE {
         super(type, pos, state);
     }
 
-    protected boolean isTwoInput() {
-        return false;
-    }
-
     protected void onPlacedOrTurned() {
         onNeighborChanged();
     }
@@ -66,12 +62,16 @@ public abstract class AbstractDeviceBE extends AbstractFlipFlopBE {
     @Override
     protected SignalInputs readInputs() {
         // The block entity's own state is still the old one while turning
-        return SignalReaders.readInputs(level, worldPosition,
-            level.getBlockState(worldPosition).getValue(AbstractDeviceBlock.FACING), isTwoInput());
+        BlockState state = level.getBlockState(worldPosition);
+        return SignalReaders.readInputs(level, worldPosition, state.getValue(AbstractDeviceBlock.FACING),
+            ((AbstractDeviceBlock) state.getBlock()).isTwoInput());
     }
 
     protected SignalInputs updateInputs() {
         SignalInputs inputs = readInputs();
+        BlockState state = level.getBlockState(worldPosition);
+        BlockState shown = ((AbstractDeviceBlock) state.getBlock()).withInputs(state, inputs);
+        if (shown != state) level.setBlock(worldPosition, shown, Block.UPDATE_CLIENTS);
         if (rememberInputs(inputs) && CreateCircuits.isCreateLoaded()) {
             sendToClients();
         }

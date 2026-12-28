@@ -16,7 +16,7 @@ public class MemoryCellGameTests {
 
     @GameTest(template = "platform")
     public static void cellSavedNames(GameTestHelper helper) {
-        DeviceTests.checkSavedNames(helper, CircuitsBlocks.MEMORY_CELL, "memory_cell", Set.of("facing", "active"), Set.of("Output", "WasOn"));
+        DeviceTests.checkSavedNames(helper, CircuitsBlocks.MEMORY_CELL, "memory_cell", Set.of("facing", "active", "input_a", "input_b"), Set.of("Output", "WasOn"));
         helper.succeed();
     }
 

@@ -77,6 +77,11 @@ final class DeviceScene {
         scene.effects().indicateRedstone(pos);
         scene.world().modifyBlockEntityNBT(util.select().position(pos), AnalogLeverBlockEntity.class,
             nbt -> nbt.putInt("State", strength));
+        scene.world().modifyBlock(DEVICE, state -> {
+            if (pos.equals(RIGHT)) return state.trySetValue(AbstractDeviceBlock.INPUT_B, strength > 0);
+            boolean control = pos.equals(BACK) && state.hasProperty(AbstractDeviceBlock.INPUT_CONTROL);
+            return state.trySetValue(control ? AbstractDeviceBlock.INPUT_CONTROL : AbstractDeviceBlock.INPUT_A, strength > 0);
+        }, false);
     }
 
     void pulse(BlockPos pos, Runnable output) {

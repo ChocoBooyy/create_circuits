@@ -13,6 +13,11 @@ public class CounterBlock extends AbstractDeviceBlock {
     }
 
     @Override
+    protected boolean isTwoInput() {
+        return true;
+    }
+
+    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new CounterBE(CircuitsBETypes.COUNTER.get(), pos, state);
     }

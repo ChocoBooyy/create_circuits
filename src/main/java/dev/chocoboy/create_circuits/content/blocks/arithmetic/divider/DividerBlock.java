@@ -13,6 +13,11 @@ public class DividerBlock extends AbstractDeviceBlock {
     }
 
     @Override
+    protected boolean isTwoInput() {
+        return true;
+    }
+
+    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new DividerBE(CircuitsBETypes.DIVIDER.get(), pos, state);
     }

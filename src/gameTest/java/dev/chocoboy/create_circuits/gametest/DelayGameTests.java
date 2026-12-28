@@ -27,7 +27,7 @@ public class DelayGameTests {
 
     @GameTest(template = "platform")
     public static void delaySavedNames(GameTestHelper helper) {
-        DeviceTests.checkSavedNames(helper, CircuitsBlocks.DELAY, "delay", Set.of("facing", "active"), Set.of("Output", "Delay", "Pending"));
+        DeviceTests.checkSavedNames(helper, CircuitsBlocks.DELAY, "delay", Set.of("facing", "active", "input_a"), Set.of("Output", "Delay", "Pending"));
         helper.succeed();
     }
 

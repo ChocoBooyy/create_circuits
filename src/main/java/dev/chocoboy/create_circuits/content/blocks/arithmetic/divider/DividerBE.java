@@ -26,11 +26,6 @@ public class DividerBE extends AbstractDeviceBE implements Adjustable {
     }
 
     @Override
-    protected boolean isTwoInput() {
-        return true;
-    }
-
-    @Override
     public void onNeighborChanged() {
         if (level == null || level.isClientSide) return;
         SignalInputs inputs = updateInputs();

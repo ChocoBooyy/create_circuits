@@ -24,7 +24,7 @@ public class DividerGameTests {
     @GameTest(template = "platform")
     public static void dividerSavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.DIVIDER, "divider",
-            Set.of("facing", "active"), Set.of("Output", "Mode"));
+            Set.of("facing", "active", "input_a", "input_b"), Set.of("Output", "Mode"));
         helper.assertValueEqual(List.of(DividerMode.values()).stream().map(DividerMode::getSerializedName).toList(),
             List.of("quotient", "remainder"), "saved names of the modes");
         helper.succeed();

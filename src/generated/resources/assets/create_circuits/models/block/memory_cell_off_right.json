@@ -1,0 +1,7 @@
+{
+  "parent": "create_circuits:block/circuit_inputs",
+  "textures": {
+    "circuit": "create_circuits:block/memory_cell/memory_cell_off",
+    "right": "create_circuits:block/circuit_input_on"
+  }
+}

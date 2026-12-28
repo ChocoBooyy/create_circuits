@@ -13,6 +13,11 @@ public class MemoryCellBlock extends AbstractDeviceBlock {
     }
 
     @Override
+    protected boolean isTwoInput() {
+        return true;
+    }
+
+    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new MemoryCellBE(CircuitsBETypes.MEMORY_CELL.get(), pos, state);
     }

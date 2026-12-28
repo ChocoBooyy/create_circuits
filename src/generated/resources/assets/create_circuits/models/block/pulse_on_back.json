@@ -1,0 +1,7 @@
+{
+  "parent": "create_circuits:block/circuit_inputs",
+  "textures": {
+    "back": "create_circuits:block/circuit_input_on",
+    "circuit": "create_circuits:block/pulse/pulse_on"
+  }
+}

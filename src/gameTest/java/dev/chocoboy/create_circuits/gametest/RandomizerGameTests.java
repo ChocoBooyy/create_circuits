@@ -25,7 +25,7 @@ public class RandomizerGameTests {
     @GameTest(template = "platform")
     public static void randomizerSavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.RANDOMIZER, "randomizer",
-            Set.of("facing", "active"), Set.of("Output", "WasOn"));
+            Set.of("facing", "active", "input_a"), Set.of("Output", "WasOn"));
         helper.succeed();
     }
 

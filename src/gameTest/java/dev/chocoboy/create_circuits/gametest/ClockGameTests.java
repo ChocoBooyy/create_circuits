@@ -28,7 +28,7 @@ public class ClockGameTests {
 
     @GameTest(template = "platform")
     public static void clockSavedNames(GameTestHelper helper) {
-        DeviceTests.checkSavedNames(helper, CircuitsBlocks.CLOCK, "clock", Set.of("facing", "active"), Set.of("Output", "Period"));
+        DeviceTests.checkSavedNames(helper, CircuitsBlocks.CLOCK, "clock", Set.of("facing", "active", "input_a"), Set.of("Output", "Period"));
         helper.succeed();
     }
 

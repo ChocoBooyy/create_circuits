@@ -16,7 +16,7 @@ public class TFlipFlopGameTests {
 
     @GameTest(template = "platform")
     public static void flipFlopSavedNames(GameTestHelper helper) {
-        DeviceTests.checkSavedNames(helper, CircuitsBlocks.T_FLIP_FLOP, "t_flip_flop", Set.of("facing", "active"), Set.of("Output", "WasOn"));
+        DeviceTests.checkSavedNames(helper, CircuitsBlocks.T_FLIP_FLOP, "t_flip_flop", Set.of("facing", "active", "input_a"), Set.of("Output", "WasOn"));
         helper.succeed();
     }
 

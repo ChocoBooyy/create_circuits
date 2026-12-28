@@ -15,11 +15,6 @@ public class CounterBE extends AbstractEdgeTriggeredBE {
     }
 
     @Override
-    protected boolean isTwoInput() {
-        return true;
-    }
-
-    @Override
     protected void onInputs(SignalInputs inputs, boolean triggered) {
         if (inputs.b() > 0) {
             setOutput(0);
