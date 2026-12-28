@@ -36,7 +36,10 @@ public abstract class AbstractSignalBE extends SyncedBlockEntity {
         boolean inputsChanged = rememberInputs(inputs);
         int next = Math.min(15, Math.max(0, compute(inputs.a(), inputs.b())));
         if (next != output) {
+            // Showing the inputs can already have changed the output this tick
+            if (mustWait()) return;
             output = next;
+            countChange();
             setChanged();
             BlockState state = getBlockState();
             // Notify neighbors and comparators, and ensure clients are updated

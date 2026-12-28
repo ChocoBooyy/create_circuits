@@ -37,6 +37,7 @@ public class RandomizerGameTests {
             Set<Integer> seen = new HashSet<>();
             for (int pulse = 1; seen.size() < 16; pulse++) {
                 helper.assertTrue(pulse <= MAX_PULSES, "only " + seen + " after " + MAX_PULSES + " pulses");
+                if (pulse % 30 == 0) bench.reload();
                 bench.power(facing, pulse % 15 + 1);
                 int value = output(bench);
                 helper.assertTrue(value >= 0 && value <= 15, "picked " + value);

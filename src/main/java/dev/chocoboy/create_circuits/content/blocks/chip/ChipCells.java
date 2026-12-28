@@ -113,7 +113,9 @@ final class ChipCells {
             }
             int next = clampSignal(block.compute(inputA(), inputB()));
             if (next != output) {
+                if (mustWait()) return;
                 output = next;
+                countChange();
                 chip.updateNeighborsOf(this);
             }
         }
@@ -150,6 +152,7 @@ final class ChipCells {
             int next = clampSignal(value);
             if (next == output) return;
             output = next;
+            countChange();
             chip.updateNeighborsOf(this);
             chip.updateOutputSide(this);
         }

@@ -213,6 +213,7 @@ public class ChipBE extends SyncedBlockEntity {
         if (simulation == null || restored) return;
         advance();
         simulation.solveWires();
+        simulation.runHeldCells();
         settle(false);
     }
 
@@ -224,7 +225,7 @@ public class ChipBE extends SyncedBlockEntity {
 
     private void settle(boolean inputsChanged) {
         ServerLevel server = (ServerLevel) level;
-        if (simulation.hasWireWork()) ChipTicks.add(server, worldPosition);
+        if (simulation.hasWorkForNextTick()) ChipTicks.add(server, worldPosition);
         scheduleNextTick(server);
 
         List<Direction> changed = new ArrayList<>();
@@ -235,6 +236,7 @@ public class ChipBE extends SyncedBlockEntity {
             signals[side.get2DDataValue()] = strength;
             changed.add(side);
         }
+        if (!changed.isEmpty()) countChange();
         setChanged();
         if (!inputsChanged && changed.isEmpty()) return;
         showSignals(!changed.isEmpty() || CreateCircuits.isCreateLoaded());

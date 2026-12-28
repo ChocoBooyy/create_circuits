@@ -22,8 +22,15 @@ public abstract class SyncedBlockEntity extends BlockEntity {
     private static final String INPUT_B = "InputB";
     private static final String CONTROL = "InputControl";
 
+    private static final String HELD = "Held";
+
     @Nullable
     private SignalInputs inputs;
+
+    private final LoopGuard loopGuard = new LoopGuard();
+    /** Saved, so a loop goes on after loading. */
+    private boolean held;
+    private long heldAt;
 
     protected SyncedBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -35,6 +42,7 @@ public abstract class SyncedBlockEntity extends BlockEntity {
         if (CreateCircuits.isCreateLoaded()) {
             CreateCompat.onCircuitLoaded(level, worldPosition);
         }
+        if (held && level instanceof ServerLevel server) HeldCircuits.add(server, worldPosition);
     }
 
     public abstract int getOutput();
@@ -55,13 +63,44 @@ public abstract class SyncedBlockEntity extends BlockEntity {
         return changed;
     }
 
+    protected void countChange() {
+        loopGuard.onChanged(level.getGameTime());
+    }
+
+    boolean mustWait() {
+        if (!(level instanceof ServerLevel server) || !loopGuard.mustWait(level.getGameTime())) return false;
+        held = true;
+        heldAt = level.getGameTime();
+        HeldCircuits.add(server, worldPosition);
+        return true;
+    }
+
+    void releaseIfDue(ServerLevel server) {
+        if (!held) return;
+        if (heldAt == server.getGameTime()) {
+            HeldCircuits.add(server, worldPosition);
+            return;
+        }
+        held = false;
+        BlockState state = server.getBlockState(worldPosition);
+        if (state.getBlock() instanceof CircuitBlock circuit) circuit.react(state, server, worldPosition);
+    }
+
     private boolean neighborsLoaded() {
         return Direction.Plane.HORIZONTAL.stream().allMatch(side -> level.isLoaded(worldPosition.relative(side)));
     }
 
     @Override
+    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
+        super.saveAdditional(compound, registries);
+        if (held) compound.putBoolean(HELD, true);
+    }
+
+    @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
         super.loadAdditional(compound, registries);
+        held = compound.getBoolean(HELD);
+        if (held && level instanceof ServerLevel server) HeldCircuits.add(server, worldPosition);
         if (compound.contains(INPUT_A)) {
             inputs = new SignalInputs(compound.getInt(INPUT_A), compound.getInt(INPUT_B), compound.getInt(CONTROL));
         }

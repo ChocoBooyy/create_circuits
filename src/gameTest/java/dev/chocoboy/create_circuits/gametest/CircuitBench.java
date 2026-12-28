@@ -7,8 +7,11 @@ import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
@@ -36,6 +39,14 @@ public record CircuitBench(GameTestHelper helper, Block circuit, Direction facin
         helper.setBlock(CENTER, Blocks.AIR);
         helper.setBlock(CENTER, circuit.defaultBlockState().trySetValue(BlockStateProperties.HORIZONTAL_FACING, facing));
         return new CircuitBench(helper, circuit, facing);
+    }
+
+    /** Reloads it, or many changes in one tick would count as a loop. */
+    public void reload() {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(CENTER);
+        CompoundTag saved = level.getBlockEntity(pos).saveWithFullMetadata(level.registryAccess());
+        level.setBlockEntity(BlockEntity.loadStatic(pos, level.getBlockState(pos), saved, level.registryAccess()));
     }
 
     public Direction left() {

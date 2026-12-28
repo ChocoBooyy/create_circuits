@@ -1,5 +1,6 @@
 package dev.chocoboy.create_circuits.content.blocks.chip;
 
+import dev.chocoboy.create_circuits.content.blocks.base.LoopGuard;
 import net.minecraft.core.Direction;
 
 abstract class ChipCell {
@@ -9,6 +10,7 @@ abstract class ChipCell {
     final Direction facing;
     boolean placed;
     int output;
+    private final LoopGuard loopGuard = new LoopGuard();
 
     ChipCell(ChipSimulation chip, int index, Direction facing) {
         this.chip = chip;
@@ -23,6 +25,20 @@ abstract class ChipCell {
     abstract void onPlaced();
 
     abstract void onNeighborChanged();
+
+    final void react() {
+        if (!mustWait()) onNeighborChanged();
+    }
+
+    final boolean mustWait() {
+        if (!loopGuard.mustWait(chip.now())) return false;
+        chip.hold(this);
+        return true;
+    }
+
+    final void countChange() {
+        loopGuard.onChanged(chip.now());
+    }
 
     void tick() {}
 

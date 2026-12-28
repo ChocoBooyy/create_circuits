@@ -88,6 +88,7 @@ public abstract class AbstractDeviceBE extends AbstractFlipFlopBE {
         int next = Mth.clamp(value, 0, 15);
         if (next == output) return;
         output = next;
+        if (getBlockState().isSignalSource()) countChange();
         setChanged();
         showOutput();
     }

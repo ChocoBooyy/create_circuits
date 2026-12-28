@@ -28,7 +28,8 @@ final class ChipSimulation {
     /** Same order as the game. */
     private static final Direction[] UPDATE_ORDER = {Direction.WEST, Direction.EAST, Direction.NORTH, Direction.SOUTH};
 
-    private static final int MAX_UPDATES = 20_000;
+    /** Same limit as the game. */
+    private static final int MAX_UPDATES = 1_000_000;
 
     private static final int MAX_START_ROUNDS = 100;
 
@@ -36,6 +37,7 @@ final class ChipSimulation {
 
     private static final String CELLS = "Cells";
     private static final String TICKS = "Ticks";
+    private static final String HELD = "Held";
 
     private record Lane(ChipWireCell wire, Direction.Axis axis) {}
 
@@ -62,6 +64,8 @@ final class ChipSimulation {
     private final Deque<Update> updates = new ArrayDeque<>();
     private final List<Update> addedUpdates = new ArrayList<>();
     private int updateCount;
+
+    private Map<ChipCell, Long> held = new LinkedHashMap<>();
 
     private long now;
     private long nextOrder;
@@ -192,8 +196,28 @@ final class ChipSimulation {
             Direction side = UPDATE_ORDER[update.next++];
             cell = at(update.x + side.getStepX(), update.z + side.getStepZ());
         }
-        if (cell != null) cell.onNeighborChanged();
+        if (cell != null) cell.react();
         return !update.single && update.next < UPDATE_ORDER.length;
+    }
+
+    void hold(ChipCell cell) {
+        held.put(cell, now);
+    }
+
+    void runHeldCells() {
+        Map<ChipCell, Long> waiting = held;
+        held = new LinkedHashMap<>();
+        waiting.forEach((cell, since) -> {
+            if (since == now) {
+                held.putIfAbsent(cell, since);
+            } else {
+                cell.react();
+            }
+        });
+    }
+
+    boolean hasWorkForNextTick() {
+        return hasWireWork() || !held.isEmpty();
     }
 
     long now() {
@@ -328,6 +352,7 @@ final class ChipSimulation {
         // Cell and remaining time of each tick, in order
         tag.putIntArray(TICKS, ticks.stream().sorted(TICK_ORDER)
             .flatMap(tick -> Stream.of(tick.cell().index, (int) (tick.due() - now))).mapToInt(i -> i).toArray());
+        if (!held.isEmpty()) tag.putIntArray(HELD, held.keySet().stream().mapToInt(cell -> cell.index).toArray());
         return tag;
     }
 
@@ -342,6 +367,9 @@ final class ChipSimulation {
             cell.placed = true;
             cell.load(data.length < 3 ? Arrays.copyOf(data, 3) : data);
             if (cell instanceof ChipWireCell wire) changedWires.add(wire);
+        }
+        for (int index : tag.getIntArray(HELD)) {
+            if (index >= 0 && index < cells.length && cells[index] != null) held.put(cells[index], now - 1);
         }
         int[] savedTicks = tag.getIntArray(TICKS);
         for (int i = 0; i + 1 < savedTicks.length && ticks.size() < cells.length; i += 2) {

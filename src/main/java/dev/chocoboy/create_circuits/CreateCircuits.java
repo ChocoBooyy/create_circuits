@@ -1,6 +1,7 @@
 package dev.chocoboy.create_circuits;
 
 import dev.chocoboy.create_circuits.compat.create.CreateCompat;
+import dev.chocoboy.create_circuits.content.blocks.base.HeldCircuits;
 import dev.chocoboy.create_circuits.content.blocks.chip.ChipTicks;
 import dev.chocoboy.create_circuits.content.blocks.wire.WireNetworks;
 import dev.chocoboy.create_circuits.infrastructure.datagen.CircuitsDatagen;
@@ -30,6 +31,7 @@ public class CreateCircuits {
         CircuitsCreativeTabs.register(modEventBus);
         modEventBus.addListener(CircuitsDatagen::gatherData);
         WireNetworks.init();
+        HeldCircuits.init();
         ChipTicks.init();
         if (isCreateLoaded()) {
             CreateCompat.init(modEventBus);

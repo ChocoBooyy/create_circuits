@@ -274,6 +274,7 @@ public class CircuitGameTests {
     private static void checkArithmetic(GameTestHelper helper, Block block, IntBinaryOperator expected) {
         CircuitBench bench = CircuitBench.place(helper, block, Direction.EAST);
         for (int a = 0; a <= 15; a++) {
+            bench.reload();
             bench.power(bench.left(), a);
             for (int b = 0; b <= 15; b++) {
                 bench.power(bench.right(), b);

@@ -72,7 +72,7 @@ public abstract class AbstractFlipFlopBlock extends Block implements EntityBlock
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
                                 BlockPos fromPos, boolean moving) {
         if (!level.isClientSide) {
-            refresh(state, level, pos);
+            react(state, level, pos);
         }
     }
 
