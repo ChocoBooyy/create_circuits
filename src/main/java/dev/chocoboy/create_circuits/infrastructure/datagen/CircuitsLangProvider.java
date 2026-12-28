@@ -42,6 +42,36 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("block.create_circuits.min.tooltip", "Outputs the weaker of its two inputs");
         add("block.create_circuits.sr_latch.tooltip", "Remembers its state: left input turns it on, right input turns it off");
 
+        addGoggleTexts();
+        add("create_circuits.display_source.circuit_output", "Circuit Output");
+
         CreateCompat.providePonderLang(this::add);
+    }
+
+    private void addGoggleTexts() {
+        add("create_circuits.goggles.on", "On");
+        add("create_circuits.goggles.off", "Off");
+        add("create_circuits.goggles.input", "Input: %s");
+        add("create_circuits.goggles.left_input", "Left input: %s");
+        add("create_circuits.goggles.right_input", "Right input: %s");
+        add("create_circuits.goggles.output", "Output: %s");
+        add("create_circuits.goggles.set", "Set (left): %s");
+        add("create_circuits.goggles.reset", "Reset (right): %s");
+        add("create_circuits.goggles.stored", "Stored: %s");
+        add("create_circuits.goggles.formula.and", "%s AND %s = %s");
+        add("create_circuits.goggles.formula.or", "%s OR %s = %s");
+        add("create_circuits.goggles.formula.not", "NOT %s = %s");
+        add("create_circuits.goggles.formula.nand", "%s NAND %s = %s");
+        add("create_circuits.goggles.formula.nor", "%s NOR %s = %s");
+        add("create_circuits.goggles.formula.xor", "%s XOR %s = %s");
+        add("create_circuits.goggles.formula.xnor", "%s XNOR %s = %s");
+        add("create_circuits.goggles.formula.max", "max(%s, %s) = %s");
+        add("create_circuits.goggles.formula.min", "min(%s, %s) = %s");
+        add("create_circuits.goggles.formula.capped", "%s, capped at 15");
+        add("create_circuits.goggles.formula.floored", "%s, raised to 0");
+        add("create_circuits.goggles.formula.latch_set", "Set: turned on");
+        add("create_circuits.goggles.formula.latch_reset", "Reset: turned off");
+        add("create_circuits.goggles.formula.latch_both", "Both inputs on: Reset wins");
+        add("create_circuits.goggles.formula.latch_stored", "No input: stays %s");
     }
 }

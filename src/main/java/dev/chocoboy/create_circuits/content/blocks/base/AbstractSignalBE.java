@@ -1,5 +1,6 @@
 package dev.chocoboy.create_circuits.content.blocks.base;
 
+import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import dev.chocoboy.create_circuits.signal.SignalReaders;
 import net.minecraft.core.BlockPos;
@@ -28,10 +29,10 @@ public abstract class AbstractSignalBE extends SyncedBlockEntity {
 
     public void updateOutput() {
         if (level == null || level.isClientSide) return;
-        Direction facing = getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
         BlockPos pos = worldPosition;
 
-        SignalInputs inputs = SignalReaders.readInputs(level, pos, facing, isTwoInput());
+        SignalInputs inputs = readInputs();
+        boolean inputsChanged = rememberInputs(inputs);
         int next = Math.min(15, Math.max(0, compute(inputs.a(), inputs.b())));
         if (next != output) {
             output = next;
@@ -41,9 +42,18 @@ public abstract class AbstractSignalBE extends SyncedBlockEntity {
             level.updateNeighborsAt(pos, state.getBlock());
             level.updateNeighbourForOutputSignal(pos, state.getBlock());
             level.sendBlockUpdated(pos, state, state, 3);
+        } else if (inputsChanged && CreateCircuits.isCreateLoaded()) {
+            level.sendBlockUpdated(pos, getBlockState(), getBlockState(), 2);
         }
     }
 
+    @Override
+    protected SignalInputs readInputs() {
+        Direction facing = getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
+        return SignalReaders.readInputs(level, worldPosition, facing, isTwoInput());
+    }
+
+    @Override
     public int getOutput() {
         return output;
     }

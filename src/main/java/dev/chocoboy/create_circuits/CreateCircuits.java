@@ -24,7 +24,7 @@ public class CreateCircuits {
         CircuitsCreativeTabs.register(modEventBus);
         modEventBus.addListener(CircuitsDatagen::gatherData);
         if (isCreateLoaded()) {
-            CreateCompat.init();
+            CreateCompat.init(modEventBus);
         }
         if (FMLEnvironment.dist == Dist.CLIENT) {
             CreateCircuitsClient.init(modEventBus);

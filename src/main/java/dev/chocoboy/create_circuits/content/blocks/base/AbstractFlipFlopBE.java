@@ -14,6 +14,7 @@ public abstract class AbstractFlipFlopBE extends SyncedBlockEntity {
         super(type, pos, state);
     }
 
+    @Override
     public int getOutput() {
         return output;
     }

@@ -1,5 +1,6 @@
 package dev.chocoboy.create_circuits.content.blocks.memory.latch;
 
+import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractFlipFlopBE;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import dev.chocoboy.create_circuits.signal.SignalReaders;
@@ -16,10 +17,18 @@ public class SRLatchBE extends AbstractFlipFlopBE {
     }
 
     @Override
+    protected SignalInputs readInputs() {
+        Direction facing = getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
+        return SignalReaders.readInputs(level, worldPosition, facing, true);
+    }
+
+    @Override
     public void onNeighborChanged() {
         if (level == null || level.isClientSide) return;
-        Direction facing = getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
-        SignalInputs inputs = SignalReaders.readInputs(level, worldPosition, facing, true);
+        SignalInputs inputs = readInputs();
+        if (rememberInputs(inputs) && CreateCircuits.isCreateLoaded()) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+        }
 
         int set = inputs.a();
         int reset = inputs.b();
