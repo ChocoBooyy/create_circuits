@@ -5,7 +5,7 @@ license="MIT"
 [[mods]]
 modId="create_circuits_tests"
 version="1.0.0"
-displayName="Create: Circuits tests"
+displayName="Redstone Circuits tests"
 description='''Automated checks for development. Not part of the released jar.'''
 
 [[dependencies.create_circuits_tests]]

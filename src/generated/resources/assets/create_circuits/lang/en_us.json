@@ -92,5 +92,5 @@
   "create_circuits.ponder.xor.text_2": "Powering a single input drives the output high",
   "create_circuits.ponder.xor.text_3": "Matching inputs cancel out and the gate falls silent again",
   "create_circuits.ponder.xor.text_4": "Break the symmetry by dropping one input and the lamp lights again",
-  "itemGroup.create_circuits": "Create: Circuits"
+  "itemGroup.create_circuits": "Redstone Circuits"
 }

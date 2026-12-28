@@ -13,7 +13,7 @@ public class CircuitsLangProvider extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
-        add("itemGroup.create_circuits", "Create: Circuits");
+        add("itemGroup.create_circuits", "Redstone Circuits");
         add("block.create_circuits.and_gate",  "AND Gate");
         add("block.create_circuits.or_gate",   "OR Gate");
         add("block.create_circuits.not_gate",  "NOT Gate");
