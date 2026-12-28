@@ -51,9 +51,23 @@
 <h2 align="center">With Create Installed</h2>
 
 <p align="center">
-  Circuits read the speed and stress of Create machines next to their inputs<br/>
-  Ponder tutorials for every block<br/>
+  Circuits read the speed and stress of Create machines next to their inputs, and follow every change<br/>
+  A wrench turns a circuit, or picks it up while sneaking<br/>
+  Goggles show the inputs, the output and the formula, such as 7 + 5 = 12<br/>
+  Display Links can show the output of a circuit<br/>
+  Ponder tutorials for the logic, arithmetic and memory blocks<br/>
   Recipes use electron tubes instead of quartz
+</p>
+
+<h3 align="center">Extra Blocks</h3>
+
+<p align="center">
+  Kinetic Threshold: outputs 15 when a machine reaches the speed or stress you set<br/>
+  Logic Clutch: connects its shaft while its two redstone inputs fulfil AND, OR, XOR, NAND, NOR or XNOR
+</p>
+
+<p align="center">
+  <em>These two blocks need Create. They disappear from a world that is opened without it.</em>
 </p>
 
 <h2 align="center">Annotated Builds</h2>
