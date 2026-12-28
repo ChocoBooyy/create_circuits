@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[0,)"
+license="MIT"
+
+[[mods]]
+modId="create_circuits_tests"
+version="1.0.0"
+displayName="Create: Circuits tests"
+description='''Automated checks for development. Not part of the released jar.'''
+
+[[dependencies.create_circuits_tests]]
+modId="create_circuits"
+type="required"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

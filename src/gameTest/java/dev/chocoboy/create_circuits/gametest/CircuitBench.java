@@ -1,0 +1,58 @@
+package dev.chocoboy.create_circuits.gametest;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+public record CircuitBench(GameTestHelper helper, Block circuit, Direction facing) {
+
+    public static final BlockPos CENTER = new BlockPos(2, 1, 2);
+
+    public static CircuitBench place(GameTestHelper helper, Block circuit, Direction facing) {
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            helper.setBlock(CENTER.relative(side), Blocks.AIR);
+        }
+        helper.setBlock(CENTER, Blocks.AIR);
+        helper.setBlock(CENTER, circuit.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing));
+        return new CircuitBench(helper, circuit, facing);
+    }
+
+    public Direction left() {
+        return facing.getClockWise();
+    }
+
+    public Direction right() {
+        return facing.getCounterClockWise();
+    }
+
+    public Direction outputSide() {
+        return facing.getOpposite();
+    }
+
+    public void power(Direction side, int strength) {
+        BlockPos pos = CENTER.relative(side);
+        if (!helper.getBlockState(pos).is(Blocks.TARGET)) {
+            helper.setBlock(pos, Blocks.TARGET);
+        }
+        helper.setBlock(pos, Blocks.TARGET.defaultBlockState().setValue(BlockStateProperties.POWER, strength));
+    }
+
+    public int signalTo(Direction side) {
+        return helper.getLevel().getSignal(helper.absolutePos(CENTER), side.getOpposite());
+    }
+
+    public void assertOutput(int expected, String when) {
+        String name = circuit.getDescriptionId() + " facing " + facing + " with " + when;
+        helper.assertValueEqual(signalTo(outputSide()), expected, name + ": output");
+        helper.assertValueEqual(helper.getBlockState(CENTER)
+            .getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(CENTER)), expected, name + ": comparator output");
+        for (Direction side : Direction.values()) {
+            if (side != outputSide()) {
+                helper.assertValueEqual(signalTo(side), 0, name + ": signal to " + side);
+            }
+        }
+    }
+}
