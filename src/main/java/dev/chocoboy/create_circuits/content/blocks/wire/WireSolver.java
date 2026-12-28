@@ -43,9 +43,14 @@ final class WireSolver {
     static final class Network extends Point {
         private final List<Lane> lanes = new ArrayList<>();
         private boolean tooLarge;
+        private BlockPos feeder;
 
         List<Lane> lanes() {
             return lanes;
+        }
+
+        BlockPos feeder() {
+            return value() > 0 ? feeder : null;
         }
 
         int value() {
@@ -246,15 +251,20 @@ final class WireSolver {
             for (int i = 0; i < points.size(); i++) {
                 Point point = points.get(i);
                 if (point.value != strength) continue;
-                for (Point next : point.equal) pass(next, strength, byStrength);
+                for (Point next : point.equal) {
+                    if (pass(next, strength, byStrength) && next instanceof Network network && point instanceof Dust dust) {
+                        network.feeder = dust.pos;
+                    }
+                }
                 for (Point next : point.weaker) pass(next, strength - 1, byStrength);
             }
         }
     }
 
-    private static void pass(Point point, int strength, List<List<Point>> byStrength) {
-        if (point.value >= strength || point instanceof Network network && network.tooLarge) return;
+    private static boolean pass(Point point, int strength, List<List<Point>> byStrength) {
+        if (point.value >= strength || point instanceof Network network && network.tooLarge) return false;
         point.value = strength;
         byStrength.get(strength).add(point);
+        return true;
     }
 }

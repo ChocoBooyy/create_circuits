@@ -24,6 +24,7 @@ import java.util.Set;
 @PrefixGameTestTemplate(false)
 public class CircuitWireGameTests {
 
+    /** A signal at (0, 0) would trigger the structure block. */
     private static BlockPos at(int x, int z) {
         return new BlockPos(x, 1, z);
     }
@@ -96,34 +97,34 @@ public class CircuitWireGameTests {
 
     @GameTest(template = "platform")
     public static void wireDustFeedback(GameTestHelper helper) {
-        wire(helper, at(1, 2), at(2, 2));
-        dust(helper, at(1, 1), at(2, 1), at(3, 1), at(3, 2));
-        source(helper, at(1, 3), 9);
-        assertPower(helper, 9, "with dust around it", at(1, 2), at(2, 2), at(1, 1), at(2, 1), at(3, 2));
-        source(helper, at(1, 3), 0);
-        assertPower(helper, 0, "with the source off", at(1, 2), at(2, 2), at(1, 1), at(2, 1), at(3, 1), at(3, 2));
+        wire(helper, at(1, 3), at(2, 3));
+        dust(helper, at(1, 2), at(2, 2), at(3, 2), at(3, 3));
+        source(helper, at(1, 4), 9);
+        assertPower(helper, 9, "with dust around it", at(1, 3), at(2, 3), at(1, 2), at(2, 2), at(3, 3));
+        source(helper, at(1, 4), 0);
+        assertPower(helper, 0, "with the source off", at(1, 3), at(2, 3), at(1, 2), at(2, 2), at(3, 2), at(3, 3));
 
-        for (BlockPos pos : List.of(at(1, 1), at(2, 1), at(3, 1), at(3, 2), at(2, 2))) helper.setBlock(pos, Blocks.AIR);
-        wire(helper, at(2, 2), at(3, 2), at(3, 1));
-        helper.setBlock(at(1, 1), Blocks.STONE);
-        dust(helper, at(3, 0), at(2, 0), at(1, 0));
-        dust(helper, at(1, 1).above());
-        source(helper, at(1, 3), 9);
-        assertPower(helper, 9, "with dust behind a block", at(1, 2), at(3, 1));
-        source(helper, at(1, 3), 0);
-        assertPower(helper, 0, "with dust behind a block and the source off", at(1, 2), at(3, 1), at(3, 0), at(1, 0));
+        for (BlockPos pos : List.of(at(1, 2), at(2, 2), at(3, 2), at(3, 3), at(2, 3))) helper.setBlock(pos, Blocks.AIR);
+        wire(helper, at(2, 3), at(3, 3), at(3, 2));
+        helper.setBlock(at(1, 2), Blocks.STONE);
+        dust(helper, at(3, 1), at(2, 1), at(1, 1));
+        dust(helper, at(1, 2).above());
+        source(helper, at(1, 4), 9);
+        assertPower(helper, 9, "with dust behind a block", at(1, 3), at(3, 2));
+        source(helper, at(1, 4), 0);
+        assertPower(helper, 0, "with dust behind a block and the source off", at(1, 3), at(3, 2), at(3, 1), at(1, 1));
         helper.succeed();
     }
 
     @GameTest(template = "platform")
     public static void wireTwoNetworksThroughDust(GameTestHelper helper) {
-        wire(helper, at(0, 1), at(1, 1), at(3, 1), at(4, 1), at(0, 3), at(1, 3));
-        dust(helper, at(2, 1), at(4, 2), at(4, 3), at(3, 3), at(2, 3), at(0, 2));
-        source(helper, at(0, 0), 12);
-        assertPower(helper, 12, "first network", at(0, 1), at(1, 1), at(2, 1), at(3, 1), at(4, 1), at(4, 2));
-        assertPower(helper, 12, "third network, by the short way", at(0, 3), at(1, 3));
-        source(helper, at(0, 0), 0);
-        assertPower(helper, 0, "all off", at(0, 1), at(1, 1), at(2, 1), at(3, 1), at(4, 1), at(4, 2), at(0, 3), at(1, 3), at(3, 3));
+        wire(helper, at(0, 2), at(1, 2), at(3, 2), at(4, 2), at(0, 4), at(1, 4));
+        dust(helper, at(2, 2), at(4, 3), at(4, 4), at(3, 4), at(2, 4), at(0, 3));
+        source(helper, at(0, 1), 12);
+        assertPower(helper, 12, "first network", at(0, 2), at(1, 2), at(2, 2), at(3, 2), at(4, 2), at(4, 3));
+        assertPower(helper, 12, "third network, by the short way", at(0, 4), at(1, 4));
+        source(helper, at(0, 1), 0);
+        assertPower(helper, 0, "all off", at(0, 2), at(1, 2), at(2, 2), at(3, 2), at(4, 2), at(4, 3), at(0, 4), at(1, 4), at(3, 4));
         helper.succeed();
     }
 

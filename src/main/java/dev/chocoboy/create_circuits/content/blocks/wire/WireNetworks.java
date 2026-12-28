@@ -31,6 +31,36 @@ public final class WireNetworks {
     private LongSet loaded = new LongLinkedOpenHashSet();
     private final Long2ObjectMap<LongSet> waiting = new Long2ObjectOpenHashMap<>();
 
+    private static final class Result {
+        private final BlockPos pos;
+        private final BlockState oldState;
+        private final WireBlockEntity wire;
+        private BlockState state;
+        private int muted;
+
+        Result(ServerLevel level, BlockPos pos) {
+            this.pos = pos;
+            this.oldState = level.getBlockState(pos);
+            this.wire = (WireBlockEntity) level.getBlockEntity(pos);
+            this.state = oldState;
+            this.muted = wire.getMuted();
+        }
+
+        void set(WireSolver.Lane lane, int power, BlockPos feeder) {
+            AbstractWireBlock block = (AbstractWireBlock) state.getBlock();
+            state = block.withPower(state, lane.axis(), power);
+            for (Direction side : Direction.Plane.HORIZONTAL) {
+                if (block.hasSeparateLanes() && side.getAxis() != lane.axis()) continue;
+                int bit = WireBlockEntity.bit(side);
+                muted = pos.relative(side).equals(feeder) ? muted | bit : muted & ~bit;
+            }
+        }
+
+        boolean isChange() {
+            return state != oldState || muted != wire.getMuted();
+        }
+    }
+
     private WireNetworks(ServerLevel level) {
         this.level = level;
     }
@@ -77,13 +107,13 @@ public final class WireNetworks {
         loaded = new LongLinkedOpenHashSet();
 
         Set<WireSolver.Lane> solved = new HashSet<>();
-        Map<BlockPos, BlockState> results = new LinkedHashMap<>();
+        Map<BlockPos, Result> results = new LinkedHashMap<>();
         changedNow.forEach(pos -> solve(BlockPos.of(pos), false, solved, results));
         loadedNow.forEach(pos -> solve(BlockPos.of(pos), true, solved, results));
         apply(results);
     }
 
-    private void solve(BlockPos pos, boolean justLoaded, Set<WireSolver.Lane> solved, Map<BlockPos, BlockState> results) {
+    private void solve(BlockPos pos, boolean justLoaded, Set<WireSolver.Lane> solved, Map<BlockPos, Result> results) {
         if (!level.isLoaded(pos) || !(level.getBlockState(pos).getBlock() instanceof AbstractWireBlock wire)) return;
         for (Direction.Axis axis : wire.hasSeparateLanes()
                 ? new Direction.Axis[] {Direction.Axis.X, Direction.Axis.Z} : new Direction.Axis[] {Direction.Axis.Z}) {
@@ -100,24 +130,27 @@ public final class WireNetworks {
             for (WireSolver.Network result : solver.networks()) {
                 for (WireSolver.Lane lane : result.lanes()) {
                     solved.add(lane);
-                    BlockState state = results.computeIfAbsent(lane.pos(), level::getBlockState);
-                    results.put(lane.pos(), ((AbstractWireBlock) state.getBlock()).withPower(state, lane.axis(), result.value()));
+                    results.computeIfAbsent(lane.pos(), wirePos -> new Result(level, wirePos))
+                        .set(lane, result.value(), result.feeder());
                 }
             }
         }
     }
 
     /** Change all wires before updating the blocks beside them. */
-    private void apply(Map<BlockPos, BlockState> results) {
-        results.entrySet().removeIf(result -> level.getBlockState(result.getKey()) == result.getValue());
-        results.forEach((pos, state) -> level.setBlock(pos, state, Block.UPDATE_CLIENTS));
+    private void apply(Map<BlockPos, Result> results) {
+        results.entrySet().removeIf(entry -> !entry.getValue().isChange());
+        results.forEach((pos, result) -> {
+            if (result.wire.getMuted() != result.muted) result.wire.setMuted(result.muted);
+            if (level.getBlockState(pos) != result.state) level.setBlock(pos, result.state, Block.UPDATE_CLIENTS);
+        });
         LongSet told = new LongOpenHashSet();
-        results.forEach((pos, state) -> {
+        results.forEach((pos, result) -> {
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 BlockPos neighbor = pos.relative(side);
                 if (level.isLoaded(neighbor) && !(level.getBlockState(neighbor).getBlock() instanceof AbstractWireBlock)
                         && told.add(neighbor.asLong())) {
-                    level.neighborChanged(neighbor, state.getBlock(), pos);
+                    level.neighborChanged(neighbor, result.state.getBlock(), pos);
                 }
             }
         });

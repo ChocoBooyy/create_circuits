@@ -35,7 +35,10 @@ public abstract class AbstractWireBlock extends Block implements EntityBlock, Ci
     /** Never power through blocks, or the signal comes back. */
     @Override
     protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return direction.getAxis().isHorizontal() ? getPower(state, direction.getAxis()) : 0;
+        if (!direction.getAxis().isHorizontal()) return 0;
+        int power = getPower(state, direction.getAxis());
+        if (power > 0 && level.getBlockEntity(pos) instanceof WireBlockEntity wire && wire.isMuted(direction.getOpposite())) return 0;
+        return power;
     }
 
     @Override
