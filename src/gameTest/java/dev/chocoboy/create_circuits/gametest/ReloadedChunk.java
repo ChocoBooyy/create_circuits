@@ -70,7 +70,12 @@ public final class ReloadedChunk {
 
     public void assertUnloaded() {
         helper.assertFalse(level.isLoaded(pos(0, 0)), "chunk is still loaded");
-        level.getChunkSource().tick(() -> true, false);
+        // Saving runs in the background, and ticks that pass meanwhile count as waited
+        long start = System.nanoTime();
+        while (!gone && System.nanoTime() - start < 5_000_000_000L) {
+            level.getChunkSource().tick(() -> true, false);
+            if (!level.getChunkSource().pollTask()) Thread.onSpinWait();
+        }
         helper.assertTrue(gone, "chunk is still in memory");
     }
 
