@@ -14,7 +14,6 @@ import dev.chocoboy.create_circuits.content.blocks.logic.or.OrGateBlock;
 import dev.chocoboy.create_circuits.content.blocks.logic.xnor.XnorGateBlock;
 import dev.chocoboy.create_circuits.content.blocks.logic.xor.XorGateBlock;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBlock;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -59,7 +58,7 @@ public final class CircuitsBlocks {
             .sound(SoundType.METAL)
             .noOcclusion()
             .requiresCorrectToolForDrops()));
-        ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        ITEMS.register(name, () -> new CircuitBlockItem(block.get(), new Item.Properties()));
         ALL_BLOCKS.add(block);
         return block;
     }
