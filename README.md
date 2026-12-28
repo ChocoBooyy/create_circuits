@@ -1,10 +1,17 @@
-<h1 align="center">Create: Circuits</h1>
+<h1 align="center">Redstone Circuits</h1>
 
 <p align="center">
-  <img src="src/main/resources/assets/create_circuits/logo/logo.png" alt="Create: Circuits logo" width="220" />
+  <img src="src/main/resources/assets/create_circuits/logo/logo.png" alt="Redstone Circuits logo" width="220" />
 </p>
 
-<p align="center">Create addon for NeoForge 1.21.1 that adds logic gates, signal arithmetic, and memory elements.</p>
+<p align="center">
+  Compact logic, maths and memory blocks for redstone, for NeoForge 1.21.1.<br/>
+  Works on its own, with optional Create integration.
+</p>
+
+<p align="center">
+  <em>Formerly "Create: Circuits". Existing worlds keep working, because the mod id, block ids and saved data are the same.</em>
+</p>
 
 <h2 align="center">Download</h2>
 
@@ -41,10 +48,12 @@
   SR Latch
 </p>
 
-<h3 align="center">Ponder Scenes</h3>
+<h2 align="center">With Create Installed</h2>
 
 <p align="center">
-  In-game tutorials for each gate and arithmetic block
+  Circuits read the speed and stress of Create machines next to their inputs<br/>
+  Ponder tutorials for every block<br/>
+  Recipes use electron tubes instead of quartz
 </p>
 
 <h2 align="center">Annotated Builds</h2>
@@ -61,12 +70,13 @@
 
 <p align="center">
   Minecraft 1.21.1 (NeoForge 21.1.206+)<br/>
-  Create 6.0.9+
+  Optional: Create 6.0.9+
 </p>
 
 <h2 align="center">About</h2>
 
 <p align="center">
-  The goal is to keep Create’s look and feel while expanding circuit-style gameplay<br/>
-  with readable blocks, consistent signal behavior, and compact builds.
+  Redstone Circuits fits common redstone circuits into single, readable blocks<br/>
+  with consistent signal behavior, so builds stay compact.<br/>
+  It needs no other mod, and connects to Create machines when Create is installed.
 </p>
