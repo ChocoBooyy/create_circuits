@@ -27,6 +27,7 @@ public abstract class AbstractFlipFlopBE extends SyncedBlockEntity {
             if (level != null && !level.isClientSide) {
                 BlockState state = getBlockState();
                 level.updateNeighborsAt(worldPosition, state.getBlock());
+                CircuitBlock.updateBehindOutput(level, worldPosition, state);
                 level.updateNeighbourForOutputSignal(worldPosition, state.getBlock());
                 level.sendBlockUpdated(worldPosition, state, state, 3);
             }

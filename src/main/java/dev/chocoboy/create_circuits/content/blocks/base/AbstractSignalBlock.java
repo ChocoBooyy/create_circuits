@@ -121,6 +121,7 @@ public abstract class AbstractSignalBlock extends Block implements EntityBlock, 
             refresh(state, level, pos);
             level.updateNeighborsAt(pos, state.getBlock());
             level.updateNeighbourForOutputSignal(pos, state.getBlock());
+            CircuitBlock.updateBehindTurned(level, pos, oldState, state);
         }
         super.onPlace(state, level, pos, oldState, isMoving);
     }
@@ -129,6 +130,7 @@ public abstract class AbstractSignalBlock extends Block implements EntityBlock, 
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
         if (!level.isClientSide && state.getBlock() != newState.getBlock()) {
             level.updateNeighborsAt(pos, state.getBlock());
+            CircuitBlock.updateBehindOutput(level, pos, state);
             level.updateNeighbourForOutputSignal(pos, state.getBlock());
         }
         super.onRemove(state, level, pos, newState, isMoving);

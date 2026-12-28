@@ -4,6 +4,7 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.redstone.link.LinkBehaviour;
 import com.simibubi.create.content.redstone.link.RedstoneLinkBlock;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import dev.chocoboy.create_circuits.gametest.ChipTests;
 import dev.chocoboy.create_circuits.gametest.CircuitsTestMod;
 import dev.chocoboy.create_circuits.gametest.LoopGameTests;
 import dev.chocoboy.create_circuits.gametest.UpdateCounter;
@@ -64,6 +65,40 @@ public class RedstoneLinkGameTests {
     @GameTest(template = "platform", batch = LoopGameTests.BATCH, timeoutTicks = 200)
     public static void xorGatesBetweenLinks(GameTestHelper helper) {
         check(helper, CircuitsBlocks.XOR_GATE.get(), () -> {});
+    }
+
+    @GameTest(template = "platform", batch = LoopGameTests.BATCH, timeoutTicks = 200)
+    public static void linkBehindASolidBlock(GameTestHelper helper) {
+        ChipTests.clear(helper);
+        helper.setBlock(gate(2, 0), ChipTests.facing(CircuitsBlocks.NOT_GATE.get(), Direction.NORTH));
+        checkLinkBehindASolidBlock(helper);
+    }
+
+    @GameTest(template = "platform", batch = LoopGameTests.BATCH, timeoutTicks = 200)
+    public static void linkBehindASolidBlockAtAChip(GameTestHelper helper) {
+        ItemStack chip = ChipTests.single(helper, CircuitsBlocks.NOT_GATE.get());
+        ChipTests.clear(helper);
+        ChipTests.place(helper.getLevel(), helper.absolutePos(gate(2, 0)), chip, Direction.NORTH);
+        checkLinkBehindASolidBlock(helper);
+    }
+
+    private static void checkLinkBehindASolidBlock(GameTestHelper helper) {
+        BlockPos solid = gate(2, 0).south();
+        BlockPos link = solid.above();
+        BlockPos input = gate(2, 0).north();
+        helper.setBlock(solid, Blocks.STONE);
+        helper.setBlock(link, AllBlocks.REDSTONE_LINK.getDefaultState().setValue(RedstoneLinkBlock.FACING, Direction.UP));
+        helper.startSequence()
+            .thenIdle(5)
+            .thenExecute(() -> helper.assertTrue(isPowered(helper, link), "link is off at the start"))
+            .thenExecute(() -> helper.setBlock(input, Blocks.REDSTONE_BLOCK))
+            .thenIdle(3)
+            .thenExecute(() -> helper.assertTrue(!isPowered(helper, link), "link stays on"))
+            .thenExecute(() -> helper.setBlock(input, Blocks.AIR))
+            .thenIdle(3)
+            .thenExecute(() -> helper.assertTrue(isPowered(helper, link), "link stays off"))
+            .thenExecute(() -> ChipTests.clear(helper))
+            .thenSucceed();
     }
 
     private static void check(GameTestHelper helper, Block gate, Runnable whileOn) {

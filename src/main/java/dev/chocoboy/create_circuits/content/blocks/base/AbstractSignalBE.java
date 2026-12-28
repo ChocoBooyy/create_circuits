@@ -44,6 +44,7 @@ public abstract class AbstractSignalBE extends SyncedBlockEntity {
             BlockState state = getBlockState();
             // Notify neighbors and comparators, and ensure clients are updated
             level.updateNeighborsAt(pos, state.getBlock());
+            CircuitBlock.updateBehindOutput(level, pos, state);
             level.updateNeighbourForOutputSignal(pos, state.getBlock());
             level.sendBlockUpdated(pos, state, state, 3);
         } else if (inputsChanged && CreateCircuits.isCreateLoaded()) {

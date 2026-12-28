@@ -1,6 +1,7 @@
 package dev.chocoboy.create_circuits.content.blocks.memory.latch;
 
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractFlipFlopBlock;
+import dev.chocoboy.create_circuits.content.blocks.base.CircuitBlock;
 import dev.chocoboy.create_circuits.registry.CircuitsBETypes;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import dev.chocoboy.create_circuits.signal.SignalReaders;
@@ -56,6 +57,13 @@ public class SRLatchBlock extends AbstractFlipFlopBlock {
             level.scheduleTick(pos, this, 1);
         }
         super.onPlace(state, level, pos, oldState, isMoving);
+        if (!level.isClientSide) CircuitBlock.updateBehindTurned(level, pos, oldState, state);
+    }
+
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+        super.onRemove(state, level, pos, newState, isMoving);
+        if (!level.isClientSide && !newState.is(this)) CircuitBlock.updateBehindOutput(level, pos, state);
     }
 
     @Override

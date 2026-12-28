@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import java.util.List;
 import java.util.function.IntSupplier;
 
 @GameTestHolder(CircuitsTestMod.MOD_ID)
@@ -195,5 +196,81 @@ public class LoopGameTests {
             .thenExecute(() -> after.assertSwitched(helper))
             .thenExecute(() -> chunk.clear(xor.east(), xor, xor.west()))
             .thenSucceed();
+    }
+
+    @GameTest(template = "platform", batch = LoopGameTests.BATCH, timeoutTicks = 200)
+    public static void outputThroughASolidBlock(GameTestHelper helper) {
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            for (Block gate : List.of(CircuitsBlocks.NOT_GATE.get(), CircuitsBlocks.OR_GATE.get(), CircuitsBlocks.ADDER.get())) {
+                ChipTests.clear(helper);
+                CircuitBench bench = CircuitBench.place(helper, gate, facing);
+                boolean inverted = gate == CircuitsBlocks.NOT_GATE.get();
+                Direction input = inverted ? facing : bench.left();
+                BlockPos dust = CENTER.relative(bench.outputSide(), 2);
+                helper.setBlock(CENTER.relative(bench.outputSide()), Blocks.STONE);
+                placeDust(helper, dust);
+                String name = gate.getDescriptionId() + " facing " + facing;
+                for (int i = 0; i < 3; i++) {
+                    helper.setBlock(CENTER.relative(input), Blocks.REDSTONE_BLOCK);
+                    helper.assertValueEqual(power(helper, dust), inverted ? 0 : 15, name + ", input on");
+                    helper.setBlock(CENTER.relative(input), Blocks.AIR);
+                    helper.assertValueEqual(power(helper, dust), inverted ? 15 : 0, name + ", input off");
+                }
+                if (!inverted) helper.setBlock(CENTER.relative(input), Blocks.REDSTONE_BLOCK);
+                helper.assertValueEqual(power(helper, dust), 15, name + ", before it is removed");
+                helper.setBlock(CENTER, Blocks.AIR);
+                helper.assertValueEqual(power(helper, dust), 0, name + ", after it was removed");
+            }
+        }
+        ChipTests.clear(helper);
+        CircuitBench latch = CircuitBench.place(helper, CircuitsBlocks.SR_LATCH.get(), Direction.NORTH);
+        BlockPos dust = CENTER.south(2);
+        helper.setBlock(CENTER.south(), Blocks.STONE);
+        placeDust(helper, dust);
+        helper.startSequence()
+            .thenExecute(() -> latch.power(latch.left(), 15))
+            .thenIdle(3)
+            .thenExecute(() -> helper.assertValueEqual(power(helper, dust), 15, "latch set"))
+            .thenExecute(() -> latch.power(latch.left(), 0))
+            .thenExecute(() -> latch.power(latch.right(), 15))
+            .thenIdle(3)
+            .thenExecute(() -> helper.assertValueEqual(power(helper, dust), 0, "latch reset"))
+            .thenSucceed();
+    }
+
+    @GameTest(template = "platform", batch = LoopGameTests.BATCH, timeoutTicks = 200)
+    public static void pistonBehindASolidBlock(GameTestHelper helper) {
+        ChipTests.clear(helper);
+        helper.setBlock(CENTER.north(), facingNorth(CircuitsBlocks.NOT_GATE.get()));
+        checkPistonBehindASolidBlock(helper);
+    }
+
+    @GameTest(template = "platform", batch = LoopGameTests.BATCH, timeoutTicks = 200)
+    public static void pistonBehindASolidBlockAtAChip(GameTestHelper helper) {
+        ItemStack chip = ChipTests.single(helper, CircuitsBlocks.NOT_GATE.get());
+        ChipTests.clear(helper);
+        ChipTests.place(helper.getLevel(), helper.absolutePos(CENTER.north()), chip, Direction.NORTH);
+        checkPistonBehindASolidBlock(helper);
+    }
+
+    private static void checkPistonBehindASolidBlock(GameTestHelper helper) {
+        helper.setBlock(CENTER, Blocks.STONE);
+        BlockPos piston = CENTER.south();
+        helper.setBlock(piston, Blocks.STICKY_PISTON.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.SOUTH));
+        BlockPos input = CENTER.north(2);
+        helper.startSequence()
+            .thenIdle(5)
+            .thenExecute(() -> helper.assertBlockProperty(piston, BlockStateProperties.EXTENDED, true))
+            .thenExecute(() -> helper.setBlock(input, Blocks.REDSTONE_BLOCK))
+            .thenIdle(4)
+            .thenExecute(() -> helper.assertBlockProperty(piston, BlockStateProperties.EXTENDED, false))
+            .thenExecute(() -> helper.setBlock(input, Blocks.AIR))
+            .thenIdle(4)
+            .thenExecute(() -> helper.assertBlockProperty(piston, BlockStateProperties.EXTENDED, true))
+            .thenSucceed();
+    }
+
+    private static int power(GameTestHelper helper, BlockPos dust) {
+        return helper.getBlockState(dust).getValue(BlockStateProperties.POWER);
     }
 }
