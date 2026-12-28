@@ -27,6 +27,7 @@ import dev.chocoboy.create_circuits.content.blocks.wire.WireCrossingBlock;
 import dev.chocoboy.create_circuits.content.blocks.timing.delay.DelayBlock;
 import dev.chocoboy.create_circuits.content.blocks.timing.pulse.PulseBlock;
 import dev.chocoboy.create_circuits.content.blocks.values.constant.ConstantBlock;
+import dev.chocoboy.create_circuits.content.blocks.values.randomizer.RandomizerBlock;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -73,6 +74,7 @@ public final class CircuitsBlocks {
     public static final DeferredBlock<PulseBlock> PULSE = register("pulse", PulseBlock::new);
     public static final DeferredBlock<ConstantBlock> CONSTANT = register("constant", ConstantBlock::new);
     public static final DeferredBlock<DividerBlock> DIVIDER = register("divider", DividerBlock::new);
+    public static final DeferredBlock<RandomizerBlock> RANDOMIZER = register("randomizer", RandomizerBlock::new);
 
     private CircuitsBlocks() {}
 

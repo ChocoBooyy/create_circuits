@@ -13,6 +13,7 @@ import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
 import dev.chocoboy.create_circuits.content.blocks.timing.delay.DelayBE;
 import dev.chocoboy.create_circuits.content.blocks.timing.pulse.PulseBE;
 import dev.chocoboy.create_circuits.content.blocks.values.constant.ConstantBE;
+import dev.chocoboy.create_circuits.content.blocks.values.randomizer.RandomizerBE;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -89,6 +90,10 @@ final class DeviceGoggles {
                 yield divider.getMode() == DividerMode.REMAINDER
                     ? text("formula.remainder", inputs.a(), inputs.b(), output)
                     : Component.literal(inputs.a() + " ÷ " + inputs.b() + " = " + output);
+            }
+            case RandomizerBE randomizer -> {
+                lines.add(value("input", inputs.a()));
+                yield text("formula.randomizer");
             }
             default -> throw new IllegalArgumentException("No goggle text for " + device);
         };

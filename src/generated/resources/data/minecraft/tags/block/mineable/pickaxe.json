@@ -26,6 +26,7 @@
     "create_circuits:pulse",
     "create_circuits:constant",
     "create_circuits:divider",
+    "create_circuits:randomizer",
     {
       "id": "create_circuits:kinetic_threshold",
       "required": false

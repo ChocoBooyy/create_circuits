@@ -42,7 +42,8 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
         Map.entry(CircuitsBlocks.DELAY, "netherite_block"),
         Map.entry(CircuitsBlocks.PULSE, "redstone_block"),
         Map.entry(CircuitsBlocks.CONSTANT, "iron_block"),
-        Map.entry(CircuitsBlocks.DIVIDER, "diamond_block"));
+        Map.entry(CircuitsBlocks.DIVIDER, "diamond_block"),
+        Map.entry(CircuitsBlocks.RANDOMIZER, "purpur_block"));
 
     public CircuitsBlockStateProvider(PackOutput output, ExistingFileHelper helper) {
         super(output, CreateCircuits.MOD_ID, helper);

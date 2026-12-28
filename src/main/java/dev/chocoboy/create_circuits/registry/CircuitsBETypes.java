@@ -26,6 +26,7 @@ import dev.chocoboy.create_circuits.content.blocks.wire.WireBlockEntity;
 import dev.chocoboy.create_circuits.content.blocks.timing.delay.DelayBE;
 import dev.chocoboy.create_circuits.content.blocks.timing.pulse.PulseBE;
 import dev.chocoboy.create_circuits.content.blocks.values.constant.ConstantBE;
+import dev.chocoboy.create_circuits.content.blocks.values.randomizer.RandomizerBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -116,6 +117,9 @@ public final class CircuitsBETypes {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DividerBE>> DIVIDER =
         register(DividerBE::new, CircuitsBlocks.DIVIDER);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RandomizerBE>> RANDOMIZER =
+        register(RandomizerBE::new, CircuitsBlocks.RANDOMIZER);
 
     private CircuitsBETypes() {}
 

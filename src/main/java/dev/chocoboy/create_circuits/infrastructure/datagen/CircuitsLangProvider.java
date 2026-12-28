@@ -40,6 +40,7 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("block.create_circuits.pulse", "Pulse");
         add("block.create_circuits.constant", "Constant");
         add("block.create_circuits.divider", "Divider");
+        add("block.create_circuits.randomizer", "Randomizer");
 
         add("block.create_circuits.and_gate.tooltip", "Outputs 15 when both inputs are powered");
         add("block.create_circuits.or_gate.tooltip", "Outputs 15 when at least one input is powered");
@@ -67,6 +68,7 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("block.create_circuits.pulse.tooltip", "Turns on for 2 ticks when its input turns on, however long it stays on");
         add("block.create_circuits.constant.tooltip", "Always outputs the value you set by clicking");
         add("block.create_circuits.divider.tooltip", "Divides the left input by the right input; click to output the remainder instead");
+        add("block.create_circuits.randomizer.tooltip", "Every pulse on the input picks a random value from 0 to 15");
 
         add("block.create_circuits.kinetic_threshold", "Kinetic Threshold");
         add("block.create_circuits.kinetic_threshold.tooltip", "Outputs 15 when a machine reaches the speed or stress you set");
@@ -164,5 +166,6 @@ public class CircuitsLangProvider extends LanguageProvider {
         add("create_circuits.goggles.divider_mode", "Mode: %s");
         add("create_circuits.goggles.formula.remainder", "%s mod %s = %s");
         add("create_circuits.goggles.formula.divide_by_zero", "Dividing by 0 gives 0");
+        add("create_circuits.goggles.formula.randomizer", "The next pulse picks a new value");
     }
 }
