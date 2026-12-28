@@ -30,7 +30,8 @@
 
 <p align="center">
   AND, OR, NOT<br/>
-  NAND, NOR, XOR, XNOR
+  NAND, NOR, XOR, XNOR<br/>
+  Selector: passes the left or the right input on, depending on a control signal
 </p>
 
 <h3 align="center">Arithmetic Blocks</h3>
@@ -47,7 +48,8 @@
 <p align="center">
   SR Latch<br/>
   T Flip-Flop: every pulse switches it on or off<br/>
-  Counter: counts pulses from 0 to 15, with a reset input
+  Counter: counts pulses from 0 to 15, with a reset input<br/>
+  Memory Cell: stores a signal strength from 0 to 15 on every pulse
 </p>
 
 <h3 align="center">Wiring</h3>
@@ -65,12 +67,14 @@
 
 <p align="center">
   Clock: a steady pulse with a period of 4 to 200 ticks<br/>
+  Delay: passes a signal on 2 to 200 ticks later<br/>
+  Pulse: turns a long signal into one of 2 ticks<br/>
   Signal Comparator: outputs 15 when a signal reaches the strength you set<br/>
   Number Display: shows a signal as a number from 0 to 15
 </p>
 
 <p align="center">
-  <em>Click a Clock or Signal Comparator with an empty hand to change its setting, and sneak to go back.</em>
+  <em>Click a Clock, Delay or Signal Comparator with an empty hand to change its setting, and sneak to go back.</em>
 </p>
 
 <h2 align="center">With Create Installed</h2>
