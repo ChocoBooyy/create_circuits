@@ -261,5 +261,15 @@ public class CircuitsRecipeProvider extends RecipeProvider {
                 .define('E', core)
                 .unlockedBy("has_redstone_lamp", has(Items.REDSTONE_LAMP))
                 .save(output, id.apply(CircuitsBlocks.NUMBER_DISPLAY));
+
+        // Circuit Wire
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CircuitsBlocks.CIRCUIT_WIRE.get(), 8)
+                .pattern("RRR")
+                .pattern("IEI")
+                .define('R', Items.REDSTONE)
+                .define('I', Items.IRON_INGOT)
+                .define('E', core)
+                .unlockedBy("has_redstone", has(Items.REDSTONE))
+                .save(output, id.apply(CircuitsBlocks.CIRCUIT_WIRE));
     }
 }

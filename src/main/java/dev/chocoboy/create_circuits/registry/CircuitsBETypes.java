@@ -19,6 +19,7 @@ import dev.chocoboy.create_circuits.content.blocks.memory.counter.CounterBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBE;
 import dev.chocoboy.create_circuits.content.blocks.memory.toggle.TFlipFlopBE;
 import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
+import dev.chocoboy.create_circuits.content.blocks.wire.WireBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -87,6 +88,9 @@ public final class CircuitsBETypes {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NumberDisplayBE>> NUMBER_DISPLAY =
         register(NumberDisplayBE::new, CircuitsBlocks.NUMBER_DISPLAY);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WireBlockEntity>> CIRCUIT_WIRE =
+        register(WireBlockEntity::new, CircuitsBlocks.CIRCUIT_WIRE);
 
     private CircuitsBETypes() {}
 

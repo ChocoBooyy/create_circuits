@@ -178,7 +178,7 @@ public final class ClientCheck {
         BlockPos pos = origin;
         for (var circuit : CircuitsBlocks.getAllBlocks()) {
             level.setBlockAndUpdate(pos, circuit.get().defaultBlockState()
-                .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
+                .trySetValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
             level.setBlockAndUpdate(pos.west(), Blocks.REDSTONE_BLOCK.defaultBlockState());
             pos = pos.east(3);
         }

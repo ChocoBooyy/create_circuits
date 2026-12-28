@@ -45,8 +45,13 @@ public final class SignalReaders {
                 : 0;
 
         int max = Math.max(Math.max(weak, direct), analog);
+        return Mth.clamp(Math.max(max, readExtraSources(level, neighborPos)), 0, 15);
+    }
+
+    public static int readExtraSources(Level level, BlockPos pos) {
+        int max = 0;
         for (SignalSource source : EXTRA_SOURCES) {
-            max = Math.max(max, source.getSignal(level, neighborPos));
+            max = Math.max(max, source.getSignal(level, pos));
         }
         return Mth.clamp(max, 0, 15);
     }

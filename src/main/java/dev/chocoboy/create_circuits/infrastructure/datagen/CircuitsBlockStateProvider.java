@@ -8,6 +8,7 @@ import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBlock;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractSignalBlock;
 import dev.chocoboy.create_circuits.content.blocks.display.NumberDisplayBlock;
 import dev.chocoboy.create_circuits.content.blocks.memory.latch.SRLatchBlock;
+import dev.chocoboy.create_circuits.content.blocks.wire.CircuitWireBlock;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
@@ -17,6 +18,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
@@ -24,6 +27,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.stream.IntStream;
 
 public class CircuitsBlockStateProvider extends BlockStateProvider {
 
@@ -44,6 +48,8 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
                 latch(block);
             } else if (block == CircuitsBlocks.NOT_GATE) {
                 gateOneInput(block);
+            } else if (block == CircuitsBlocks.CIRCUIT_WIRE) {
+                circuitWire();
             } else if (block == CircuitsBlocks.NUMBER_DISPLAY) {
                 numberDisplay(block);
             } else if (block.get() instanceof AbstractDeviceBlock) {
@@ -165,6 +171,49 @@ public class CircuitsBlockStateProvider extends BlockStateProvider {
             model.element().from(x + place[0], 2, place[1]).to(x + place[2], 2.25f, place[3])
                 .allFacesExcept((side, face) -> face.texture("#segment"), Set.of(Direction.DOWN)).end();
         }
+    }
+
+    private void circuitWire() {
+        String name = CircuitsBlocks.CIRCUIT_WIRE.getId().getPath();
+        MultiPartBlockStateBuilder wire = getMultipartBuilder(CircuitsBlocks.CIRCUIT_WIRE.get())
+            .part().modelFile(wirePart(name + "_plate", false, new float[][] {})).addModel().end();
+        for (boolean on : new boolean[] {false, true}) {
+            Integer[] powers = IntStream.rangeClosed(on ? 1 : 0, on ? 15 : 0).boxed().toArray(Integer[]::new);
+            String suffix = on ? "_on" : "_off";
+            ModelFile arm = wirePart(name + "_arm" + suffix, on, new float[][] {{6, 0, 10, 6}});
+            wire.part().modelFile(wirePart(name + "_center" + suffix, on, new float[][] {{6, 6, 10, 10}})).addModel()
+                .condition(CircuitWireBlock.POWER, powers).end();
+            for (Direction side : Direction.Plane.HORIZONTAL) {
+                wire.part().modelFile(arm).rotationY(((int) side.toYRot() + 180) % 360).addModel()
+                    .condition(CircuitWireBlock.connection(side), true).condition(CircuitWireBlock.POWER, powers).end();
+            }
+        }
+        itemModels().getBuilder(name).parent(wireItem(name));
+    }
+
+    private ModelFile wirePart(String name, boolean on, float[][] tracks) {
+        BlockModelBuilder model = models().withExistingParent(name, modLoc("block/circuit_off"))
+            .texture("indicator", mcLoc("block/smooth_stone"))
+            .texture("particle", mcLoc("block/smooth_stone"))
+            .texture("track", mcLoc(on ? "block/redstone_block" : "block/black_concrete"));
+        if (tracks.length == 0) plate(model);
+        for (float[] track : tracks) {
+            model.element().from(track[0], 1, track[1]).to(track[2], 2, track[3])
+                .allFacesExcept((side, face) -> face.texture("#track"), Set.of(Direction.DOWN)).end();
+        }
+        return model;
+    }
+
+    private ModelFile wireItem(String name) {
+        ModelFile model = wirePart(name + "_item", false, new float[][] {{6, 0, 10, 16}, {0, 6, 6, 10}, {10, 6, 16, 10}});
+        plate((BlockModelBuilder) model);
+        return model;
+    }
+
+    private static void plate(BlockModelBuilder model) {
+        model.element().from(0, 0, 0).to(16, 1, 16)
+            .allFaces((side, face) -> face.texture(side == Direction.DOWN ? "#bottom" : "#indicator")
+                .cullface(side == Direction.DOWN ? side : null)).end();
     }
 
     private void circuit(DeferredBlock<?> holder, String itemSuffix,

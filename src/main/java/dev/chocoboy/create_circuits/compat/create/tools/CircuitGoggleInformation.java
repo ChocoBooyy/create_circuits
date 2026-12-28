@@ -2,6 +2,7 @@ package dev.chocoboy.create_circuits.compat.create.tools;
 
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBE;
 import dev.chocoboy.create_circuits.content.blocks.base.SyncedBlockEntity;
+import dev.chocoboy.create_circuits.content.blocks.wire.WireBlockEntity;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import net.minecraft.ChatFormatting;
@@ -17,6 +18,7 @@ public interface CircuitGoggleInformation extends GoggleLines {
     default List<MutableComponent> getGoggleLines() {
         SyncedBlockEntity circuit = (SyncedBlockEntity) this;
         Block block = circuit.getBlockState().getBlock();
+        if (circuit instanceof WireBlockEntity wire) return WireGoggles.lines(wire);
         if (circuit instanceof AbstractDeviceBE device) return DeviceGoggles.lines(device);
         SignalInputs inputs = circuit.getInputs();
         int output = circuit.getOutput();

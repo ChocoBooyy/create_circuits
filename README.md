@@ -50,6 +50,16 @@
   Counter: counts pulses from 0 to 15, with a reset input
 </p>
 
+<h3 align="center">Wiring</h3>
+
+<p align="center">
+  Circuit Wire: carries the strongest signal it gets, 0 to 15, without loss over distance
+</p>
+
+<p align="center">
+  <em>Up to 1024 connected wires work as one network. A larger one carries no signal until it is split.</em>
+</p>
+
 <h3 align="center">Timing, Comparison and Display</h3>
 
 <p align="center">

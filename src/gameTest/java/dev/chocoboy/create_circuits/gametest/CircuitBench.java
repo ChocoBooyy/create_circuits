@@ -1,6 +1,7 @@
 package dev.chocoboy.create_circuits.gametest;
 
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBlock;
+import dev.chocoboy.create_circuits.content.blocks.wire.AbstractWireBlock;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,7 +19,7 @@ public record CircuitBench(GameTestHelper helper, Block circuit, Direction facin
 
     public static List<DeferredBlock<?>> gates() {
         return CircuitsBlocks.getAllBlocks().stream()
-            .filter(block -> !(block.get() instanceof AbstractDeviceBlock)).toList();
+            .filter(block -> !(block.get() instanceof AbstractDeviceBlock) && !(block.get() instanceof AbstractWireBlock)).toList();
     }
 
     public static List<DeferredBlock<?>> devices() {
@@ -31,7 +32,7 @@ public record CircuitBench(GameTestHelper helper, Block circuit, Direction facin
             helper.setBlock(CENTER.relative(side), Blocks.AIR);
         }
         helper.setBlock(CENTER, Blocks.AIR);
-        helper.setBlock(CENTER, circuit.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing));
+        helper.setBlock(CENTER, circuit.defaultBlockState().trySetValue(BlockStateProperties.HORIZONTAL_FACING, facing));
         return new CircuitBench(helper, circuit, facing);
     }
 
