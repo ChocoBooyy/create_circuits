@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_circuits:nor_gate"
+        "recipes": "create_circuits:nor_gate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

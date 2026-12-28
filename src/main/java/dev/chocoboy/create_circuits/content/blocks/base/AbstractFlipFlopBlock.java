@@ -2,6 +2,7 @@ package dev.chocoboy.create_circuits.content.blocks.base;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -11,13 +12,15 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
 
 public abstract class AbstractFlipFlopBlock extends Block implements EntityBlock, CircuitBlock {
 
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 2, 16);
 
@@ -56,7 +59,7 @@ public abstract class AbstractFlipFlopBlock extends Block implements EntityBlock
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
         BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof AbstractFlipFlopBE ff) return ff.getOutput();
         return 0;
@@ -70,15 +73,15 @@ public abstract class AbstractFlipFlopBlock extends Block implements EntityBlock
 
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
-                                BlockPos fromPos, boolean moving) {
-        if (!level.isClientSide) {
+                                   @Nullable Orientation orientation, boolean moving) {
+        if (!level.isClientSide()) {
             react(state, level, pos);
         }
     }
 
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
-        if (!level.isClientSide && !state.equals(oldState)) {
+        if (!level.isClientSide() && !state.equals(oldState)) {
             level.updateNeighborsAt(pos, state.getBlock());
             level.updateNeighbourForOutputSignal(pos, state.getBlock());
         }
@@ -86,12 +89,9 @@ public abstract class AbstractFlipFlopBlock extends Block implements EntityBlock
     }
 
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (!level.isClientSide && state.getBlock() != newState.getBlock()) {
-            level.updateNeighborsAt(pos, state.getBlock());
-            level.updateNeighbourForOutputSignal(pos, state.getBlock());
-        }
-        super.onRemove(state, level, pos, newState, isMoving);
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean isMoving) {
+        level.updateNeighborsAt(pos, state.getBlock());
+        level.updateNeighbourForOutputSignal(pos, state.getBlock());
     }
 
     @Override

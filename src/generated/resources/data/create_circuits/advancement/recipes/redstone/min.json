@@ -1,17 +1,11 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "create"
-    }
-  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_electron_tube": {
+    "has_quartz": {
       "conditions": {
         "items": [
           {
-            "items": "create:electron_tube"
+            "items": "minecraft:quartz"
           }
         ]
       },
@@ -19,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_circuits:min"
+        "recipes": "create_circuits:min"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -27,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_electron_tube"
+      "has_quartz"
     ]
   ],
   "rewards": {

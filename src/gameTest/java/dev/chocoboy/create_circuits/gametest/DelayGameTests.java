@@ -5,20 +5,15 @@ import dev.chocoboy.create_circuits.content.blocks.timing.delay.DelayBE;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class DelayGameTests {
 
     private static CircuitBench place(GameTestHelper helper, Direction facing) {
@@ -26,16 +21,16 @@ public class DelayGameTests {
     }
 
     private static DelayBE delay(GameTestHelper helper) {
-        return helper.getBlockEntity(CircuitBench.CENTER);
+        return helper.getBlockEntity(CircuitBench.CENTER, DelayBE.class);
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void delaySavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.DELAY, "delay", Set.of("facing", "active", "input_a"), Set.of("Output", "Delay", "Pending"));
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void delaySetting(GameTestHelper helper) {
         place(helper, Direction.NORTH);
         DeviceTests.checkSetting(helper, List.of(2, 4, 10, 20, 40, 100, 200), 20, () -> delay(helper).getDelay());
@@ -48,7 +43,7 @@ public class DelayGameTests {
         return tick >= 0 && tick < SIGNAL.length ? SIGNAL[tick] : 0;
     }
 
-    @GameTest(template = "platform", timeoutTicks = 1000)
+    @GameTest(timeoutTicks = 1000)
     public static void delayRepeatsItsInput(GameTestHelper helper) {
         Direction[] facings = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
         CircuitBench[] bench = new CircuitBench[1];
@@ -70,7 +65,7 @@ public class DelayGameTests {
         });
     }
 
-    @GameTest(template = "platform", timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     public static void delayIgnoresOtherSidesAndFlicker(GameTestHelper helper) {
         CircuitBench bench = place(helper, Direction.NORTH);
         for (Direction ignored : List.of(bench.left(), bench.right(), bench.outputSide())) bench.power(ignored, 15);
@@ -90,7 +85,7 @@ public class DelayGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 300)
+    @GameTest(timeoutTicks = 300)
     public static void delayStartsOver(GameTestHelper helper) {
         CircuitBench bench = place(helper, Direction.NORTH);
         helper.startSequence()
@@ -114,7 +109,7 @@ public class DelayGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void delaySurvivesReloading(GameTestHelper helper) {
         ReloadedChunk chunk = new ReloadedChunk(helper, 1120);
         BlockPos pos = chunk.pos(8, 8);
@@ -207,15 +202,15 @@ public class DelayGameTests {
     }
 
     private static int output(GameTestHelper helper, BlockPos pos) {
-        return helper.getBlockState(pos).getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(pos));
+        return helper.getBlockState(pos).getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(pos), Direction.NORTH);
     }
 
-    @GameTest(template = "platform", timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     public static void clockOf20IntoDelayOf10(GameTestHelper helper) {
         checkClockIntoDelay(helper, 20, 10);
     }
 
-    @GameTest(template = "platform", timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     public static void clockOf4IntoDelayOf2(GameTestHelper helper) {
         checkClockIntoDelay(helper, 4, 2);
     }

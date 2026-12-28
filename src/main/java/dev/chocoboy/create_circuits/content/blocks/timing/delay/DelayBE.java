@@ -4,13 +4,14 @@ import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBE;
 import dev.chocoboy.create_circuits.content.blocks.base.Adjustable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -107,7 +108,7 @@ public class DelayBE extends AbstractDeviceBE implements Adjustable {
         int wait = pending.getFirst().ticks();
         if (level == null) return wait;
         if (firstDue == UNKNOWN) firstDue = level.getGameTime() + wait;
-        return (int) Mth.clamp(firstDue - level.getGameTime(), 0, wait);
+        return (int) Math.clamp(firstDue - level.getGameTime(), 0, wait);
     }
 
     private int ticksUntilLast() {
@@ -133,16 +134,16 @@ public class DelayBE extends AbstractDeviceBE implements Adjustable {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         CompoundTag tag = super.getUpdateTag(registries);
         tag.remove(PENDING);
         return tag;
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.saveAdditional(compound, registries);
-        compound.putInt(DELAY, delay);
+    protected void saveAdditional(ValueOutput data) {
+        super.saveAdditional(data);
+        data.putInt(DELAY, delay);
         // Strength and ticks of each change
         int[] saved = new int[pending.size() * 2];
         int i = 0;
@@ -151,19 +152,19 @@ public class DelayBE extends AbstractDeviceBE implements Adjustable {
             saved[i + 1] = i == 0 ? Math.max(1, ticksUntilFirst()) : change.ticks();
             i += 2;
         }
-        compound.putIntArray(PENDING, saved);
+        data.putIntArray(PENDING, saved);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.loadAdditional(compound, registries);
-        int savedDelay = compound.getInt(DELAY);
+    protected void loadAdditional(ValueInput data) {
+        super.loadAdditional(data);
+        int savedDelay = data.getIntOr(DELAY, 0);
         delay = DELAYS.contains(savedDelay) ? savedDelay : DEFAULT_DELAY;
         pending.clear();
         firstDue = UNKNOWN;
-        int[] saved = compound.getIntArray(PENDING);
+        int[] saved = data.getIntArray(PENDING).orElse(new int[0]);
         for (int i = 0; i + 1 < saved.length; i += 2) {
-            pending.add(new Change(Mth.clamp(saved[i], 0, 15), Mth.clamp(saved[i + 1], 1, DELAYS.getLast())));
+            pending.add(new Change(Math.clamp(saved[i], 0, 15), Math.clamp(saved[i + 1], 1, DELAYS.getLast())));
         }
     }
 }

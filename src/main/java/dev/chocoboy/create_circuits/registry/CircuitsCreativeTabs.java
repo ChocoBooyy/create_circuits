@@ -1,7 +1,6 @@
 package dev.chocoboy.create_circuits.registry;
 
 import dev.chocoboy.create_circuits.CreateCircuits;
-import dev.chocoboy.create_circuits.compat.create.CreateCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -21,9 +20,6 @@ public final class CircuitsCreativeTabs {
             .displayItems((params, output) -> {
                 CircuitsBlocks.getAllBlocks().forEach(b -> output.accept(b.toStack()));
                 output.accept(CircuitsBlocks.CHIP_PACKER);
-                if (CreateCircuits.isCreateLoaded()) {
-                    CreateCompat.getBlocks().forEach(b -> output.accept(b.toStack()));
-                }
             })
             .build());
 

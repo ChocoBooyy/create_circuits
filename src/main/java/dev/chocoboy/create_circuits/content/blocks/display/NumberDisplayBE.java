@@ -25,7 +25,7 @@ public class NumberDisplayBE extends AbstractDeviceBE {
 
     @Override
     public void onNeighborChanged() {
-        if (level == null || level.isClientSide) return;
+        if (level == null || level.isClientSide()) return;
         setOutput(updateInputs().a());
     }
 }

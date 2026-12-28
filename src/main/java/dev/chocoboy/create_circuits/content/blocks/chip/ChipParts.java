@@ -13,7 +13,7 @@ import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 final class ChipParts {
 

@@ -1,11 +1,10 @@
 package dev.chocoboy.create_circuits.content.blocks.chip;
 
+import com.mojang.serialization.MapCodec;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import dev.chocoboy.create_circuits.registry.CircuitsComponents;
-import dev.chocoboy.create_circuits.registry.CircuitsRecipes;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -13,9 +12,11 @@ import net.minecraft.world.level.Level;
 
 public class ChipCopyRecipe extends CustomRecipe {
 
-    public ChipCopyRecipe(CraftingBookCategory category) {
-        super(category);
-    }
+    public static final ChipCopyRecipe INSTANCE = new ChipCopyRecipe();
+    public static final RecipeSerializer<ChipCopyRecipe> SERIALIZER =
+        new RecipeSerializer<>(MapCodec.unit(INSTANCE), StreamCodec.unit(INSTANCE));
+
+    private ChipCopyRecipe() {}
 
     @Override
     public boolean matches(CraftingInput input, Level level) {
@@ -23,7 +24,7 @@ public class ChipCopyRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
+    public ItemStack assemble(CraftingInput input) {
         return copy(input);
     }
 
@@ -43,12 +44,7 @@ public class ChipCopyRecipe extends CustomRecipe {
     }
 
     @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width * height >= 2;
-    }
-
-    @Override
-    public RecipeSerializer<?> getSerializer() {
-        return CircuitsRecipes.CHIP_COPY.get();
+    public RecipeSerializer<ChipCopyRecipe> getSerializer() {
+        return SERIALIZER;
     }
 }

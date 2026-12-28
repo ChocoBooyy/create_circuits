@@ -4,11 +4,11 @@ import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBE;
 import dev.chocoboy.create_circuits.content.blocks.base.Adjustable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public class SignalComparatorBE extends AbstractDeviceBE implements Adjustable {
 
@@ -29,7 +29,7 @@ public class SignalComparatorBE extends AbstractDeviceBE implements Adjustable {
 
     @Override
     public void onNeighborChanged() {
-        if (level == null || level.isClientSide) return;
+        if (level == null || level.isClientSide()) return;
         setOutput(updateInputs().a() >= threshold ? 15 : 0);
     }
 
@@ -47,15 +47,15 @@ public class SignalComparatorBE extends AbstractDeviceBE implements Adjustable {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.saveAdditional(compound, registries);
-        compound.putInt(THRESHOLD, threshold);
+    protected void saveAdditional(ValueOutput data) {
+        super.saveAdditional(data);
+        data.putInt(THRESHOLD, threshold);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.loadAdditional(compound, registries);
-        int saved = compound.getInt(THRESHOLD);
+    protected void loadAdditional(ValueInput data) {
+        super.loadAdditional(data);
+        int saved = data.getIntOr(THRESHOLD, 0);
         threshold = saved >= 1 && saved <= MAX_THRESHOLD ? saved : DEFAULT_THRESHOLD;
     }
 }

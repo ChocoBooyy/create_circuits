@@ -24,7 +24,7 @@ public class SelectorBE extends AbstractDeviceBE {
 
     @Override
     public void onNeighborChanged() {
-        if (level == null || level.isClientSide) return;
+        if (level == null || level.isClientSide()) return;
         SignalInputs inputs = updateInputs();
         setOutput(inputs.control() > 0 ? inputs.b() : inputs.a());
     }

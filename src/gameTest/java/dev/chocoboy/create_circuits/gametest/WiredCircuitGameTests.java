@@ -4,16 +4,11 @@ import dev.chocoboy.create_circuits.content.blocks.timing.delay.DelayBE;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class WiredCircuitGameTests {
 
     private static final BlockPos CENTER = CircuitBench.CENTER;
@@ -37,7 +32,7 @@ public class WiredCircuitGameTests {
         helper.setBlock(pos, Blocks.TARGET.defaultBlockState().setValue(BlockStateProperties.POWER, strength));
     }
 
-    @GameTest(template = "platform", timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     public static void delayInAWireLoop(GameTestHelper helper) {
         placeLoop(helper, CircuitsBlocks.DELAY.get());
         source(helper, 6);
@@ -55,7 +50,7 @@ public class WiredCircuitGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     public static void pulseInAWireLoop(GameTestHelper helper) {
         placeLoop(helper, CircuitsBlocks.PULSE.get());
         source(helper, 9);
@@ -68,7 +63,7 @@ public class WiredCircuitGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     public static void selectorInAWireLoop(GameTestHelper helper) {
         placeLoop(helper, CircuitsBlocks.SELECTOR.get());
         CircuitBench bench = new CircuitBench(helper, CircuitsBlocks.SELECTOR.get(), Direction.NORTH);

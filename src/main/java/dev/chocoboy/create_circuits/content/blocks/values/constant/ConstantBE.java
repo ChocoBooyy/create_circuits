@@ -5,12 +5,11 @@ import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBE;
 import dev.chocoboy.create_circuits.content.blocks.base.Adjustable;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public class ConstantBE extends AbstractDeviceBE implements Adjustable {
 
@@ -36,7 +35,7 @@ public class ConstantBE extends AbstractDeviceBE implements Adjustable {
 
     @Override
     public void onNeighborChanged() {
-        if (level == null || level.isClientSide) return;
+        if (level == null || level.isClientSide()) return;
         setOutput(value);
     }
 
@@ -53,15 +52,14 @@ public class ConstantBE extends AbstractDeviceBE implements Adjustable {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.saveAdditional(compound, registries);
-        compound.putInt(VALUE, value);
+    protected void saveAdditional(ValueOutput data) {
+        super.saveAdditional(data);
+        data.putInt(VALUE, value);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.loadAdditional(compound, registries);
-        // 0 is a real value, so check if it is missing
-        value = compound.contains(VALUE) ? Mth.clamp(compound.getInt(VALUE), 0, MAX_VALUE) : DEFAULT_VALUE;
+    protected void loadAdditional(ValueInput data) {
+        super.loadAdditional(data);
+        value = Math.clamp(data.getIntOr(VALUE, DEFAULT_VALUE), 0, MAX_VALUE);
     }
 }

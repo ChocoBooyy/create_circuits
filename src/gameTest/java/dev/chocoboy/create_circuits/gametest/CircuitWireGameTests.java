@@ -7,21 +7,16 @@ import dev.chocoboy.create_circuits.content.blocks.wire.WireNetworks;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class CircuitWireGameTests {
 
     /** A signal at (0, 0) would trigger the structure block. */
@@ -56,14 +51,14 @@ public class CircuitWireGameTests {
         }
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void wireSavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.CIRCUIT_WIRE, "circuit_wire",
             Set.of("north", "east", "south", "west", "power"), Set.of());
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void wireStrongestSourceWins(GameTestHelper helper) {
         wire(helper, at(1, 2), at(2, 2), at(3, 2));
         helper.setBlock(at(3, 3), Blocks.REDSTONE_LAMP);
@@ -81,7 +76,7 @@ public class CircuitWireGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void wireShowsConnections(GameTestHelper helper) {
         wire(helper, at(2, 2), at(3, 2));
         dust(helper, at(2, 1));
@@ -95,7 +90,7 @@ public class CircuitWireGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void wireDustFeedback(GameTestHelper helper) {
         wire(helper, at(1, 3), at(2, 3));
         dust(helper, at(1, 2), at(2, 2), at(3, 2), at(3, 3));
@@ -116,7 +111,7 @@ public class CircuitWireGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void wireTwoNetworksThroughDust(GameTestHelper helper) {
         wire(helper, at(0, 2), at(1, 2), at(3, 2), at(4, 2), at(0, 4), at(1, 4));
         dust(helper, at(2, 2), at(4, 3), at(4, 4), at(3, 4), at(2, 4), at(0, 3));
@@ -128,7 +123,7 @@ public class CircuitWireGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     public static void wireAndGates(GameTestHelper helper) {
         BlockPos gate = at(2, 2);
         helper.setBlock(gate, CircuitsBlocks.OR_GATE.get().defaultBlockState()
@@ -159,7 +154,7 @@ public class CircuitWireGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void wireSplitAndJoin(GameTestHelper helper) {
         wire(helper, at(0, 2), at(1, 2), at(2, 2), at(3, 2), at(4, 2));
         source(helper, at(0, 1), 7);
@@ -175,7 +170,7 @@ public class CircuitWireGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void wireLongDistance(GameTestHelper helper) {
         ReloadedChunk chunk = new ReloadedChunk(helper, 520);
         List<BlockPos> path = new ArrayList<>();
@@ -201,7 +196,7 @@ public class CircuitWireGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void wireSizeLimit(GameTestHelper helper) {
         ReloadedChunk chunk = new ReloadedChunk(helper, 580);
         List<BlockPos> field = new ArrayList<>();
@@ -240,7 +235,7 @@ public class CircuitWireGameTests {
         field.forEach(pos -> helper.assertValueEqual(chunk.state(pos).getValue(CircuitWireBlock.POWER), expected, when + ", power at " + pos));
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void wireSurvivesReloading(GameTestHelper helper) {
         ReloadedChunk chunk = new ReloadedChunk(helper, 640);
         BlockPos start = chunk.pos(12, 8);

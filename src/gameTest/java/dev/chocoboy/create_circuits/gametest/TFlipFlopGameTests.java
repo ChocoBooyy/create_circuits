@@ -2,25 +2,20 @@ package dev.chocoboy.create_circuits.gametest;
 
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.Set;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class TFlipFlopGameTests {
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void flipFlopSavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.T_FLIP_FLOP, "t_flip_flop", Set.of("facing", "active", "input_a"), Set.of("Output", "WasOn"));
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void flipFlopToggles(GameTestHelper helper) {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.T_FLIP_FLOP.get(), facing);
@@ -42,7 +37,7 @@ public class TFlipFlopGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void flipFlopSurvivesReloading(GameTestHelper helper) {
         DeviceTests.checkReload(helper, 340, CircuitsBlocks.T_FLIP_FLOP.get().defaultBlockState(),
             (chunk, pos) -> {

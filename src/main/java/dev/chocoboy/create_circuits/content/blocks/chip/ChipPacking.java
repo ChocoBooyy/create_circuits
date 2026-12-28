@@ -226,7 +226,7 @@ public final class ChipPacking {
         }
         if (block instanceof ObserverBlock) return state.getValue(BlockStateProperties.FACING) == side ? Outside.GIVES : Outside.NOTHING;
         if (state.isSignalSource() || level.getSignal(pos, side) > 0 || SignalReaders.readExtraSources(level, pos) > 0) return Outside.GIVES;
-        if (state.canRedstoneConnectTo(level, pos, side) || state.getProperties().stream().anyMatch(REACTIONS::contains)) return Outside.TAKES;
+        if (state.shouldRedstoneWireConnectTo(level, pos, side) || state.getProperties().stream().anyMatch(REACTIONS::contains)) return Outside.TAKES;
         return Outside.NOTHING;
     }
 }

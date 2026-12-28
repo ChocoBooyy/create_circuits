@@ -4,11 +4,11 @@ import dev.chocoboy.create_circuits.content.blocks.base.SyncedBlockEntity;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 /** No signal goes back into dust that feeds the wire, or the dust would never turn off. */
 public class WireBlockEntity extends SyncedBlockEntity {
@@ -45,15 +45,15 @@ public class WireBlockEntity extends SyncedBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.saveAdditional(compound, registries);
-        if (muted != 0) compound.putInt(MUTED, muted);
+    protected void saveAdditional(ValueOutput data) {
+        super.saveAdditional(data);
+        if (muted != 0) data.putInt(MUTED, muted);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.loadAdditional(compound, registries);
-        muted = compound.getInt(MUTED);
+    protected void loadAdditional(ValueInput data) {
+        super.loadAdditional(data);
+        muted = data.getIntOr(MUTED, 0);
     }
 
     public int getPower(Direction.Axis axis) {

@@ -1,5 +1,0 @@
-{
-  "loader": "create_circuits:output_light",
-  "off": "create_circuits:block/subtractor_11_off",
-  "lit": "create_circuits:block/subtractor_11_on"
-}

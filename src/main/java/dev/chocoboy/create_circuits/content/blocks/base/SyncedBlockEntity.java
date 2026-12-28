@@ -1,11 +1,9 @@
 package dev.chocoboy.create_circuits.content.blocks.base;
 
-import dev.chocoboy.create_circuits.CreateCircuits;
-import dev.chocoboy.create_circuits.compat.create.CreateCompat;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -14,7 +12,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import org.jspecify.annotations.Nullable;
 
 public abstract class SyncedBlockEntity extends BlockEntity {
 
@@ -39,9 +39,6 @@ public abstract class SyncedBlockEntity extends BlockEntity {
     @Override
     public void onLoad() {
         super.onLoad();
-        if (CreateCircuits.isCreateLoaded()) {
-            CreateCompat.onCircuitLoaded(level, worldPosition);
-        }
         if (held && level instanceof ServerLevel server) HeldCircuits.add(server, worldPosition);
     }
 
@@ -91,23 +88,22 @@ public abstract class SyncedBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.saveAdditional(compound, registries);
-        if (held) compound.putBoolean(HELD, true);
+    protected void saveAdditional(ValueOutput data) {
+        super.saveAdditional(data);
+        if (held) data.putBoolean(HELD, true);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.loadAdditional(compound, registries);
-        held = compound.getBoolean(HELD);
+    protected void loadAdditional(ValueInput data) {
+        super.loadAdditional(data);
+        held = data.getBooleanOr(HELD, false);
         if (held && level instanceof ServerLevel server) HeldCircuits.add(server, worldPosition);
-        if (compound.contains(INPUT_A)) {
-            inputs = new SignalInputs(compound.getInt(INPUT_A), compound.getInt(INPUT_B), compound.getInt(CONTROL));
-        }
+        data.getInt(INPUT_A).ifPresent(a ->
+            inputs = new SignalInputs(a, data.getIntOr(INPUT_B, 0), data.getIntOr(CONTROL, 0)));
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         CompoundTag tag = saveWithoutMetadata(registries);
         SignalInputs current = getInputs();
         tag.putInt(INPUT_A, current.a());

@@ -4,7 +4,7 @@ import com.mojang.logging.LogUtils;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractFlipFlopBE;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.DisconnectedScreen;
@@ -20,7 +20,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
@@ -42,6 +41,7 @@ import org.slf4j.Logger;
 import java.net.InetAddress;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Consumer;
 
 import static dev.chocoboy.create_circuits.gametest.ClientCheck.check;
@@ -91,16 +91,16 @@ public final class MultiplayerCheck {
     }
 
     private static void tick(Minecraft minecraft) throws Exception {
-        if (minecraft.getOverlay() != null) return;
+        if (minecraft.gui.overlay() != null) return;
         minecraft.options.pauseOnLostFocus = false;
-        if (minecraft.screen instanceof AccessibilityOnboardingScreen) {
+        if (minecraft.gui.screen() instanceof AccessibilityOnboardingScreen) {
             minecraft.options.onboardAccessibility = false;
-            minecraft.setScreen(new TitleScreen());
-        } else if (!titleSeen && minecraft.screen instanceof TitleScreen title) {
+            minecraft.gui.setScreen(new TitleScreen());
+        } else if (!titleSeen && minecraft.gui.screen() instanceof TitleScreen title) {
             titleSeen = true;
             if (ROLE.equals("host")) createWorld(minecraft, title);
             else connect(minecraft);
-        } else if (minecraft.screen instanceof DisconnectedScreen) {
+        } else if (minecraft.gui.screen() instanceof DisconnectedScreen) {
             check(!joined, "disconnected");
             if (--retryIn <= 0) connect(minecraft);
         }
@@ -113,11 +113,11 @@ public final class MultiplayerCheck {
     private static void createWorld(Minecraft minecraft, TitleScreen title) {
         // A new name each time, old circuits would keep their data
         minecraft.createWorldOpenFlows().createFreshLevel("multiplayer_check_" + System.currentTimeMillis(),
-            new LevelSettings("multiplayer_check", GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
-                new GameRules(), WorldDataConfiguration.DEFAULT),
+            new LevelSettings("multiplayer_check", GameType.CREATIVE,
+                        new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true, WorldDataConfiguration.DEFAULT),
             new WorldOptions(0, false, false),
-            registries -> registries.registryOrThrow(Registries.WORLD_PRESET)
-                .getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), title);
+            registries -> registries.lookupOrThrow(Registries.WORLD_PRESET)
+                .getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), title);
     }
 
     private static void connect(Minecraft minecraft) {
@@ -150,7 +150,7 @@ public final class MultiplayerCheck {
             joined = true;
             server.execute(() -> {
                 for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-                    player.teleportTo(server.overworld(), CONSTANT.getX() + 0.5, CONSTANT.getY(), CONSTANT.getZ() + 2.5, 180, 40);
+                    player.teleportTo(server.overworld(), CONSTANT.getX() + 0.5, CONSTANT.getY(), CONSTANT.getZ() + 2.5, Set.of(), 180, 40, true);
                 }
             });
         } else if (joined && players == 1) {
@@ -244,7 +244,7 @@ public final class MultiplayerCheck {
 
     public static void assertOutput(Minecraft minecraft, BlockPos pos, int expected) {
         var state = minecraft.level.getBlockState(pos);
-        int output = state.getAnalogOutputSignal(minecraft.level, pos);
+        int output = state.getAnalogOutputSignal(minecraft.level, pos, Direction.NORTH);
         check(output == expected, "the guest sees output " + output + " instead of " + expected + " at " + state);
         if (minecraft.level.getBlockEntity(pos) instanceof AbstractFlipFlopBE be) {
             check(be.getOutput() == expected, "the guest's data has output " + be.getOutput() + " at " + state);
@@ -257,7 +257,7 @@ public final class MultiplayerCheck {
     }
 
     private static void assertActionBar(Minecraft minecraft, String expected) {
-        Component shown = ObfuscationReflectionHelper.getPrivateValue(Gui.class, minecraft.gui, "overlayMessageString");
+        Component shown = ObfuscationReflectionHelper.getPrivateValue(Hud.class, minecraft.gui.hud, "overlayMessageString");
         check(shown != null && shown.getString().equals(expected), "the guest's action bar shows " + shown);
     }
 }

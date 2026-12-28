@@ -57,13 +57,13 @@ public abstract class AbstractDeviceBlock extends AbstractFlipFlopBlock {
                 || !player.getMainHandItem().isEmpty() || !player.mayBuild() || !level.mayInteract(player, pos)) {
             return InteractionResult.PASS;
         }
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             boolean down = player.isSecondaryUseActive();
             adjustable.step(down ? -1 : 1);
-            player.displayClientMessage(adjustable.describeSetting(), true);
+            player.sendOverlayMessage(adjustable.describeSetting());
             level.playSound(null, pos, SoundEvents.COMPARATOR_CLICK, SoundSource.BLOCKS, 0.3f, down ? 0.5f : 0.55f);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     @Override
@@ -78,7 +78,7 @@ public abstract class AbstractDeviceBlock extends AbstractFlipFlopBlock {
 
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
-        if (level.isClientSide) return;
+        if (level.isClientSide()) return;
         boolean placed = !oldState.is(this);
         if (placed || oldState.getValue(FACING) != state.getValue(FACING)) {
             if (!placed) updateOutputSide(level, pos, oldState);
@@ -88,9 +88,9 @@ public abstract class AbstractDeviceBlock extends AbstractFlipFlopBlock {
     }
 
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-        super.onRemove(state, level, pos, newState, isMoving);
-        if (!level.isClientSide && !newState.is(this)) updateOutputSide(level, pos, state);
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean isMoving) {
+        super.affectNeighborsAfterRemoval(state, level, pos, isMoving);
+        updateOutputSide(level, pos, state);
     }
 
     static void updateOutputSide(Level level, BlockPos pos, BlockState state) {

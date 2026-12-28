@@ -3,9 +3,11 @@ package dev.chocoboy.create_circuits.content.blocks.wire;
 import dev.chocoboy.create_circuits.registry.CircuitsBETypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.PipeBlock;
@@ -67,14 +69,14 @@ public class CircuitWireBlock extends AbstractWireBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
-                                     BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
+                                     Direction side, BlockPos neighborPos, BlockState neighbor, RandomSource random) {
         return side.getAxis().isHorizontal()
             ? state.setValue(connection(side), connects(level, neighborPos, neighbor, side)) : state;
     }
 
     private static boolean connects(BlockGetter level, BlockPos pos, BlockState state, Direction side) {
-        return state.canRedstoneConnectTo(level, pos, side);
+        return state.shouldRedstoneWireConnectTo(level, pos, side);
     }
 
     @Override

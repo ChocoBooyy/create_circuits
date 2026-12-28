@@ -1,7 +1,0 @@
-{
-  "parent": "create_circuits:block/circuit",
-  "render_type": "minecraft:cutout_mipped",
-  "textures": {
-    "circuit": "create_circuits:block/kinetic_threshold/kinetic_threshold_off"
-  }
-}

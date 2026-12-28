@@ -1,27 +1,25 @@
 package dev.chocoboy.create_circuits.content.blocks.chip;
 
-import com.mojang.logging.LogUtils;
-import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.content.blocks.base.SyncedBlockEntity;
 import dev.chocoboy.create_circuits.registry.CircuitsComponents;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import dev.chocoboy.create_circuits.signal.SignalReaders;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import org.jetbrains.annotations.Nullable;
-import org.slf4j.Logger;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +27,6 @@ import java.util.List;
 /** All ticks inside the chip share one block tick. */
 public class ChipBE extends SyncedBlockEntity {
 
-    private static final Logger LOGGER = LogUtils.getLogger();
     private static final String DESIGN = "Design";
     private static final String SIGNALS = "Signals";
     private static final String STATE = "State";
@@ -150,7 +147,7 @@ public class ChipBE extends SyncedBlockEntity {
         if (!level.isLoaded(neighbor)) return signals[inside.get2DDataValue()];
         if (!design.isWirePort(inside)) return SignalReaders.readEffectiveSignal(level, neighbor, side);
         // Wires don't read comparator outputs
-        return Mth.clamp(Math.max(level.getSignal(neighbor, side), SignalReaders.readExtraSources(level, neighbor)), 0, 15);
+        return Math.clamp(Math.max(level.getSignal(neighbor, side), SignalReaders.readExtraSources(level, neighbor)), 0, 15);
     }
 
     void onNeighborChanged() {
@@ -239,14 +236,14 @@ public class ChipBE extends SyncedBlockEntity {
         if (!changed.isEmpty()) countChange();
         setChanged();
         if (!inputsChanged && changed.isEmpty()) return;
-        showSignals(!changed.isEmpty() || CreateCircuits.isCreateLoaded());
+        showSignals(!changed.isEmpty());
 
         Direction facing = facing();
         Block block = getBlockState().getBlock();
         for (Direction inside : changed) {
             BlockPos neighbor = worldPosition.relative(design.toOutside(inside, facing));
             if (!level.isLoaded(neighbor)) continue;
-            level.neighborChanged(neighbor, block, worldPosition);
+            level.neighborChanged(neighbor, block, null);
             if (!design.isWirePort(inside)) level.updateNeighborsAt(neighbor, block);
         }
     }
@@ -298,7 +295,7 @@ public class ChipBE extends SyncedBlockEntity {
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentInput input) {
+    protected void applyImplicitComponents(DataComponentGetter input) {
         super.applyImplicitComponents(input);
         setDesign(input.get(CircuitsComponents.CHIP_DESIGN.get()));
         if (level instanceof ServerLevel && simulation != null) {
@@ -315,36 +312,35 @@ public class ChipBE extends SyncedBlockEntity {
 
     @Override
     @SuppressWarnings("deprecation") // vanilla has no replacement yet
-    public void removeComponentsFromTag(CompoundTag tag) {
-        tag.remove(DESIGN);
-        tag.remove(SIGNALS);
-        tag.remove(STATE);
+    public void removeComponentsFromTag(ValueOutput data) {
+        data.discard(DESIGN);
+        data.discard(SIGNALS);
+        data.discard(STATE);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.saveAdditional(compound, registries);
+    protected void saveAdditional(ValueOutput data) {
+        super.saveAdditional(data);
         if (design == null) return;
-        compound.put(DESIGN, ChipDesign.CODEC.encodeStart(NbtOps.INSTANCE, design).getOrThrow());
-        compound.putIntArray(SIGNALS, signals);
+        data.store(DESIGN, ChipDesign.CODEC, design);
+        data.putIntArray(SIGNALS, signals);
         if (simulation != null) {
             if (level instanceof ServerLevel) advance();
-            compound.put(STATE, simulation.save());
+            data.store(STATE, CompoundTag.CODEC, simulation.save());
         } else if (savedState != null) {
-            compound.put(STATE, savedState);
+            data.store(STATE, CompoundTag.CODEC, savedState);
         }
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.loadAdditional(compound, registries);
-        design = compound.contains(DESIGN) ? ChipDesign.CODEC.parse(NbtOps.INSTANCE, compound.get(DESIGN))
-            .resultOrPartial(error -> LOGGER.warn("The circuit in the chip at {} cannot be read: {}", worldPosition, error)).orElse(null) : null;
-        int[] saved = compound.getIntArray(SIGNALS);
+    protected void loadAdditional(ValueInput data) {
+        super.loadAdditional(data);
+        design = data.read(DESIGN, ChipDesign.CODEC).orElse(null);
+        int[] saved = data.getIntArray(SIGNALS).orElse(new int[0]);
         signals = new int[4];
-        for (int i = 0; i < Math.min(saved.length, 4); i++) signals[i] = Mth.clamp(saved[i], 0, 15);
+        for (int i = 0; i < Math.min(saved.length, 4); i++) signals[i] = Math.clamp(saved[i], 0, 15);
         simulation = null;
-        savedState = compound.contains(STATE) ? compound.getCompound(STATE) : null;
+        savedState = data.read(STATE, CompoundTag.CODEC).orElse(null);
         if (level instanceof ServerLevel server) {
             restored = true;
             cancelTick(server);
@@ -353,7 +349,7 @@ public class ChipBE extends SyncedBlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         CompoundTag tag = super.getUpdateTag(registries);
         tag.remove(STATE);
         return tag;

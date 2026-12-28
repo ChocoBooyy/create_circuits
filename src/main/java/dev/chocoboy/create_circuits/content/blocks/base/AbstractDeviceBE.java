@@ -1,17 +1,14 @@
 package dev.chocoboy.create_circuits.content.blocks.base;
 
-import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import dev.chocoboy.create_circuits.signal.SignalReaders;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.storage.ValueInput;
 
 public abstract class AbstractDeviceBE extends AbstractFlipFlopBE {
 
@@ -27,10 +24,10 @@ public abstract class AbstractDeviceBE extends AbstractFlipFlopBE {
 
     protected void onScheduledTick() {}
 
-    /** Contraptions and schematics place the block first and load its data after, so recheck a tick later. */
+    /** Structures and commands place the block first and load its data after, so recheck a tick later. */
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.loadAdditional(compound, registries);
+    protected void loadAdditional(ValueInput data) {
+        super.loadAdditional(data);
         if (!(level instanceof ServerLevel server)) return;
         restored = true;
         cancelTick(server);
@@ -72,9 +69,7 @@ public abstract class AbstractDeviceBE extends AbstractFlipFlopBE {
         BlockState state = level.getBlockState(worldPosition);
         BlockState shown = ((AbstractDeviceBlock) state.getBlock()).withInputs(state, inputs);
         if (shown != state) level.setBlock(worldPosition, shown, Block.UPDATE_CLIENTS);
-        if (rememberInputs(inputs) && CreateCircuits.isCreateLoaded()) {
-            sendToClients();
-        }
+        rememberInputs(inputs);
         return inputs;
     }
 
@@ -85,7 +80,7 @@ public abstract class AbstractDeviceBE extends AbstractFlipFlopBE {
 
     @Override
     protected void setOutput(int value) {
-        int next = Mth.clamp(value, 0, 15);
+        int next = Math.clamp(value, 0, 15);
         if (next == output) return;
         output = next;
         if (getBlockState().isSignalSource()) countChange();

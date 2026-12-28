@@ -3,21 +3,16 @@ package dev.chocoboy.create_circuits.gametest;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBlock;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class InputMarkGameTests {
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void marksFollowTheInputs(GameTestHelper helper) {
         for (var device : CircuitBench.devices()) {
             if (device == CircuitsBlocks.CONSTANT || device == CircuitsBlocks.NUMBER_DISPLAY) continue;
@@ -51,7 +46,7 @@ public class InputMarkGameTests {
         }
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void marksShowWhatIsThereAlready(GameTestHelper helper) {
         CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.DIVIDER.get(), Direction.NORTH);
         bench.power(bench.right(), 4);

@@ -4,18 +4,13 @@ import dev.chocoboy.create_circuits.content.blocks.timing.clock.ClockBE;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class ClockGameTests {
 
     private static CircuitBench place(GameTestHelper helper, Direction facing) {
@@ -23,23 +18,23 @@ public class ClockGameTests {
     }
 
     private static ClockBE clock(GameTestHelper helper) {
-        return helper.getBlockEntity(CircuitBench.CENTER);
+        return helper.getBlockEntity(CircuitBench.CENTER, ClockBE.class);
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void clockSavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.CLOCK, "clock", Set.of("facing", "active", "input_a"), Set.of("Output", "Period"));
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void clockSetting(GameTestHelper helper) {
         place(helper, Direction.NORTH);
         DeviceTests.checkSetting(helper, List.of(4, 10, 20, 40, 100, 200), 20, () -> clock(helper).getPeriod());
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 1500)
+    @GameTest(timeoutTicks = 1500)
     public static void clockTiming(GameTestHelper helper) {
         CircuitBench bench = place(helper, Direction.NORTH);
         List<Long> switches = new ArrayList<>();
@@ -67,7 +62,7 @@ public class ClockGameTests {
         });
     }
 
-    @GameTest(template = "platform", timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     public static void clockPauses(GameTestHelper helper) {
         var sequence = helper.startSequence();
         for (Direction facing : Direction.Plane.HORIZONTAL) {
@@ -98,7 +93,7 @@ public class ClockGameTests {
         sequence.thenSucceed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     public static void clockPausedByItself(GameTestHelper helper) {
         place(helper, Direction.NORTH);
         for (BlockPos pos : List.of(new BlockPos(2, 1, 3), new BlockPos(3, 1, 3), new BlockPos(3, 1, 2),
@@ -117,7 +112,7 @@ public class ClockGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void clockSurvivesReloading(GameTestHelper helper) {
         ReloadedChunk chunk = new ReloadedChunk(helper, 220);
         BlockPos pos = chunk.pos(8, 8);

@@ -27,14 +27,6 @@
     "create_circuits:constant",
     "create_circuits:divider",
     "create_circuits:randomizer",
-    "create_circuits:custom_chip",
-    {
-      "id": "create_circuits:kinetic_threshold",
-      "required": false
-    },
-    {
-      "id": "create_circuits:logic_clutch",
-      "required": false
-    }
+    "create_circuits:custom_chip"
   ]
 }

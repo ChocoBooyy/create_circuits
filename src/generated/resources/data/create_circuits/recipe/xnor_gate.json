@@ -2,22 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "T": {
-      "item": "minecraft:redstone_torch"
-    },
-    "X": {
-      "item": "create_circuits:xor_gate"
-    }
+    "I": "minecraft:iron_ingot",
+    "T": "minecraft:redstone_torch",
+    "X": "create_circuits:xor_gate"
   },
   "pattern": [
     " T ",
     "XIX"
   ],
   "result": {
-    "count": 1,
     "id": "create_circuits:xnor_gate"
   }
 }

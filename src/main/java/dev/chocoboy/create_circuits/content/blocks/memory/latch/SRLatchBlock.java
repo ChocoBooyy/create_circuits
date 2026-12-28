@@ -53,17 +53,17 @@ public class SRLatchBlock extends AbstractFlipFlopBlock {
 
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
-        if (!level.isClientSide && !state.equals(oldState)) {
+        if (!level.isClientSide() && !state.equals(oldState)) {
             level.scheduleTick(pos, this, 1);
         }
         super.onPlace(state, level, pos, oldState, isMoving);
-        if (!level.isClientSide) CircuitBlock.updateBehindTurned(level, pos, oldState, state);
+        if (!level.isClientSide()) CircuitBlock.updateBehindTurned(level, pos, oldState, state);
     }
 
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-        super.onRemove(state, level, pos, newState, isMoving);
-        if (!level.isClientSide && !newState.is(this)) CircuitBlock.updateBehindOutput(level, pos, state);
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean isMoving) {
+        super.affectNeighborsAfterRemoval(state, level, pos, isMoving);
+        CircuitBlock.updateBehindOutput(level, pos, state);
     }
 
     @Override

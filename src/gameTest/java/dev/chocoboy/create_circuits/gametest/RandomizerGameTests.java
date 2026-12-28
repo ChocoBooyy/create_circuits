@@ -2,17 +2,12 @@ package dev.chocoboy.create_circuits.gametest;
 
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.HashSet;
 import java.util.Set;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class RandomizerGameTests {
 
     /** The chance of a missing value is below 1 in 10^50. */
@@ -22,14 +17,14 @@ public class RandomizerGameTests {
         return bench.signalTo(bench.outputSide());
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void randomizerSavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.RANDOMIZER, "randomizer",
             Set.of("facing", "active", "input_a"), Set.of("Output", "WasOn"));
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     public static void randomizerPicksAndHolds(GameTestHelper helper) {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.RANDOMIZER.get(), facing);
@@ -63,7 +58,7 @@ public class RandomizerGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void randomizerPlacedNextToASignal(GameTestHelper helper) {
         CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.RANDOMIZER.get(), Direction.NORTH);
         // A pulse can pick 0, so try more than once
@@ -76,7 +71,7 @@ public class RandomizerGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void randomizerSurvivesReloading(GameTestHelper helper) {
         int[] picked = new int[1];
         DeviceTests.checkReload(helper, 940, CircuitsBlocks.RANDOMIZER.get().defaultBlockState(),

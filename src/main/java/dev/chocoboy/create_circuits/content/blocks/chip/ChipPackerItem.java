@@ -11,19 +11,21 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
-import java.util.List;
+import java.util.function.Consumer;
+
 
 public class ChipPackerItem extends Item {
 
@@ -46,7 +48,7 @@ public class ChipPackerItem extends Item {
         Player player = context.getPlayer();
         Level level = context.getLevel();
         if (player == null) return InteractionResult.PASS;
-        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
         ItemStack packer = context.getItemInHand();
         if (player.isSecondaryUseActive()) {
             clear(packer, player);
@@ -68,11 +70,11 @@ public class ChipPackerItem extends Item {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack packer = player.getItemInHand(hand);
-        if (!player.isSecondaryUseActive() || !packer.has(CircuitsComponents.PACKER_CORNER.get())) return InteractionResultHolder.pass(packer);
-        if (!level.isClientSide) clear(packer, player);
-        return InteractionResultHolder.sidedSuccess(packer, level.isClientSide);
+        if (!player.isSecondaryUseActive() || !packer.has(CircuitsComponents.PACKER_CORNER.get())) return InteractionResult.PASS;
+        if (!level.isClientSide()) clear(packer, player);
+        return InteractionResult.SUCCESS;
     }
 
     private static void select(ItemStack packer, Level level, BlockPos corner) {
@@ -100,7 +102,7 @@ public class ChipPackerItem extends Item {
         chip.set(CircuitsComponents.CHIP_DESIGN.get(), result.design());
         blank.consume(1, player);
         packer.remove(CircuitsComponents.PACKER_CORNER.get());
-        if (!player.getInventory().add(chip)) player.drop(chip, false);
+        if (!player.getInventory().add(chip)) player.drop(chip, false, Prediction.SERVER_ONLY);
         level.playSound(null, player.blockPosition(), SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.PLAYERS, 0.7f, 1.2f);
         tell(player, describe(result.design()));
     }
@@ -124,7 +126,7 @@ public class ChipPackerItem extends Item {
     }
 
     private static void tell(Player player, Component message) {
-        player.displayClientMessage(message, true);
+        player.sendOverlayMessage(message);
     }
 
     private static void fail(Player player, MutableComponent message) {
@@ -136,8 +138,8 @@ public class ChipPackerItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        super.appendHoverText(stack, context, tooltip, flag);
-        tooltip.add(Component.translatable(getDescriptionId() + ".tooltip").withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, display, tooltip, flag);
+        tooltip.accept(Component.translatable(getDescriptionId() + ".tooltip").withStyle(ChatFormatting.GRAY));
     }
 }

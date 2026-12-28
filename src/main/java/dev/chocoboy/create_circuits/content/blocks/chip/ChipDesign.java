@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.block.Block;
@@ -30,7 +31,7 @@ public record ChipDesign(int width, Direction facing, List<Block> palette, List<
             Codec.INT.listOf(4, 4).fieldOf("ports").forGetter(ChipDesign::ports))
         .apply(instance, ChipDesign::new)).validate(ChipDesign::validate);
 
-    public static final StreamCodec<ByteBuf, ChipDesign> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    public static final StreamCodec<ByteBuf, ChipDesign> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
     public ChipDesign {
         palette = List.copyOf(palette);

@@ -77,7 +77,7 @@ public record CircuitBench(GameTestHelper helper, Block circuit, Direction facin
         String name = circuit.getDescriptionId() + " facing " + facing + " with " + when;
         helper.assertValueEqual(signalTo(outputSide()), expected, name + ": output");
         helper.assertValueEqual(helper.getBlockState(CENTER)
-            .getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(CENTER)), expected, name + ": comparator output");
+            .getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(CENTER), Direction.NORTH), expected, name + ": comparator output");
         for (Direction side : Direction.values()) {
             if (side != outputSide()) {
                 helper.assertValueEqual(signalTo(side), 0, name + ": signal to " + side);

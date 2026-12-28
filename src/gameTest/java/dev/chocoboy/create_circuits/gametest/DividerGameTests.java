@@ -4,24 +4,19 @@ import dev.chocoboy.create_circuits.content.blocks.arithmetic.divider.DividerBE;
 import dev.chocoboy.create_circuits.content.blocks.arithmetic.divider.DividerMode;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 import java.util.Set;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class DividerGameTests {
 
     private static DividerBE divider(GameTestHelper helper) {
-        return helper.getBlockEntity(CircuitBench.CENTER);
+        return helper.getBlockEntity(CircuitBench.CENTER, DividerBE.class);
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void dividerSavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.DIVIDER, "divider",
             Set.of("facing", "active", "input_a", "input_b"), Set.of("Output", "Mode"));
@@ -30,7 +25,7 @@ public class DividerGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void dividerSetting(GameTestHelper helper) {
         CircuitBench.place(helper, CircuitsBlocks.DIVIDER.get(), Direction.NORTH);
         helper.assertValueEqual(divider(helper).describeSetting().getString(), "Mode: Quotient", "action bar text");
@@ -40,7 +35,7 @@ public class DividerGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     public static void dividerDivides(GameTestHelper helper) {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.DIVIDER.get(), facing);
@@ -69,7 +64,7 @@ public class DividerGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void dividerSurvivesReloading(GameTestHelper helper) {
         // Facing north, left is east and right is west
         DeviceTests.checkReload(helper, 880, CircuitsBlocks.DIVIDER.get().defaultBlockState(),

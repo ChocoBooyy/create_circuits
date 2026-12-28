@@ -16,13 +16,10 @@ import dev.chocoboy.create_circuits.content.blocks.wire.AbstractWireBlock;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.IntArrayTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
@@ -30,9 +27,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.fml.util.ObfuscationReflectionHelper;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 import java.util.ArrayList;
@@ -40,8 +35,6 @@ import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.IntStream;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class ChipParityGameTests {
 
     /** On its own, some wire tests update every wire in the world mid tick. */
@@ -252,7 +245,7 @@ public class ChipParityGameTests {
             if (state.getBlock() instanceof AbstractWireBlock) {
                 return 16 * level.getSignal(pos(cell), Direction.NORTH) + level.getSignal(pos(cell), Direction.EAST);
             }
-            return state.getBlock() instanceof CircuitBlock ? state.getAnalogOutputSignal(level, pos(cell)) : 0;
+            return state.getBlock() instanceof CircuitBlock ? state.getAnalogOutputSignal(level, pos(cell), Direction.NORTH) : 0;
         }
 
         void start() {
@@ -317,7 +310,7 @@ public class ChipParityGameTests {
             StringBuilder text = new StringBuilder(" ");
             for (int i = 0; i < states.length; i++) if (states[i] != null) text.append(output(i)).append(' ');
             text.append("|");
-            ((ChipBE) level.getBlockEntity(chip)).saveWithoutMetadata(level.registryAccess()).getCompound("State").getList("Cells", Tag.TAG_INT_ARRAY)
+            ((ChipBE) level.getBlockEntity(chip)).saveCustomOnly(level.registryAccess()).getCompoundOrEmpty("State").getListOrEmpty("Cells")
                 .forEach(cell -> text.append(((IntArrayTag) cell).getAsIntArray()[0]).append(' '));
             return text.toString();
         }
@@ -330,7 +323,7 @@ public class ChipParityGameTests {
                     + (isCircuit(states[i]) ? ">" + states[i].getValue(BlockStateProperties.HORIZONTAL_FACING).getOpposite().getName().charAt(0) : "")
                     + "=" + output(i) + (level.getBlockEntity(pos(i)) instanceof Adjustable a ? "(" + a.describeSetting().getString() + ")" : "")).append("  ");
             }
-            text.append('\n').append(((ChipBE) level.getBlockEntity(chip)).saveWithoutMetadata(level.registryAccess()).get("State"));
+            text.append('\n').append(((ChipBE) level.getBlockEntity(chip)).saveCustomOnly(level.registryAccess()).get("State"));
             for (String line : trace.subList(Math.max(0, trace.size() - 30), trace.size())) text.append("\n  ").append(line);
             return text.toString();
         }
@@ -384,22 +377,22 @@ public class ChipParityGameTests {
         return pairs.stream().filter(pair -> !pair.skipped).toList();
     }
 
-    @GameTest(template = "platform", batch = BATCH, timeoutTicks = 50000)
+    @GameTest(batch = BATCH, timeoutTicks = 50000)
     public static void singleCircuitsAndSmallOnes(GameTestHelper helper) {
         compare(helper, 1420, 105, 2, 80, block -> true);
     }
 
-    @GameTest(template = "platform", batch = BATCH, timeoutTicks = 50000)
+    @GameTest(batch = BATCH, timeoutTicks = 50000)
     public static void circuitsWithoutMemory(GameTestHelper helper) {
         compare(helper, 1480, 105, 5, 80, block -> !remembers(block));
     }
 
-    @GameTest(template = "platform", batch = BATCH, timeoutTicks = 50000)
+    @GameTest(batch = BATCH, timeoutTicks = 50000)
     public static void circuitsWithEverything(GameTestHelper helper) {
         compare(helper, 1540, 105, 5, 80, block -> true);
     }
 
-    @GameTest(template = "platform", batch = BATCH, timeoutTicks = 50000)
+    @GameTest(batch = BATCH, timeoutTicks = 50000)
     public static void circuitsWithTimers(GameTestHelper helper) {
         compare(helper, 1600, 105, 4, 80, ChipParityGameTests::remembers);
     }

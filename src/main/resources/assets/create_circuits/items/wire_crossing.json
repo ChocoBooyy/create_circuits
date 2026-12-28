@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "create_circuits:block/wire_crossing_item"
+  }
+}

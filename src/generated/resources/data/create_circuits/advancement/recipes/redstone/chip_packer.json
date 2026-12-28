@@ -1,10 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "create"
-    }
-  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "has_custom_chip": {
@@ -19,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_circuits:chip_packer"
+        "recipes": "create_circuits:chip_packer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

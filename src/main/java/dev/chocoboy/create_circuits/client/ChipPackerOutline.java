@@ -4,16 +4,16 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.chocoboy.create_circuits.content.blocks.chip.ChipPackerItem;
 import dev.chocoboy.create_circuits.content.blocks.chip.ChipPacking;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 public final class ChipPackerOutline {
@@ -26,9 +26,9 @@ public final class ChipPackerOutline {
         NeoForge.EVENT_BUS.addListener(ChipPackerOutline::onRender);
     }
 
-    private static void onRender(RenderLevelStageEvent event) {
+    private static void onRender(SubmitCustomGeometryEvent event) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || minecraft.player == null || minecraft.level == null) return;
+        if (minecraft.player == null || minecraft.level == null) return;
         ItemStack packer = minecraft.player.getMainHandItem();
         if (!(packer.getItem() instanceof ChipPackerItem)) packer = minecraft.player.getOffhandItem();
         if (!(packer.getItem() instanceof ChipPackerItem)) return;
@@ -44,14 +44,14 @@ public final class ChipPackerOutline {
         draw(event, minecraft, box.setMaxY(box.minY + HEIGHT).inflate(0.01), fits);
     }
 
-    private static void draw(RenderLevelStageEvent event, Minecraft minecraft, AABB box, boolean fits) {
+    private static void draw(SubmitCustomGeometryEvent event, Minecraft minecraft, AABB box, boolean fits) {
         PoseStack pose = event.getPoseStack();
-        Vec3 camera = event.getCamera().getPosition();
-        MultiBufferSource.BufferSource buffers = minecraft.renderBuffers().bufferSource();
+        Vec3 camera = event.getLevelRenderState().cameraRenderState.pos;
+        float width = minecraft.gameRenderer.gameRenderState().windowRenderState.appropriateLineWidth;
         pose.pushPose();
         pose.translate(-camera.x, -camera.y, -camera.z);
-        LevelRenderer.renderLineBox(pose, buffers.getBuffer(RenderType.lines()), box, fits ? 0.2f : 1, fits ? 0.9f : 0.3f, fits ? 0.75f : 0.2f, 1);
+        event.getSubmitNodeCollector().submitShapeOutline(pose, Shapes.create(box), RenderTypes.lines(),
+            fits ? ARGB.colorFromFloat(1, 0.2f, 0.9f, 0.75f) : ARGB.colorFromFloat(1, 1, 0.3f, 0.2f), width, false);
         pose.popPose();
-        buffers.endBatch(RenderType.lines());
     }
 }

@@ -1,8 +1,6 @@
 package dev.chocoboy.create_circuits.gametest;
 
 import com.mojang.logging.LogUtils;
-import dev.chocoboy.create_circuits.CreateCircuits;
-import dev.chocoboy.create_circuits.compat.create.CreateCompat;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractSignalBlock;
 import dev.chocoboy.create_circuits.content.blocks.chip.ChipBlock;
 import dev.chocoboy.create_circuits.content.blocks.chip.ChipPackerItem;
@@ -13,27 +11,36 @@ import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
@@ -44,7 +51,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.util.ObfuscationReflectionHelper;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import org.slf4j.Logger;
 
@@ -89,7 +95,7 @@ public final class ClientCheck {
         addStep("chips", ClientCheck::placeChips, ClientCheck::checkChips);
         addStep("chip_packer", minecraft -> {
             lookAtChipCircuit(minecraft, 0);
-            minecraft.player.getInventory().selected = 0;
+            minecraft.player.getInventory().setSelectedSlot(0);
         }, minecraft -> KeyMapping.click(minecraft.options.keyUse.getKey()));
         addStep("chip_selection", minecraft -> lookAtChipCircuit(minecraft, 1), minecraft -> {
             checkCorner(minecraft, true);
@@ -129,27 +135,27 @@ public final class ClientCheck {
 
     private static void tick(Minecraft minecraft) {
         if (!titleSeen) {
-            if (minecraft.getOverlay() != null) return;
-            if (minecraft.screen instanceof AccessibilityOnboardingScreen) {
+            if (minecraft.gui.overlay() != null) return;
+            if (minecraft.gui.screen() instanceof AccessibilityOnboardingScreen) {
                 minecraft.options.onboardAccessibility = false;
-                minecraft.setScreen(new TitleScreen());
-            } else if (minecraft.screen instanceof TitleScreen title) {
+                minecraft.gui.setScreen(new TitleScreen());
+            } else if (minecraft.gui.screen() instanceof TitleScreen title) {
                 titleSeen = true;
                 LOGGER.info("CLIENT CHECK: title screen reached");
-                checkModelsAndTooltips(minecraft);
                 minecraft.options.pauseOnLostFocus = false;
                 minecraft.createWorldOpenFlows().createFreshLevel("client_check",
-                    new LevelSettings("client_check", GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
-                        new GameRules(), WorldDataConfiguration.DEFAULT),
+                    new LevelSettings("client_check", GameType.CREATIVE,
+                        new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true, WorldDataConfiguration.DEFAULT),
                     new WorldOptions(0, false, false),
-                    registries -> registries.registryOrThrow(Registries.WORLD_PRESET)
-                        .getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), title);
+                    registries -> registries.lookupOrThrow(Registries.WORLD_PRESET)
+                        .getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), title);
             }
             return;
         }
         if (minecraft.player == null || minecraft.level == null) return;
         ticksInWorld++;
         if (ticksInWorld == 40) {
+            checkModelsAndTooltips(minecraft);
             origin = minecraft.player.blockPosition().offset(-3 * CircuitsBlocks.getAllBlocks().size() / 2, 0, -24);
             ServerLevel server = minecraft.getSingleplayerServer().overworld();
             minecraft.getSingleplayerServer().execute(() -> {
@@ -162,8 +168,8 @@ public final class ClientCheck {
         } else if (ticksInWorld == 100) {
             checkSyncedOutputs(minecraft);
             EXTRA_CHECKS.forEach(Runnable::run);
-            minecraft.options.hideGui = true;
-            minecraft.setScreen(null);
+            hideHud(minecraft, true);
+            minecraft.gui.setScreen(null);
         } else if (ticksInWorld == 110) {
             screenshot(minecraft, "circuits");
         } else if (ticksInWorld >= FIRST_STEP && ticksInWorld < FIRST_STEP + STEPS.size() * STEP_LENGTH) {
@@ -183,33 +189,51 @@ public final class ClientCheck {
         }
     }
 
-    private static void screenshot(Minecraft minecraft, String name) {
-        Screenshot.grab(minecraft.gameDirectory, name + ".png", minecraft.getMainRenderTarget(), message -> {});
+    private static void hideHud(Minecraft minecraft, boolean hidden) {
+        if (minecraft.gui.hud.isHidden() != hidden) minecraft.gui.hud.toggle();
     }
 
-    private static List<DeferredBlock<?>> allBlocks() {
-        List<DeferredBlock<?>> blocks = new ArrayList<>(CircuitsBlocks.getAllBlocks());
-        if (CreateCircuits.isCreateLoaded()) blocks.addAll(CreateCompat.getBlocks());
-        return blocks;
+    private static void screenshot(Minecraft minecraft, String name) {
+        Screenshot.grab(minecraft.gameDirectory, name + ".png", minecraft.gameRenderer.mainRenderTarget(), 1, message -> {});
     }
 
     private static void checkModelsAndTooltips(Minecraft minecraft) {
         var models = minecraft.getModelManager();
-        for (var circuit : allBlocks()) {
+        for (var circuit : CircuitsBlocks.getAllBlocks()) {
             ItemStack stack = circuit.toStack();
             for (var state : circuit.get().getStateDefinition().getPossibleStates()) {
-                check(models.getBlockModelShaper().getBlockModel(state) != models.getMissingModel(), "missing model for " + state);
-                check(models.getBlockModelShaper().getBlockModel(state).getRenderTypes(state, RandomSource.create(), ModelData.EMPTY)
-                    .contains(RenderType.cutoutMipped()), "wrong layer for " + state);
+                BlockStateModel model = models.getBlockStateModelSet().get(state);
+                check(model != models.getBlockStateModelSet().missingModel(), "missing model for " + state);
+                List<BakedQuad> quads = quads(minecraft, BlockPos.ZERO, state);
+                check(!quads.isEmpty() && quads.stream().noneMatch(quad -> isMissing(quad.materialInfo().sprite())), "missing texture for " + state);
+                check(quads.stream().noneMatch(quad -> quad.materialInfo().layer() == ChunkSectionLayer.TRANSLUCENT), "wrong layer for " + state);
             }
-            check(minecraft.getItemRenderer().getModel(stack, null, null, 0) != models.getMissingModel(), "missing item model for " + stack);
-            check(I18n.exists(stack.getDescriptionId()), "no name for " + stack);
-            check(I18n.exists(stack.getDescriptionId() + ".tooltip"), "no tooltip text for " + stack);
+            ItemStackRenderState item = new ItemStackRenderState();
+            minecraft.getItemModelResolver().updateForTopItem(item, stack, ItemDisplayContext.GUI, null, null, 0);
+            check(!item.isEmpty() && !isMissing(item.pickParticleMaterial(RandomSource.create()).sprite()), "missing item model for " + stack);
+            check(Language.getInstance().has(stack.getItem().getDescriptionId()), "no name for " + stack);
+            check(Language.getInstance().has(stack.getItem().getDescriptionId() + ".tooltip"), "no tooltip text for " + stack);
             List<Component> lines = stack.getTooltipLines(Item.TooltipContext.EMPTY, null, TooltipFlag.NORMAL);
-            String expected = I18n.get(stack.getDescriptionId() + ".tooltip");
+            String expected = I18n.get(stack.getItem().getDescriptionId() + ".tooltip");
             check(lines.stream().filter(line -> line.getString().equals(expected)).count() == 1, "tooltip not shown once: " + lines);
             LOGGER.info("CLIENT CHECK: {} | {}", lines.getFirst().getString(), expected);
         }
+    }
+
+    private static boolean isMissing(TextureAtlasSprite sprite) {
+        return sprite.contents().name().equals(MissingTextureAtlasSprite.getLocation());
+    }
+
+    private static List<BakedQuad> quads(Minecraft minecraft, BlockPos pos, BlockState state) {
+        BlockAndTintGetter level = minecraft.level == null ? BlockAndTintGetter.EMPTY : minecraft.level;
+        List<BlockStateModelPart> parts = new ArrayList<>();
+        minecraft.getModelManager().getBlockStateModelSet().get(state).collectParts(level, pos, state, RandomSource.create(), parts);
+        List<BakedQuad> quads = new ArrayList<>();
+        for (BlockStateModelPart part : parts) {
+            quads.addAll(part.getQuads(null));
+            for (Direction side : Direction.values()) quads.addAll(part.getQuads(side));
+        }
+        return quads;
     }
 
     private static void placeCircuits(ServerLevel level) {
@@ -238,8 +262,8 @@ public final class ClientCheck {
             BlockPos circuitPos = pos;
             // Block entities must be read on the thread of their level
             int onServer = server.getServer().submit(() ->
-                server.getBlockState(circuitPos).getAnalogOutputSignal(server, circuitPos)).join();
-            int onClient = state.getAnalogOutputSignal(minecraft.level, pos);
+                server.getBlockState(circuitPos).getAnalogOutputSignal(server, circuitPos, Direction.NORTH)).join();
+            int onClient = state.getAnalogOutputSignal(minecraft.level, pos, Direction.NORTH);
             check(onServer == onClient, circuit.getId() + " outputs " + onServer + " but the client has " + onClient);
             if (onClient > 0) lit++;
             pos = pos.east(3);
@@ -255,8 +279,8 @@ public final class ClientCheck {
 
     private static void view(Minecraft minecraft, Vec3 feet, Vec3 target) {
         var player = minecraft.player;
-        minecraft.setScreen(null);
-        minecraft.options.hideGui = false;
+        minecraft.gui.setScreen(null);
+        hideHud(minecraft, false);
         player.getAbilities().flying = true;
         player.onUpdateAbilities();
         player.setDeltaMovement(Vec3.ZERO);
@@ -315,7 +339,7 @@ public final class ClientCheck {
     }
 
     private static void checkActionBar(Minecraft minecraft, String expected) {
-        Component shown = ObfuscationReflectionHelper.getPrivateValue(Gui.class, minecraft.gui, "overlayMessageString");
+        Component shown = ObfuscationReflectionHelper.getPrivateValue(Hud.class, minecraft.gui.hud, "overlayMessageString");
         check(shown != null && shown.getString().equals(expected), "the action bar shows " + shown);
     }
 
@@ -348,10 +372,8 @@ public final class ClientCheck {
         BlockPos pos = subtractor();
         var state = minecraft.level.getBlockState(pos);
         check(state.getValue(AbstractSignalBlock.INPUT_A) && state.getValue(AbstractSignalBlock.INPUT_B), "an input of the subtractor is off");
-        var model = minecraft.getBlockRenderer().getBlockModel(state);
-        var data = model.getModelData(minecraft.level, pos, state, ModelData.EMPTY);
-        boolean shown = model.getQuads(state, null, RandomSource.create(), data, null).stream()
-            .anyMatch(quad -> quad.getSprite().contents().name().getPath().endsWith("subtractor_10"));
+        boolean shown = quads(minecraft, pos, state).stream()
+            .anyMatch(quad -> quad.materialInfo().sprite().contents().name().getPath().endsWith("subtractor_10"));
         check(shown == lit, "the light of the subtractor is " + (shown ? "on" : "off"));
     }
 

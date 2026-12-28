@@ -2,10 +2,10 @@ package dev.chocoboy.create_circuits.content.blocks.base;
 
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public abstract class AbstractEdgeTriggeredBE extends AbstractDeviceBE {
 
@@ -26,7 +26,7 @@ public abstract class AbstractEdgeTriggeredBE extends AbstractDeviceBE {
 
     @Override
     public void onNeighborChanged() {
-        if (level == null || level.isClientSide) return;
+        if (level == null || level.isClientSide()) return;
         SignalInputs inputs = updateInputs();
         onInputs(inputs, rememberInput(inputs));
     }
@@ -47,14 +47,14 @@ public abstract class AbstractEdgeTriggeredBE extends AbstractDeviceBE {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.saveAdditional(compound, registries);
-        compound.putBoolean(WAS_ON, wasOn);
+    protected void saveAdditional(ValueOutput data) {
+        super.saveAdditional(data);
+        data.putBoolean(WAS_ON, wasOn);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.loadAdditional(compound, registries);
-        wasOn = compound.getBoolean(WAS_ON);
+    protected void loadAdditional(ValueInput data) {
+        super.loadAdditional(data);
+        wasOn = data.getBooleanOr(WAS_ON, false);
     }
 }

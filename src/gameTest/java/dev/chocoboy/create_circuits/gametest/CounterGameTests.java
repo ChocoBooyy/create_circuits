@@ -2,25 +2,20 @@ package dev.chocoboy.create_circuits.gametest;
 
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.Set;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class CounterGameTests {
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void counterSavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.COUNTER, "counter", Set.of("facing", "active", "input_a", "input_b"), Set.of("Output", "WasOn"));
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void counterCountsWrapsAndResets(GameTestHelper helper) {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.COUNTER.get(), facing);
@@ -52,7 +47,7 @@ public class CounterGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void counterPlacedNextToASignal(GameTestHelper helper) {
         CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.COUNTER.get(), Direction.NORTH);
         helper.setBlock(CircuitBench.CENTER, Blocks.AIR);
@@ -62,7 +57,7 @@ public class CounterGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void counterSurvivesReloading(GameTestHelper helper) {
         DeviceTests.checkReload(helper, 280, CircuitsBlocks.COUNTER.get().defaultBlockState(),
             (chunk, pos) -> {

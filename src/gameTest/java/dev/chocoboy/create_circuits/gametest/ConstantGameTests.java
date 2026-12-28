@@ -4,30 +4,25 @@ import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBlock;
 import dev.chocoboy.create_circuits.content.blocks.values.constant.ConstantBE;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.Set;
 import java.util.stream.IntStream;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class ConstantGameTests {
 
     private static ConstantBE constant(GameTestHelper helper) {
-        return helper.getBlockEntity(CircuitBench.CENTER);
+        return helper.getBlockEntity(CircuitBench.CENTER, ConstantBE.class);
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void constantSavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.CONSTANT, "constant",
             Set.of("facing", "active"), Set.of("Output", "Value"));
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void constantSetting(GameTestHelper helper) {
         CircuitBench.place(helper, CircuitsBlocks.CONSTANT.get(), Direction.NORTH);
         DeviceTests.checkSetting(helper, IntStream.rangeClosed(0, 15).boxed().toList(), 15, () -> constant(helper).getValue());
@@ -35,7 +30,7 @@ public class ConstantGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void constantOutputsItsValue(GameTestHelper helper) {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.CONSTANT.get(), facing);
@@ -56,12 +51,12 @@ public class ConstantGameTests {
     }
 
     /** 0 is also what a missing number loads as. */
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void constantZeroSurvivesReloading(GameTestHelper helper) {
         checkReload(helper, 760, 0);
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void constantSurvivesReloading(GameTestHelper helper) {
         checkReload(helper, 820, 6);
     }

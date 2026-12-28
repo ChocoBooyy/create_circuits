@@ -4,9 +4,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.util.RandomSource;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -357,21 +356,21 @@ final class ChipSimulation {
     }
 
     boolean load(CompoundTag tag, int[] signals) {
-        ListTag saved = tag.getList(CELLS, Tag.TAG_INT_ARRAY);
+        ListTag saved = tag.getListOrEmpty(CELLS);
         if (saved.size() != design.size()) return false;
         System.arraycopy(signals, 0, inputs, 0, inputs.length);
         int next = 0;
         for (ChipCell cell : cells) {
             if (cell == null) continue;
-            int[] data = saved.getIntArray(next++);
+            int[] data = saved.getIntArray(next++).orElse(new int[0]);
             cell.placed = true;
             cell.load(data.length < 3 ? Arrays.copyOf(data, 3) : data);
             if (cell instanceof ChipWireCell wire) changedWires.add(wire);
         }
-        for (int index : tag.getIntArray(HELD)) {
+        for (int index : tag.getIntArray(HELD).orElse(new int[0])) {
             if (index >= 0 && index < cells.length && cells[index] != null) held.put(cells[index], now - 1);
         }
-        int[] savedTicks = tag.getIntArray(TICKS);
+        int[] savedTicks = tag.getIntArray(TICKS).orElse(new int[0]);
         for (int i = 0; i + 1 < savedTicks.length && ticks.size() < cells.length; i += 2) {
             int index = savedTicks[i];
             if (index >= 0 && index < cells.length && cells[index] != null) {

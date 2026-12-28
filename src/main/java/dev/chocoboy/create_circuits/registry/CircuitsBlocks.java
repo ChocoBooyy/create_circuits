@@ -33,7 +33,7 @@ import dev.chocoboy.create_circuits.content.blocks.values.constant.ConstantBlock
 import dev.chocoboy.create_circuits.content.blocks.values.randomizer.RandomizerBlock;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
@@ -83,7 +83,7 @@ public final class CircuitsBlocks {
     public static final DeferredBlock<ChipBlock> CUSTOM_CHIP = register("custom_chip", ChipBlock::new, ChipItem::new);
 
     public static final DeferredItem<ChipPackerItem> CHIP_PACKER =
-        ITEMS.registerItem("chip_packer", ChipPackerItem::new, new Item.Properties().stacksTo(1));
+        ITEMS.registerItem("chip_packer", ChipPackerItem::new, properties -> properties.stacksTo(1));
 
     private CircuitsBlocks() {}
 
@@ -91,7 +91,7 @@ public final class CircuitsBlocks {
         return BlockBehaviour.Properties.of()
             .mapColor(MapColor.METAL)
             .strength(1.5f, 6.0f)
-            .sound(SoundType.METAL)
+            .sound(BlockSoundSets.METAL)
             .noOcclusion()
             .requiresCorrectToolForDrops();
     }
@@ -103,8 +103,8 @@ public final class CircuitsBlocks {
 
     private static <T extends Block> DeferredBlock<T> register(
             String name, Function<BlockBehaviour.Properties, T> factory, BiFunction<Block, Item.Properties, Item> itemFactory) {
-        DeferredBlock<T> block = BLOCKS.register(name, () -> factory.apply(properties()));
-        ITEMS.register(name, () -> itemFactory.apply(block.get(), new Item.Properties()));
+        DeferredBlock<T> block = BLOCKS.registerBlock(name, factory, CircuitsBlocks::properties);
+        ITEMS.registerItem(name, properties -> itemFactory.apply(block.get(), properties.useBlockDescriptionPrefix()));
         ALL_BLOCKS.add(block);
         return block;
     }

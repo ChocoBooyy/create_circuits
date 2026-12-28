@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_circuits:xnor_gate"
+        "recipes": "create_circuits:xnor_gate"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -9,9 +9,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public abstract class AbstractWireBlock extends Block implements EntityBlock, CircuitBlock {
 
@@ -42,7 +43,7 @@ public abstract class AbstractWireBlock extends Block implements EntityBlock, Ci
     }
 
     @Override
-    public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos, @Nullable Direction direction) {
+    public boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter level, BlockPos pos, @Nullable Direction direction) {
         return direction != null && direction.getAxis().isHorizontal();
     }
 
@@ -52,7 +53,8 @@ public abstract class AbstractWireBlock extends Block implements EntityBlock, Ci
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean moving) {
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
+                                   @Nullable Orientation orientation, boolean moving) {
         refresh(state, level, pos);
     }
 
@@ -62,11 +64,9 @@ public abstract class AbstractWireBlock extends Block implements EntityBlock, Ci
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-        super.onRemove(state, level, pos, newState, moving);
-        if (newState.is(this) || !(level instanceof ServerLevel server)) return;
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moving) {
         for (Direction side : Direction.Plane.HORIZONTAL) {
-            WireNetworks.onChanged(server, pos.relative(side));
+            WireNetworks.onChanged(level, pos.relative(side));
         }
     }
 

@@ -8,7 +8,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
 displayURL="${mod_display_url}"
-logoFile="assets/create_circuits/logo/logo.png"
+iconFile="assets/create_circuits/logo/logo.png"
 description='''${mod_description}'''
 
 [[dependencies."${mod_id}"]]
@@ -24,14 +24,3 @@ type="required"
 versionRange="${minecraft_version_range}"
 ordering="AFTER"
 side="BOTH"
-
-[[dependencies."${mod_id}"]]
-modId="create"
-type="optional"
-versionRange="[6.0.9,)"
-ordering="AFTER"
-side="BOTH"
-
-[[mixins]]
-config="create_circuits.create.mixins.json"
-requiredMods=["create"]

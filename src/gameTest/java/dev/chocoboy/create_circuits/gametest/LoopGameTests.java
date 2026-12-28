@@ -3,7 +3,6 @@ package dev.chocoboy.create_circuits.gametest;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -11,14 +10,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 import java.util.function.IntSupplier;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class LoopGameTests {
 
     private static final BlockPos CENTER = CircuitBench.CENTER;
@@ -57,7 +52,7 @@ public class LoopGameTests {
 
     private static int output(GameTestHelper helper, BlockPos pos) {
         ServerLevel level = helper.getLevel();
-        return helper.getBlockState(pos).getAnalogOutputSignal(level, helper.absolutePos(pos));
+        return helper.getBlockState(pos).getAnalogOutputSignal(level, helper.absolutePos(pos), Direction.NORTH);
     }
 
     private static void placeDust(GameTestHelper helper, BlockPos... path) {
@@ -71,7 +66,7 @@ public class LoopGameTests {
         return ChipTests.facing(block, Direction.NORTH);
     }
 
-    @GameTest(template = "platform", batch = LoopGameTests.BATCH, timeoutTicks = 200)
+    @GameTest(batch = LoopGameTests.BATCH, timeoutTicks = 200)
     public static void notGateInADustLoop(GameTestHelper helper) {
         ChipTests.clear(helper);
         Watch watch = new Watch(helper, () -> output(helper, CENTER));
@@ -95,7 +90,7 @@ public class LoopGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", batch = LoopGameTests.BATCH, timeoutTicks = 200)
+    @GameTest(batch = LoopGameTests.BATCH, timeoutTicks = 200)
     public static void gatesNextToEachOther(GameTestHelper helper) {
         ChipTests.clear(helper);
         Watch watch = new Watch(helper, () -> output(helper, CENTER));
@@ -116,7 +111,7 @@ public class LoopGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", batch = LoopGameTests.BATCH, timeoutTicks = 200)
+    @GameTest(batch = LoopGameTests.BATCH, timeoutTicks = 200)
     public static void selectorInADustLoop(GameTestHelper helper) {
         ChipTests.clear(helper);
         Watch watch = new Watch(helper, () -> output(helper, CENTER));
@@ -131,7 +126,7 @@ public class LoopGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", batch = LoopGameTests.BATCH, timeoutTicks = 200)
+    @GameTest(batch = LoopGameTests.BATCH, timeoutTicks = 200)
     public static void chipInADustLoop(GameTestHelper helper) {
         ItemStack chip = ChipTests.nand(helper);
         ChipTests.place(helper, chip, Direction.NORTH);
@@ -149,7 +144,7 @@ public class LoopGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", batch = LoopGameTests.BATCH, timeoutTicks = 200)
+    @GameTest(batch = LoopGameTests.BATCH, timeoutTicks = 200)
     public static void loopInsideAChip(GameTestHelper helper) {
         ChipTests.clear(helper);
         BlockPos xor = new BlockPos(2, 1, 1);
@@ -170,7 +165,7 @@ public class LoopGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void loopSurvivesReloading(GameTestHelper helper) {
         ReloadedChunk chunk = new ReloadedChunk(helper, 1780);
         BlockPos xor = chunk.pos(8, 8);
@@ -198,7 +193,7 @@ public class LoopGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", batch = LoopGameTests.BATCH, timeoutTicks = 200)
+    @GameTest(batch = LoopGameTests.BATCH, timeoutTicks = 200)
     public static void outputThroughASolidBlock(GameTestHelper helper) {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             for (Block gate : List.of(CircuitsBlocks.NOT_GATE.get(), CircuitsBlocks.OR_GATE.get(), CircuitsBlocks.ADDER.get())) {
@@ -238,14 +233,14 @@ public class LoopGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", batch = LoopGameTests.BATCH, timeoutTicks = 200)
+    @GameTest(batch = LoopGameTests.BATCH, timeoutTicks = 200)
     public static void pistonBehindASolidBlock(GameTestHelper helper) {
         ChipTests.clear(helper);
         helper.setBlock(CENTER.north(), facingNorth(CircuitsBlocks.NOT_GATE.get()));
         checkPistonBehindASolidBlock(helper);
     }
 
-    @GameTest(template = "platform", batch = LoopGameTests.BATCH, timeoutTicks = 200)
+    @GameTest(batch = LoopGameTests.BATCH, timeoutTicks = 200)
     public static void pistonBehindASolidBlockAtAChip(GameTestHelper helper) {
         ItemStack chip = ChipTests.single(helper, CircuitsBlocks.NOT_GATE.get());
         ChipTests.clear(helper);

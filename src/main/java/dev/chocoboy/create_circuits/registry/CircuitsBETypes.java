@@ -136,9 +136,7 @@ public final class CircuitsBETypes {
             Factory<T> factory, DeferredBlock<?> block) {
         DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> type =
             DeferredHolder.create(Registries.BLOCK_ENTITY_TYPE, block.getId());
-        TYPES.register(block.getId().getPath(), () -> BlockEntityType.Builder
-            .of((pos, state) -> factory.create(type.get(), pos, state), block.get())
-            .build(null));
+        TYPES.register(block.getId().getPath(), () -> new BlockEntityType<>((pos, state) -> factory.create(type.get(), pos, state), block.get()));
         return type;
     }
 

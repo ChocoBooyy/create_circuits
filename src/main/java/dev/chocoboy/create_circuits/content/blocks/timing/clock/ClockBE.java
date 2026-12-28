@@ -4,12 +4,12 @@ import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractDeviceBE;
 import dev.chocoboy.create_circuits.content.blocks.base.Adjustable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.List;
 
@@ -81,15 +81,15 @@ public class ClockBE extends AbstractDeviceBE implements Adjustable {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.saveAdditional(compound, registries);
-        compound.putInt(PERIOD, period);
+    protected void saveAdditional(ValueOutput data) {
+        super.saveAdditional(data);
+        data.putInt(PERIOD, period);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.loadAdditional(compound, registries);
-        int saved = compound.getInt(PERIOD);
+    protected void loadAdditional(ValueInput data) {
+        super.loadAdditional(data);
+        int saved = data.getIntOr(PERIOD, 0);
         period = PERIODS.contains(saved) ? saved : DEFAULT_PERIOD;
     }
 }

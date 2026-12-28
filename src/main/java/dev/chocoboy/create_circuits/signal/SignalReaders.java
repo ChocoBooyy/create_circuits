@@ -3,7 +3,6 @@ package dev.chocoboy.create_circuits.signal;
 import dev.chocoboy.create_circuits.util.DirectionHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -41,11 +40,11 @@ public final class SignalReaders {
         int weak = level.getSignal(neighborPos, side);
         int direct = level.getDirectSignal(neighborPos, side);
         int analog = neighborState.hasAnalogOutputSignal()
-                ? neighborState.getAnalogOutputSignal(level, neighborPos)
+                ? neighborState.getAnalogOutputSignal(level, neighborPos, side)
                 : 0;
 
         int max = Math.max(Math.max(weak, direct), analog);
-        return Mth.clamp(Math.max(max, readExtraSources(level, neighborPos)), 0, 15);
+        return Math.clamp(Math.max(max, readExtraSources(level, neighborPos)), 0, 15);
     }
 
     public static int readExtraSources(Level level, BlockPos pos) {
@@ -53,6 +52,6 @@ public final class SignalReaders {
         for (SignalSource source : EXTRA_SOURCES) {
             max = Math.max(max, source.getSignal(level, pos));
         }
-        return Mth.clamp(max, 0, 15);
+        return Math.clamp(max, 0, 15);
     }
 }

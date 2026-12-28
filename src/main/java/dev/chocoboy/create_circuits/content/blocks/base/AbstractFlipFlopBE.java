@@ -1,10 +1,10 @@
 package dev.chocoboy.create_circuits.content.blocks.base;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public abstract class AbstractFlipFlopBE extends SyncedBlockEntity {
 
@@ -24,7 +24,7 @@ public abstract class AbstractFlipFlopBE extends SyncedBlockEntity {
         if (next != output) {
             output = next;
             setChanged();
-            if (level != null && !level.isClientSide) {
+            if (level != null && !level.isClientSide()) {
                 BlockState state = getBlockState();
                 level.updateNeighborsAt(worldPosition, state.getBlock());
                 CircuitBlock.updateBehindOutput(level, worldPosition, state);
@@ -37,14 +37,14 @@ public abstract class AbstractFlipFlopBE extends SyncedBlockEntity {
     public abstract void onNeighborChanged();
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        compound.putInt("Output", output);
-        super.saveAdditional(compound, registries);
+    protected void saveAdditional(ValueOutput data) {
+        data.putInt("Output", output);
+        super.saveAdditional(data);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        output = compound.getInt("Output");
-        super.loadAdditional(compound, registries);
+    protected void loadAdditional(ValueInput data) {
+        output = data.getIntOr("Output", 0);
+        super.loadAdditional(data);
     }
 }

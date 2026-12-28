@@ -2,25 +2,20 @@ package dev.chocoboy.create_circuits.gametest;
 
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.Set;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class MemoryCellGameTests {
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void cellSavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.MEMORY_CELL, "memory_cell", Set.of("facing", "active", "input_a", "input_b"), Set.of("Output", "WasOn"));
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void cellStoresOnAPulse(GameTestHelper helper) {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.MEMORY_CELL.get(), facing);
@@ -45,7 +40,7 @@ public class MemoryCellGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void cellPlacedNextToASignal(GameTestHelper helper) {
         CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.MEMORY_CELL.get(), Direction.NORTH);
         helper.setBlock(CircuitBench.CENTER, Blocks.AIR);
@@ -56,7 +51,7 @@ public class MemoryCellGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void cellSurvivesReloading(GameTestHelper helper) {
         // Facing north, the value is in the east and the pulse in the west
         DeviceTests.checkReload(helper, 1000, CircuitsBlocks.MEMORY_CELL.get().defaultBlockState(),

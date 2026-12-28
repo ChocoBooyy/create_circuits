@@ -2,25 +2,20 @@ package dev.chocoboy.create_circuits.gametest;
 
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.Set;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class SelectorGameTests {
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void selectorSavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.SELECTOR, "selector", Set.of("facing", "active", "input_a", "input_b", "input_control"), Set.of("Output"));
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void selectorPassesOneInput(GameTestHelper helper) {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.SELECTOR.get(), facing);
@@ -41,7 +36,7 @@ public class SelectorGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void selectorPlacedNextToSignals(GameTestHelper helper) {
         CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.SELECTOR.get(), Direction.NORTH);
         helper.setBlock(CircuitBench.CENTER, Blocks.AIR);
@@ -53,7 +48,7 @@ public class SelectorGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void selectorSurvivesReloading(GameTestHelper helper) {
         DeviceTests.checkReload(helper, 1060, CircuitsBlocks.SELECTOR.get().defaultBlockState(),
             (chunk, pos) -> {

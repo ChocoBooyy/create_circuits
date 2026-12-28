@@ -13,13 +13,13 @@ import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -36,16 +36,12 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class ChipGameTests {
 
     private static final BlockPos CENTER = CircuitBench.CENTER;
@@ -61,17 +57,17 @@ public class ChipGameTests {
         return chip;
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void savedNamesAreStable(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.CUSTOM_CHIP, "custom_chip",
             Set.of("facing", "back", "left", "front", "right"), Set.of());
         ChipTests.place(helper, ChipTests.nand(helper), Direction.NORTH);
-        helper.assertValueEqual(helper.getBlockEntity(CENTER).saveWithoutMetadata(helper.getLevel().registryAccess()).getAllKeys(),
+        helper.assertValueEqual(helper.getBlockEntity(CENTER, ChipBE.class).saveCustomOnly(helper.getLevel().registryAccess()).keySet(),
             Set.of("Design", "Signals", "State"), "saved keys of a packed chip");
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void packedCircuitWorksInEveryDirection(GameTestHelper helper) {
         ItemStack chip = ChipTests.nand(helper);
         helper.assertBlockPresent(CircuitsBlocks.AND_GATE.get(), new BlockPos(2, 1, 1));
@@ -94,7 +90,7 @@ public class ChipGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void turningReadsTheNewInputs(GameTestHelper helper) {
         ChipTests.place(helper, ChipTests.nand(helper), Direction.NORTH);
         CircuitBench bench = bench(helper, Direction.NORTH);
@@ -107,7 +103,7 @@ public class ChipGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void refusesWhatCannotBePacked(GameTestHelper helper) {
         ChipTests.clear(helper);
         BlockPos a = new BlockPos(1, 1, 1);
@@ -133,7 +129,7 @@ public class ChipGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void refusesTwoSignalsOnOneSide(GameTestHelper helper) {
         ChipTests.clear(helper);
         BlockPos west = new BlockPos(1, 1, 2);
@@ -153,7 +149,7 @@ public class ChipGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void wiresBecomeInputsOrOutputs(GameTestHelper helper) {
         ChipTests.clear(helper);
         helper.setBlock(CENTER, WIRE);
@@ -180,7 +176,7 @@ public class ChipGameTests {
         player.gameMode.changeGameModeForPlayer(mode);
         player.getInventory().clearContent();
         player.setYRot(180);
-        player.moveTo(helper.absoluteVec(new Vec3(2.5, 2, 4.5)));
+        player.snapTo(helper.absoluteVec(new Vec3(2.5, 2, 4.5)));
         player.setItemInHand(InteractionHand.MAIN_HAND, CircuitsBlocks.CHIP_PACKER.toStack());
         for (int i = 0; i < inventory.length; i++) player.getInventory().setItem(9 + i, inventory[i]);
         return player;
@@ -199,10 +195,10 @@ public class ChipGameTests {
     }
 
     private static List<ItemStack> packedIn(ServerPlayer player) {
-        return player.getInventory().items.stream().filter(stack -> stack.has(CircuitsComponents.CHIP_DESIGN.get())).toList();
+        return player.getInventory().getNonEquipmentItems().stream().filter(stack -> stack.has(CircuitsComponents.CHIP_DESIGN.get())).toList();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void packerFillsABlankChip(GameTestHelper helper) {
         ChipDesign expected = ChipTests.nand(helper).get(CircuitsComponents.CHIP_DESIGN.get());
         BlockPos first = new BlockPos(2, 1, 1);
@@ -227,12 +223,12 @@ public class ChipGameTests {
         ChipDesign design = chip.get(CircuitsComponents.CHIP_DESIGN.get());
         helper.assertValueEqual(design.size(), expected.size(), "blocks inside");
         helper.assertValueEqual(design.facing(), Direction.NORTH, "side of the player");
-        helper.assertValueEqual(player.getInventory().items.stream().filter(stack -> stack.is(CircuitsBlocks.CUSTOM_CHIP.asItem()))
+        helper.assertValueEqual(player.getInventory().getNonEquipmentItems().stream().filter(stack -> stack.is(CircuitsBlocks.CUSTOM_CHIP.asItem()))
             .mapToInt(ItemStack::getCount).sum(), 3, "chips in total");
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void packerNeedsABlankChip(GameTestHelper helper) {
         ItemStack packed = ChipTests.nand(helper);
         BlockPos first = new BlockPos(2, 1, 1);
@@ -250,7 +246,7 @@ public class ChipGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void packerStartsOverWhenTooFar(GameTestHelper helper) {
         ServerPlayer player = player(helper, GameType.SURVIVAL, CircuitsBlocks.CUSTOM_CHIP.toStack());
         ChipTests.clear(helper);
@@ -263,7 +259,7 @@ public class ChipGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void blankChipsCopyAPackedOne(GameTestHelper helper) {
         ItemStack packed = withComponents(helper);
         ItemStack blank = CircuitsBlocks.CUSTOM_CHIP.toStack();
@@ -280,34 +276,34 @@ public class ChipGameTests {
     private static ItemStack craft(GameTestHelper helper, ItemStack... grid) {
         var level = helper.getLevel();
         CraftingInput input = CraftingInput.of(2, 2, List.of(grid));
-        return level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level)
-            .map(recipe -> recipe.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
+        return level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, level)
+            .map(recipe -> recipe.value().assemble(input)).orElse(ItemStack.EMPTY);
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void minedChipsKeepTheCircuit(GameTestHelper helper) {
         ItemStack chip = withComponents(helper);
         ChipTests.place(helper, chip, Direction.EAST);
         BlockPos pos = helper.absolutePos(CENTER);
-        helper.assertValueEqual(((ChipBE) helper.getBlockEntity(CENTER)).getName().getString(), "My NAND", "name of the block");
+        helper.assertValueEqual(helper.getBlockEntity(CENTER, ChipBE.class).getName().getString(), "My NAND", "name of the block");
         ServerPlayer player = player(helper, GameType.SURVIVAL);
-        ItemStack picked = helper.getBlockState(CENTER).getCloneItemStack(
-            new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false), helper.getLevel(), pos, player);
+        ItemStack picked = helper.getBlockState(CENTER).getCloneItemStack(pos, helper.getLevel(), true, player);
         helper.assertTrue(ItemStack.isSameItemSameComponents(picked, chip), "picked " + picked.getComponentsPatch());
 
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WOODEN_PICKAXE));
         helper.assertTrue(player.gameMode.destroyBlock(pos), "not mined");
-        List<ItemEntity> drops = helper.getEntities(EntityType.ITEM);
+        List<ItemEntity> drops = helper.getEntities(EntityTypes.ITEM);
         helper.assertValueEqual(drops.size(), 1, "drops");
         helper.assertTrue(ItemStack.isSameItemSameComponents(drops.getFirst().getItem(), chip), "dropped " + drops.getFirst().getItem().getComponentsPatch());
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void itemsAreSavedAndSent(GameTestHelper helper) {
         ItemStack chip = withComponents(helper);
         var registries = helper.getLevel().registryAccess();
-        ItemStack loaded = ItemStack.parse(registries, chip.save(registries)).orElseThrow();
+        var ops = registries.createSerializationContext(NbtOps.INSTANCE);
+        ItemStack loaded = ItemStack.CODEC.parse(ops, ItemStack.CODEC.encodeStart(ops, chip).getOrThrow()).getOrThrow();
         helper.assertTrue(ItemStack.isSameItemSameComponents(loaded, chip), "different after saving");
         RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), registries);
         ItemStack.STREAM_CODEC.encode(buffer, chip);
@@ -315,7 +311,7 @@ public class ChipGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void valuesSurviveReloading(GameTestHelper helper) {
         ItemStack chip = ChipTests.single(helper, CircuitsBlocks.COUNTER.get());
         DeviceTests.checkReload(helper, 1300, Blocks.AIR.defaultBlockState(), (chunk, pos) -> {
@@ -372,23 +368,23 @@ public class ChipGameTests {
         chunk.set(real.north(), source.defaultBlockState());
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void delayGoesOnAfterReloading(GameTestHelper helper) {
         checkDelayAfterReloading(helper, 1360, 5);
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void shortRestOfADelayAfterReloading(GameTestHelper helper) {
         checkDelayAfterReloading(helper, 1660, 17);
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void longRestOfADelayAfterReloading(GameTestHelper helper) {
         checkDelayAfterReloading(helper, 1720, 1);
     }
 
     /** The game runs scheduled ticks before onLoad. */
-    @GameTest(template = "platform", timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     public static void ticksRightAfterLoading(GameTestHelper helper) {
         ItemStack chip = ChipTests.single(helper, CircuitsBlocks.DELAY.get());
         BlockPos pos = new BlockPos(1, 1, 2);
@@ -412,9 +408,9 @@ public class ChipGameTests {
                 int tick = i;
                 sequence.thenIdle(1).thenExecute(() -> {
                     String when = tick + " ticks after loading, with " + rest + " to go";
-                    helper.assertValueEqual(helper.getBlockState(real).getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(real)),
+                    helper.assertValueEqual(helper.getBlockState(real).getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(real), Direction.NORTH),
                         tick < rest ? 0 : 15, "real delay " + when);
-                    helper.assertValueEqual(((ChipBE) helper.getBlockEntity(pos)).getOutput(), tick < rest ? 0 : 15, "chip " + when);
+                    helper.assertValueEqual(helper.getBlockEntity(pos, ChipBE.class).getOutput(), tick < rest ? 0 : 15, "chip " + when);
                 });
             }
         }
@@ -432,7 +428,7 @@ public class ChipGameTests {
         level.scheduleTick(pos, state.getBlock(), rest);
     }
 
-    @GameTest(template = "platform", timeoutTicks = 100)
+    @GameTest(timeoutTicks = 100)
     public static void drivesWiresAndBlocks(GameTestHelper helper) {
         ItemStack chip = ChipTests.nand(helper);
         helper.startSequence()
@@ -459,7 +455,7 @@ public class ChipGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void randomizerPicksOnEveryPulse(GameTestHelper helper) {
         ChipTests.place(helper, ChipTests.single(helper, CircuitsBlocks.RANDOMIZER.get()), Direction.NORTH);
         CircuitBench bench = bench(helper, Direction.NORTH);

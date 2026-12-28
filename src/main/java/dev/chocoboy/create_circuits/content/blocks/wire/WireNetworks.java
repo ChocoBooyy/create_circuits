@@ -72,7 +72,7 @@ public final class WireNetworks {
         NeoForge.EVENT_BUS.addListener((ChunkEvent.Load event) -> {
             if (event.getLevel() instanceof ServerLevel level && LEVELS.containsKey(level)) {
                 WireNetworks networks = LEVELS.get(level);
-                LongSet wires = networks.waiting.remove(event.getChunk().getPos().toLong());
+                LongSet wires = networks.waiting.remove(event.getChunk().getPos().pack());
                 if (wires != null) networks.loaded.addAll(wires);
             }
         });
@@ -150,7 +150,7 @@ public final class WireNetworks {
                 BlockPos neighbor = pos.relative(side);
                 if (level.isLoaded(neighbor) && !(level.getBlockState(neighbor).getBlock() instanceof AbstractWireBlock)
                         && told.add(neighbor.asLong())) {
-                    level.neighborChanged(neighbor, result.state.getBlock(), pos);
+                    level.neighborChanged(neighbor, result.state.getBlock(), null);
                 }
             }
         });

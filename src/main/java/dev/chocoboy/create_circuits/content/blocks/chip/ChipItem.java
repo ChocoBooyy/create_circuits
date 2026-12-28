@@ -7,37 +7,36 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.Block;
 
-import java.util.List;
+import java.util.function.Consumer;
+
 
 public class ChipItem extends CircuitBlockItem {
-
-    public static final ResourceLocation PACKED = CreateCircuits.asResource("packed");
 
     public ChipItem(Block block, Properties properties) {
         super(block, properties);
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        super.appendHoverText(stack, context, tooltip, flag);
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, display, tooltip, flag);
         ChipDesign design = stack.get(CircuitsComponents.CHIP_DESIGN.get());
         if (design == null) {
-            tooltip.add(text("blank").withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.accept(text("blank").withStyle(ChatFormatting.DARK_GRAY));
             return;
         }
-        tooltip.add(text("size", design.size()).withStyle(ChatFormatting.GOLD));
+        tooltip.accept(text("size", design.size()).withStyle(ChatFormatting.GOLD));
         addSides(tooltip, design, false);
         addSides(tooltip, design, true);
     }
 
-    private static void addSides(List<Component> tooltip, ChipDesign design, boolean outputs) {
+    private static void addSides(Consumer<Component> tooltip, ChipDesign design, boolean outputs) {
         MutableComponent sides = listSides(design, outputs);
-        if (sides != null) tooltip.add(text(outputs ? "outputs" : "inputs", sides).withStyle(ChatFormatting.GOLD));
+        if (sides != null) tooltip.accept(text(outputs ? "outputs" : "inputs", sides).withStyle(ChatFormatting.GOLD));
     }
 
     static MutableComponent listSides(ChipDesign design, boolean outputs) {

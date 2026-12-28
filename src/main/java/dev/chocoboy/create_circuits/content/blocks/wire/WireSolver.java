@@ -8,7 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayDeque;
@@ -98,7 +98,7 @@ final class WireSolver {
 
     private boolean isLoaded(BlockPos pos) {
         if (level.isLoaded(pos)) return true;
-        if (!level.isOutsideBuildHeight(pos)) missingChunks.add(ChunkPos.asLong(pos));
+        if (!level.isOutsideBuildHeight(pos)) missingChunks.add(ChunkPos.pack(pos));
         return false;
     }
 
@@ -169,7 +169,7 @@ final class WireSolver {
     private void connectDust(BlockPos pos, BlockState state, Direction side, Network network) {
         if (network == null || side == Direction.DOWN) return;
         if (side != Direction.UP
-                && !state.getValue(RedStoneWireBlock.PROPERTY_BY_DIRECTION.get(side.getOpposite())).isConnected()) return;
+                && !state.getValue(RedstoneWireBlock.PROPERTY_BY_DIRECTION.get(side.getOpposite())).isConnected()) return;
         reach(dustAt(pos), 1).equal.add(network);
     }
 

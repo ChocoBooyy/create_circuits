@@ -3,38 +3,33 @@ package dev.chocoboy.create_circuits.gametest;
 import dev.chocoboy.create_circuits.content.blocks.comparison.comparator.SignalComparatorBE;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.Set;
 import java.util.stream.IntStream;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class SignalComparatorGameTests {
 
     private static SignalComparatorBE comparator(GameTestHelper helper) {
-        return helper.getBlockEntity(CircuitBench.CENTER);
+        return helper.getBlockEntity(CircuitBench.CENTER, SignalComparatorBE.class);
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void comparatorSavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.SIGNAL_COMPARATOR, "signal_comparator",
             Set.of("facing", "active", "input_a"), Set.of("Output", "Threshold"));
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void comparatorSetting(GameTestHelper helper) {
         CircuitBench.place(helper, CircuitsBlocks.SIGNAL_COMPARATOR.get(), Direction.NORTH);
         DeviceTests.checkSetting(helper, IntStream.rangeClosed(1, 15).boxed().toList(), 8, () -> comparator(helper).getThreshold());
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void comparatorCompares(GameTestHelper helper) {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.SIGNAL_COMPARATOR.get(), facing);
@@ -57,7 +52,7 @@ public class SignalComparatorGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void comparatorSurvivesReloading(GameTestHelper helper) {
         DeviceTests.checkReload(helper, 400, CircuitsBlocks.SIGNAL_COMPARATOR.get().defaultBlockState(),
             (chunk, pos) -> {

@@ -2,25 +2,20 @@ package dev.chocoboy.create_circuits.gametest;
 
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.Set;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class PulseGameTests {
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void pulseSavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.PULSE, "pulse", Set.of("facing", "active", "input_a"), Set.of("Output", "WasOn"));
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 300)
+    @GameTest(timeoutTicks = 300)
     public static void pulseLastsTwoTicks(GameTestHelper helper) {
         var sequence = helper.startSequence();
         for (Direction facing : Direction.Plane.HORIZONTAL) {
@@ -57,7 +52,7 @@ public class PulseGameTests {
         sequence.thenSucceed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50)
+    @GameTest(timeoutTicks = 50)
     public static void pulsePlacedAgain(GameTestHelper helper) {
         CircuitBench bench = CircuitBench.place(helper, CircuitsBlocks.PULSE.get(), Direction.NORTH);
         helper.startSequence()
@@ -78,7 +73,7 @@ public class PulseGameTests {
             .thenSucceed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void pulseSurvivesReloading(GameTestHelper helper) {
         DeviceTests.checkReload(helper, 1180, CircuitsBlocks.PULSE.get().defaultBlockState(),
             (chunk, pos) -> {

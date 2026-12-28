@@ -1,6 +1,5 @@
 package dev.chocoboy.create_circuits.content.blocks.memory.latch;
 
-import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.content.blocks.base.AbstractFlipFlopBE;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import dev.chocoboy.create_circuits.signal.SignalReaders;
@@ -24,11 +23,9 @@ public class SRLatchBE extends AbstractFlipFlopBE {
 
     @Override
     public void onNeighborChanged() {
-        if (level == null || level.isClientSide) return;
+        if (level == null || level.isClientSide()) return;
         SignalInputs inputs = readInputs();
-        if (rememberInputs(inputs) && CreateCircuits.isCreateLoaded()) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
-        }
+        rememberInputs(inputs);
 
         int set = inputs.a();
         int reset = inputs.b();

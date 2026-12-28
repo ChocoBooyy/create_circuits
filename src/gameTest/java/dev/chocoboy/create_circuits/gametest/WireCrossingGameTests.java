@@ -5,18 +5,13 @@ import dev.chocoboy.create_circuits.content.blocks.wire.WireNetworks;
 import dev.chocoboy.create_circuits.registry.CircuitsBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 import java.util.Set;
 
-@GameTestHolder(CircuitsTestMod.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class WireCrossingGameTests {
 
     private static final BlockPos CENTER = CircuitBench.CENTER;
@@ -32,13 +27,13 @@ public class WireCrossingGameTests {
         helper.assertBlockProperty(CENTER, WireCrossingBlock.EAST_WEST, eastWest);
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void crossingSavedNames(GameTestHelper helper) {
         DeviceTests.checkSavedNames(helper, CircuitsBlocks.WIRE_CROSSING, "wire_crossing", Set.of("north_south", "east_west"), Set.of());
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void crossingKeepsWiresApart(GameTestHelper helper) {
         helper.setBlock(CENTER, CircuitsBlocks.WIRE_CROSSING.get());
         for (Direction side : Direction.Plane.HORIZONTAL) {
@@ -61,7 +56,7 @@ public class WireCrossingGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform")
+    @GameTest
     public static void crossingWithDustAndGates(GameTestHelper helper) {
         helper.setBlock(CENTER, CircuitsBlocks.WIRE_CROSSING.get());
         for (BlockPos dust : List.of(CENTER.north(), CENTER.south())) {
@@ -85,7 +80,7 @@ public class WireCrossingGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "platform", timeoutTicks = 50000)
+    @GameTest(timeoutTicks = 50000)
     public static void crossingSurvivesReloading(GameTestHelper helper) {
         DeviceTests.checkReload(helper, 700, CircuitsBlocks.WIRE_CROSSING.get().defaultBlockState(),
             (chunk, pos) -> chunk.set(pos.north(), Blocks.REDSTONE_BLOCK.defaultBlockState()),

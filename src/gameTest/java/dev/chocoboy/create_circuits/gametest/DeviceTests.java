@@ -89,8 +89,8 @@ public final class DeviceTests {
         helper.assertValueEqual(block.get().getStateDefinition().getProperties().stream()
             .map(Property::getName).collect(Collectors.toSet()), properties, "properties of " + id);
         CircuitBench.place(helper, block.get(), Direction.NORTH);
-        CompoundTag saved = helper.getBlockEntity(CircuitBench.CENTER).saveWithoutMetadata(helper.getLevel().registryAccess());
-        helper.assertValueEqual(saved.getAllKeys(), savedKeys, "saved keys of " + id);
+        CompoundTag saved = helper.getBlockEntity(CircuitBench.CENTER, BlockEntity.class).saveCustomOnly(helper.getLevel().registryAccess());
+        helper.assertValueEqual(saved.keySet(), savedKeys, "saved keys of " + id);
     }
 
     public static void checkReload(GameTestHelper helper, int offset, BlockState state, ChunkAction before, ChunkAction after) {
@@ -124,7 +124,7 @@ public final class DeviceTests {
     }
 
     private static CompoundTag save(GameTestHelper helper, BlockEntity blockEntity) {
-        return blockEntity.saveWithoutMetadata(helper.getLevel().registryAccess());
+        return blockEntity.saveCustomOnly(helper.getLevel().registryAccess());
     }
 
     @FunctionalInterface

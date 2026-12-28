@@ -1,16 +1,15 @@
 package dev.chocoboy.create_circuits.content.blocks.base;
 
-import dev.chocoboy.create_circuits.CreateCircuits;
 import dev.chocoboy.create_circuits.signal.SignalInputs;
 import dev.chocoboy.create_circuits.signal.SignalReaders;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public abstract class AbstractSignalBE extends SyncedBlockEntity {
 
@@ -29,11 +28,11 @@ public abstract class AbstractSignalBE extends SyncedBlockEntity {
     }
 
     public void updateOutput() {
-        if (level == null || level.isClientSide) return;
+        if (level == null || level.isClientSide()) return;
         BlockPos pos = worldPosition;
 
         SignalInputs inputs = readInputs();
-        boolean inputsChanged = rememberInputs(inputs);
+        rememberInputs(inputs);
         int next = Math.min(15, Math.max(0, compute(inputs.a(), inputs.b())));
         if (next != output) {
             // Showing the inputs can already have changed the output this tick
@@ -47,8 +46,6 @@ public abstract class AbstractSignalBE extends SyncedBlockEntity {
             CircuitBlock.updateBehindOutput(level, pos, state);
             level.updateNeighbourForOutputSignal(pos, state.getBlock());
             level.sendBlockUpdated(pos, state, state, 3);
-        } else if (inputsChanged && CreateCircuits.isCreateLoaded()) {
-            level.sendBlockUpdated(pos, getBlockState(), getBlockState(), 2);
         }
     }
 
@@ -64,19 +61,19 @@ public abstract class AbstractSignalBE extends SyncedBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        compound.putInt("Output", output);
-        super.saveAdditional(compound, registries);
+    protected void saveAdditional(ValueOutput data) {
+        data.putInt("Output", output);
+        super.saveAdditional(data);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
+    protected void loadAdditional(ValueInput data) {
         boolean wasOn = output > 0;
-        output = compound.getInt("Output");
-        if (level != null && level.isClientSide && wasOn != output > 0) {
+        output = data.getIntOr("Output", 0);
+        if (level != null && level.isClientSide() && wasOn != output > 0) {
             // The look can change without a new block state
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
-        super.loadAdditional(compound, registries);
+        super.loadAdditional(data);
     }
 }
