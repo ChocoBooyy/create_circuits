@@ -26,6 +26,10 @@
 
 <h2 align="center">Features</h2>
 
+<p align="center">
+  <em>Seen from where you stand when you place it, a circuit has its inputs on the left and right, or at the back if there is only one. The output is in front.</em>
+</p>
+
 <h3 align="center">Logic Gates</h3>
 
 <p align="center">
@@ -34,7 +38,7 @@
   XOR: on when exactly one input is on<br/>
   NAND, NOR, XNOR: the opposite of AND, OR and XOR<br/>
   NOT: on when its input is off<br/>
-  Selector: passes the left or the right input on, depending on a control signal
+  Selector: passes the left input on, or the right one while its back is powered
 </p>
 
 <h3 align="center">Arithmetic Blocks</h3>
@@ -42,17 +46,17 @@
 <p align="center">
   Adder, Multiplier: the sum or the product of both inputs, up to 15<br/>
   Subtractor: the left input minus the right one, down to 0<br/>
-  Divider: the left input divided by the right one, or the remainder<br/>
+  Divider: the left input divided by the right one, or the remainder. Dividing by 0 gives 0<br/>
   Min / Max: the weaker or the stronger input
 </p>
 
 <h3 align="center">Memory</h3>
 
 <p align="center">
-  SR Latch: one input turns it on, the other one turns it off<br/>
+  SR Latch: the left input turns it on, the right one turns it off. With both on, it is off<br/>
   T Flip-Flop: every pulse switches it on or off<br/>
-  Counter: counts pulses from 0 to 15, with a reset input<br/>
-  Memory Cell: stores a signal strength from 0 to 15 on every pulse
+  Counter: counts pulses on the left from 0 to 15, then starts over. The right input resets it<br/>
+  Memory Cell: a pulse on the right stores the signal strength on the left, from 0 to 15
 </p>
 
 <h3 align="center">Wiring</h3>
@@ -69,11 +73,11 @@
 <h3 align="center">Timing, Comparison and Display</h3>
 
 <p align="center">
-  Clock: a steady pulse with a period of 4 to 200 ticks<br/>
-  Delay: passes a signal on 2 to 200 ticks later<br/>
+  Clock: a steady pulse with a period of 4 to 200 ticks. A signal pauses it<br/>
+  Delay: passes a signal on 2 to 200 ticks later, at the same strength<br/>
   Pulse: turns a long signal into one of 2 ticks<br/>
   Signal Comparator: outputs 15 when a signal reaches the strength you set<br/>
-  Number Display: shows a signal as a number from 0 to 15
+  Number Display: shows the strongest signal around it as a number from 0 to 15
 </p>
 
 <h3 align="center">Values</h3>
@@ -87,18 +91,30 @@
   <em>Click a Clock, Delay, Signal Comparator, Constant or Divider with an empty hand to change its setting, and sneak to go back.</em>
 </p>
 
+<h3 align="center">Loops</h3>
+
+<p align="center">
+  Gates react at once, without a delay. When circuits keep switching each other in a loop,<br/>
+  they slow down to one change per tick, so the loop does not freeze the game
+</p>
+
+<p align="center">
+  <em>This starts when an output changes more than 64 times in one tick. Circuits that settle keep their normal speed.</em>
+</p>
+
 <h3 align="center">Custom Chip</h3>
 
 <p align="center">
   Packs a whole circuit of up to 8 by 8 blocks into a single block that works the same<br/>
-  Click two opposite corners of the circuit with a Chip Packer, with a blank chip in your inventory<br/>
+  Click two opposite corners of the circuit with a Chip Packer, with a blank chip in your inventory. Sneak and click to start over<br/>
   Each side of the chip can be one input or one output. The levers, lamps and wires around the circuit decide which<br/>
   Craft a packed chip together with blank ones to copy it, and name it in an anvil
 </p>
 
 <p align="center">
   <em>The circuit has to be one layer of this mod's own blocks. Chips, the Kinetic Threshold and the Logic Clutch cannot go into a chip.<br/>
-  The original circuit stays where it is, and memory in a new chip starts empty.</em>
+  The original circuit stays where it is, and memory in a new chip starts empty.<br/>
+  Settings, such as the period of a Clock, are packed too and cannot be changed in the chip.</em>
 </p>
 
 <h2 align="center">With Create Installed</h2>
@@ -146,4 +162,8 @@
   Redstone Circuits fits common redstone circuits into single, readable blocks<br/>
   with consistent signal behavior, so builds stay compact.<br/>
   It needs no other mod, and connects to Create machines when Create is installed.
+</p>
+
+<p align="center">
+  Made by ChocoBoy, MIT license
 </p>
